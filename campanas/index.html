@@ -11,6 +11,7 @@
         &pos=abajo-der     dónde sale: arriba-izq | arriba-der | abajo-izq | abajo-der (por defecto) | abajo-centro
         &tam=1             tamaño (0.5 a 2)
         &prueba=1          enseña la campaña activa (o la primera) todo el tiempo, para acomodarla en OBS
+        &campana=ID        (con &prueba=1; 28 nov 2026) enseña ESA campaña aunque esté pausada o fuera de fechas (vista previa de Lumi Studio)
         &estilo=neutral    (por defecto; 28 nov 2026 rehecho) tarjeta profesional del color del patrocinador ("color", con degradado
                            del mismo tono): panel con su logo (logo_oscuro si el color es oscuro, logo_claro si es claro; sin
                            logo, la marca en texto), «Patrocinado · marca», título de una línea, mensaje, botón con el enlace,
@@ -391,7 +392,7 @@ const mezclar = (a, b, p) => '#' + rgb(a).map((x, i) => Math.round(x + (rgb(b)[i
 function tick() {
   const a = ahoraPac(), activas = campanas.filter(k => vigente(k, a));
   let k = null;
-  if (PRUEBA) k = activas[0] || campanas[0] || null;
+  if (PRUEBA) k = (q.get('campana') && campanas.find(x => x.id === q.get('campana'))) || activas[0] || campanas[0] || null;   /* &campana=id: esa (vista previa de Lumi Studio) */
   else if (activas.length) {
     /* reloj compartido: todas las fuentes de todos los streamers prenden al mismo tiempo */
     const seg = Math.floor(Date.now() / 1000);
