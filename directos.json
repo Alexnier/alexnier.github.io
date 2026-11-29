@@ -1,11 +1,19 @@
 [
  {
+  "id": "shwtZtfHr1k",
+  "titulo": "Phantom Blade Zero | El Reto Que NADIE Recomienda 💀",
+  "juego": "Phantom Blade Zero",
+  "gancho": "El Reto Que NADIE Recomienda 💀",
+  "fecha": "2026-11-29",
+  "vistas": 90
+ },
+ {
   "id": "mp9E8FP3yNI",
   "titulo": "Phantom Blade Zero | Superamos El Peligro CARMESÍ 🍃",
   "juego": "Phantom Blade Zero",
   "gancho": "Superamos El Peligro CARMESÍ 🍃",
-  "fecha": "2026-11-26",
-  "vistas": 0
+  "fecha": "2026-11-28",
+  "vistas": 165
  },
  {
   "id": "3wSOK7XM2VY",
@@ -13,7 +21,7 @@
   "juego": "Mischief Makers",
   "gancho": "El Profesor Ha DESAPARECIDO 🚨",
   "fecha": "2026-11-26",
-  "vistas": 269
+  "vistas": 280
  },
  {
   "id": "CMH7GHdy9Yc",
@@ -21,7 +29,7 @@
   "juego": "Phantom Blade Zero",
   "gancho": "El Refugio OCULTA Algo 🏕️",
   "fecha": "2026-11-26",
-  "vistas": 144
+  "vistas": 148
  },
  {
   "id": "7FiEUij-Yik",
@@ -29,7 +37,7 @@
   "juego": "Phantom Blade Zero",
   "gancho": "Un Paso MÁS Cerca 🗡️",
   "fecha": "2026-11-22",
-  "vistas": 207
+  "vistas": 208
  },
  {
   "id": "zHpdGw313x8",
@@ -110,13 +118,5 @@
   "gancho": "Space Logistics: PELIGRO Real 🏭",
   "fecha": "2026-08-13",
   "vistas": 126
- },
- {
-  "id": "Z6ulnY9djtU",
-  "titulo": "Stellar Blade | Abyss Levoire: El JEFE Final 👹",
-  "juego": "Stellar Blade",
-  "gancho": "Abyss Levoire: El JEFE Final 👹",
-  "fecha": "2026-08-12",
-  "vistas": 50
  }
 ]
