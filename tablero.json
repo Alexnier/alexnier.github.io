@@ -1,5 +1,5 @@
 {
- "actualizado": 1795935606,
+ "actualizado": 1795937408,
  "sugerencias": [],
  "mvp": {
   "nombre": "alcoholizamedia",
@@ -41,6 +41,12 @@
    "insignia": "Habitante de la 404"
   },
   {
+   "nombre": "Vick_Aguirre",
+   "racha": 5,
+   "total": 9,
+   "insignia": "Habitante de la 404"
+  },
+  {
    "nombre": "marckorojas7703",
    "racha": 3,
    "total": 7,
@@ -57,18 +63,12 @@
    "racha": 2,
    "total": 7,
    "insignia": ""
-  },
-  {
-   "nombre": "CristianHerrera99-c1t",
-   "racha": 2,
-   "total": 4,
-   "insignia": ""
   }
  ],
  "top_mes": [
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 920
+   "pts": 929
   },
   {
    "nombre": "Renzo_Marrero",
@@ -80,11 +80,11 @@
   },
   {
    "nombre": "Vick_Aguirre",
-   "pts": 341
+   "pts": 343
   },
   {
    "nombre": "MorgilCharlotte",
-   "pts": 299
+   "pts": 301
   }
  ],
  "cumples": [],
