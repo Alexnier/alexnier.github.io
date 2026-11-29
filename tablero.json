@@ -1,5 +1,5 @@
 {
- "actualizado": 1795930028,
+ "actualizado": 1795931889,
  "sugerencias": [],
  "mvp": {
   "nombre": "alcoholizamedia",
@@ -21,6 +21,12 @@
    "racha": 10,
    "total": 10,
    "insignia": "Leyenda de la red"
+  },
+  {
+   "nombre": "MorgilCharlotte",
+   "racha": 9,
+   "total": 9,
+   "insignia": "Habitante de la 404"
   },
   {
    "nombre": "fanggames1",
@@ -57,26 +63,20 @@
    "racha": 2,
    "total": 4,
    "insignia": ""
-  },
-  {
-   "nombre": "eduardomartinezdominguez8612",
-   "racha": 2,
-   "total": 3,
-   "insignia": ""
   }
  ],
  "top_mes": [
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 867
+   "pts": 891
+  },
+  {
+   "nombre": "Renzo_Marrero",
+   "pts": 704
   },
   {
    "nombre": "alcoholizamedia",
    "pts": 690
-  },
-  {
-   "nombre": "Renzo_Marrero",
-   "pts": 687
   },
   {
    "nombre": "Vick_Aguirre",
@@ -84,7 +84,7 @@
   },
   {
    "nombre": "MorgilCharlotte",
-   "pts": 263
+   "pts": 277
   }
  ],
  "cumples": [],
