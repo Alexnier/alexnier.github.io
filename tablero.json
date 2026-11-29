@@ -1,5 +1,5 @@
 {
- "actualizado": 1795926369,
+ "actualizado": 1795928229,
  "sugerencias": [],
  "mvp": {
   "nombre": "alcoholizamedia",
@@ -21,6 +21,12 @@
    "racha": 10,
    "total": 10,
    "insignia": "Leyenda de la red"
+  },
+  {
+   "nombre": "fanggames1",
+   "racha": 8,
+   "total": 9,
+   "insignia": "Habitante de la 404"
   },
   {
    "nombre": "FelipeFuentesM",
@@ -50,7 +56,7 @@
  "top_mes": [
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 820
+   "pts": 840
   },
   {
    "nombre": "alcoholizamedia",
@@ -58,7 +64,7 @@
   },
   {
    "nombre": "Renzo_Marrero",
-   "pts": 632
+   "pts": 651
   },
   {
    "nombre": "Vick_Aguirre",
