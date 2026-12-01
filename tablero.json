@@ -1,5 +1,5 @@
 {
- "actualizado": 1796108123,
+ "actualizado": 1796116739,
  "sugerencias": [],
  "mvp": {
   "nombre": "MAURICIOFARFANREZA",
@@ -14,7 +14,7 @@
   "horas_directo": 4.3,
   "personas_mes": 38
  },
- "mes": "noviembre",
+ "mes": "diciembre",
  "rachas": [
   {
    "nombre": "MAURICIOFARFANREZA",
@@ -65,28 +65,7 @@
    "insignia": ""
   }
  ],
- "top_mes": [
-  {
-   "nombre": "MAURICIOFARFANREZA",
-   "pts": 929
-  },
-  {
-   "nombre": "Renzo_Marrero",
-   "pts": 704
-  },
-  {
-   "nombre": "alcoholizamedia",
-   "pts": 690
-  },
-  {
-   "nombre": "Vick_Aguirre",
-   "pts": 343
-  },
-  {
-   "nombre": "MorgilCharlotte",
-   "pts": 301
-  }
- ],
+ "top_mes": [],
  "cumples": [],
  "votacion": {
   "activa": false,
