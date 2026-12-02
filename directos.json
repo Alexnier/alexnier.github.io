@@ -1,11 +1,27 @@
 [
  {
+  "id": "NC_5AgmpXoc",
+  "titulo": "Neon Genesis Evangelion | Patrón azul: ¡Ángel detectado! 🔵",
+  "juego": "Neon Genesis Evangelion",
+  "gancho": "Patrón azul: ¡Ángel detectado! 🔵",
+  "fecha": "2026-12-02",
+  "vistas": 0
+ },
+ {
+  "id": "DE_z_KU3qow",
+  "titulo": "Phantom Blade Zero | La Serpiente Oculta ALGO 🐍",
+  "juego": "Phantom Blade Zero",
+  "gancho": "La Serpiente Oculta ALGO 🐍",
+  "fecha": "2026-12-02",
+  "vistas": 163
+ },
+ {
   "id": "shwtZtfHr1k",
   "titulo": "Phantom Blade Zero | El Reto Que NADIE Recomienda 💀",
   "juego": "Phantom Blade Zero",
   "gancho": "El Reto Que NADIE Recomienda 💀",
   "fecha": "2026-11-29",
-  "vistas": 90
+  "vistas": 240
  },
  {
   "id": "mp9E8FP3yNI",
@@ -13,7 +29,7 @@
   "juego": "Phantom Blade Zero",
   "gancho": "Superamos El Peligro CARMESÍ 🍃",
   "fecha": "2026-11-28",
-  "vistas": 165
+  "vistas": 184
  },
  {
   "id": "3wSOK7XM2VY",
@@ -21,7 +37,7 @@
   "juego": "Mischief Makers",
   "gancho": "El Profesor Ha DESAPARECIDO 🚨",
   "fecha": "2026-11-26",
-  "vistas": 280
+  "vistas": 283
  },
  {
   "id": "CMH7GHdy9Yc",
@@ -29,7 +45,7 @@
   "juego": "Phantom Blade Zero",
   "gancho": "El Refugio OCULTA Algo 🏕️",
   "fecha": "2026-11-26",
-  "vistas": 148
+  "vistas": 150
  },
  {
   "id": "7FiEUij-Yik",
@@ -37,7 +53,7 @@
   "juego": "Phantom Blade Zero",
   "gancho": "Un Paso MÁS Cerca 🗡️",
   "fecha": "2026-11-22",
-  "vistas": 208
+  "vistas": 209
  },
  {
   "id": "zHpdGw313x8",
@@ -53,7 +69,7 @@
   "juego": "Final Fantasy VII Rebirth",
   "gancho": "Decidimos el DESTINO 🌌",
   "fecha": "2026-11-21",
-  "vistas": 76
+  "vistas": 77
  },
  {
   "id": "Xv3I3euft50",
@@ -102,21 +118,5 @@
   "gancho": "Cosmo Canyon: La PRUEBA de Red 🔥",
   "fecha": "2026-10-09",
   "vistas": 71
- },
- {
-  "id": "u92S8ea51KU",
-  "titulo": "FF7 Rebirth | Carrera Al RESCATE 🐤",
-  "juego": "FF7 Rebirth",
-  "gancho": "Carrera Al RESCATE 🐤",
-  "fecha": "2026-08-16",
-  "vistas": 114
- },
- {
-  "id": "aOVoz3WEKk8",
-  "titulo": "Stellar Blade | Space Logistics: PELIGRO Real 🏭",
-  "juego": "Stellar Blade",
-  "gancho": "Space Logistics: PELIGRO Real 🏭",
-  "fecha": "2026-08-13",
-  "vistas": 126
  }
 ]
