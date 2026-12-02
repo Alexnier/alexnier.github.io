@@ -1,5 +1,5 @@
 {
- "actualizado": 1796177277,
+ "actualizado": 1796180954,
  "sugerencias": [],
  "mvp": {
   "nombre": "MAURICIOFARFANREZA",
@@ -18,54 +18,21 @@
  "rachas": [
   {
    "nombre": "MAURICIOFARFANREZA",
-   "racha": 10,
-   "total": 10,
+   "racha": 11,
+   "total": 11,
    "insignia": "Leyenda de la red"
-  },
-  {
-   "nombre": "MorgilCharlotte",
-   "racha": 9,
-   "total": 9,
-   "insignia": "Habitante de la 404"
-  },
-  {
-   "nombre": "fanggames1",
-   "racha": 8,
-   "total": 9,
-   "insignia": "Habitante de la 404"
-  },
-  {
-   "nombre": "FelipeFuentesM",
-   "racha": 5,
-   "total": 9,
-   "insignia": "Habitante de la 404"
-  },
-  {
-   "nombre": "Vick_Aguirre",
-   "racha": 5,
-   "total": 9,
-   "insignia": "Habitante de la 404"
-  },
-  {
-   "nombre": "Caadzy",
-   "racha": 3,
-   "total": 7,
-   "insignia": "Señal estable"
-  },
-  {
-   "nombre": "marckorojas7703",
-   "racha": 3,
-   "total": 7,
-   "insignia": "Señal estable"
-  },
-  {
-   "nombre": "Bayonetta-y9b",
-   "racha": 2,
-   "total": 7,
-   "insignia": ""
   }
  ],
- "top_mes": [],
+ "top_mes": [
+  {
+   "nombre": "MAURICIOFARFANREZA",
+   "pts": 4
+  },
+  {
+   "nombre": "qaryxoxo",
+   "pts": 1
+  }
+ ],
  "cumples": [],
  "votacion": {
   "activa": false,
