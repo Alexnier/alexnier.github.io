@@ -1,5 +1,5 @@
 {
- "actualizado": 1796184674,
+ "actualizado": 1796186534,
  "sugerencias": [],
  "mvp": {
   "nombre": "MAURICIOFARFANREZA",
@@ -33,28 +33,34 @@
    "racha": 4,
    "total": 8,
    "insignia": "Señal estable"
+  },
+  {
+   "nombre": "eduardomartinezdominguez8612",
+   "racha": 3,
+   "total": 4,
+   "insignia": "Señal estable"
   }
  ],
  "top_mes": [
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 24
+   "pts": 31
   },
   {
    "nombre": "Rossrentor",
-   "pts": 20
+   "pts": 22
+  },
+  {
+   "nombre": "alcoholizamedia",
+   "pts": 16
+  },
+  {
+   "nombre": "Axes_1138",
+   "pts": 9
   },
   {
    "nombre": "Caadzy",
    "pts": 4
-  },
-  {
-   "nombre": "marckorojas7703",
-   "pts": 3
-  },
-  {
-   "nombre": "qaryxoxo",
-   "pts": 1
   }
  ],
  "cumples": [],
