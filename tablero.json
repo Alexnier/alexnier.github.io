@@ -1,5 +1,5 @@
 {
- "actualizado": 1796191993,
+ "actualizado": 1796193853,
  "sugerencias": [],
  "mvp": {
   "nombre": "MAURICIOFARFANREZA",
@@ -50,29 +50,38 @@
  "top_mes": [
   {
    "nombre": "alcoholizamedia",
-   "pts": 66
+   "pts": 87
   },
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 60
+   "pts": 72
   },
   {
    "nombre": "MorgilCharlotte",
-   "pts": 48
+   "pts": 51
   },
   {
    "nombre": "Axes_1138",
-   "pts": 33
+   "pts": 42
   },
   {
-   "nombre": "Rossrentor",
-   "pts": 22
+   "nombre": "eduardomartinezdominguez8612",
+   "pts": 28
   }
  ],
  "cumples": [],
  "votacion": {
-  "activa": false,
-  "opciones": [],
+  "activa": true,
+  "opciones": [
+   {
+    "texto": "Bomberman 64",
+    "votos": 1
+   },
+   {
+    "texto": "Evangelion 64",
+    "votos": 3
+   }
+  ],
   "ganador": null
  }
 }
