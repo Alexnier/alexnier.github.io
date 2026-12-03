@@ -1,5 +1,5 @@
 {
- "actualizado": 1796274751,
+ "actualizado": 1796276611,
  "sugerencias": [],
  "mvp": {
   "nombre": "MAURICIOFARFANREZA",
@@ -29,6 +29,12 @@
    "insignia": "Leyenda de la red"
   },
   {
+   "nombre": "Caadzy",
+   "racha": 5,
+   "total": 9,
+   "insignia": "Habitante de la 404"
+  },
+  {
    "nombre": "marckorojas7703",
    "racha": 5,
    "total": 9,
@@ -55,24 +61,24 @@
  ],
  "top_mes": [
   {
-   "nombre": "MAURICIOFARFANREZA",
-   "pts": 176
+   "nombre": "Axes_1138",
+   "pts": 206
   },
   {
-   "nombre": "Axes_1138",
-   "pts": 171
+   "nombre": "MAURICIOFARFANREZA",
+   "pts": 194
   },
   {
    "nombre": "alcoholizamedia",
-   "pts": 118
-  },
-  {
-   "nombre": "marckorojas7703",
-   "pts": 70
+   "pts": 132
   },
   {
    "nombre": "MorgilCharlotte",
-   "pts": 59
+   "pts": 91
+  },
+  {
+   "nombre": "marckorojas7703",
+   "pts": 88
   }
  ],
  "cumples": [],
