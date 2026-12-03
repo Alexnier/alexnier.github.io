@@ -1,5 +1,5 @@
 {
- "actualizado": 1796272951,
+ "actualizado": 1796274751,
  "sugerencias": [],
  "mvp": {
   "nombre": "MAURICIOFARFANREZA",
@@ -23,6 +23,12 @@
    "insignia": "Leyenda de la red"
   },
   {
+   "nombre": "MorgilCharlotte",
+   "racha": 11,
+   "total": 11,
+   "insignia": "Leyenda de la red"
+  },
+  {
    "nombre": "marckorojas7703",
    "racha": 5,
    "total": 9,
@@ -35,6 +41,12 @@
    "insignia": ""
   },
   {
+   "nombre": "Rodriguez117",
+   "racha": 2,
+   "total": 9,
+   "insignia": ""
+  },
+  {
    "nombre": "Axes_1138",
    "racha": 2,
    "total": 5,
@@ -44,23 +56,23 @@
  "top_mes": [
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 143
+   "pts": 176
   },
   {
    "nombre": "Axes_1138",
-   "pts": 134
+   "pts": 171
   },
   {
    "nombre": "alcoholizamedia",
-   "pts": 116
+   "pts": 118
+  },
+  {
+   "nombre": "marckorojas7703",
+   "pts": 70
   },
   {
    "nombre": "MorgilCharlotte",
-   "pts": 58
-  },
-  {
-   "nombre": "FelipeFuentesM",
-   "pts": 51
+   "pts": 59
   }
  ],
  "cumples": [],
