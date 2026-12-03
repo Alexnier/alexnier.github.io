@@ -124,7 +124,7 @@ function tarjeta(a) {
     ${a.nota ? `<p class="nota">Nota: ${esc(a.nota)}</p>` : ''}
     ${(a.capturas || []).length ? `<div class="caps">${a.capturas.map(n => `<img data-cap="${esc(n)}" alt="captura">`).join('')}</div>` : ''}
     <label style="margin-top:8px">Su tarjeta para OBS (1920×1080)<div class="copiar"><input readonly value="${esc(a.obs)}"><button class="boton sec" data-acc="copiar-obs" data-id="${a.id}">Copiar</button></div></label>
-    <label>Su enlace para conectar Facebook (solo para él)<div class="copiar"><input readonly value="${esc(a.fb_enlace)}"><button class="boton sec" data-acc="copiar-fb" data-id="${a.id}">Copiar</button></div></label>
+    <label>Su enlace para conectar Facebook (privado: solo para este aliado)<div class="copiar"><input readonly value="${esc(a.fb_enlace)}"><button class="boton sec" data-acc="copiar-fb" data-id="${a.id}">Copiar</button></div></label>
     <div class="acciones">
      ${a.estado !== 'aprobado' ? `<button class="boton" data-acc="aprobado" data-id="${a.id}">Aprobar</button>` : ''}
      ${a.estado !== 'rechazado' ? `<button class="boton sec" data-acc="rechazado" data-id="${a.id}">Rechazar</button>` : ''}
