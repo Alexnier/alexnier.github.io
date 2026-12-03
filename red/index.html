@@ -1,0 +1,163 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Red Game Effect</title>
+<meta name="description" content="La Red Game Effect: comunidades, creadores y universidades de México junto a la revista Game Effect. Números verificados y campañas medidas en todas las plataformas.">
+<meta property="og:title" content="Red Game Effect"><meta property="og:description" content="Comunidades, creadores y universidades de México, juntos para tu marca.">
+<meta property="og:image" content="https://alexnier.github.io/campanas/arte/portada-ge-53.jpg"><meta name="theme-color" content="#0A0A0A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Encode+Sans+Condensed:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="red.css">
+<!-- 3 dic 2026 · RED GAME EFFECT (idea de Vick, Jacobo y Alex). Página de la casa Game Effect (marca: animaciones/docs/DISENO.md y
+     revista/DESIGN.md → Barlow Condensed + Encode Sans Condensed, naranja #F5812B, negro; NUNCA morado; sin Lumi).
+     DATOS (se pintan solos; si no cargan quedan los textos de aquí):
+       · red.json      → aliados aprobados, totales y campañas. Lo arma Lumi (bot: integrations/red.py → GET /red/publico) y lo
+                         sube la PC cada 30 min (studio/red_pagina.py, desde tablero-pagina.sh) junto con logos/<id>.png.
+       · ../mediakit.json → la casa (canal de YouTube de Game Effect y edición de la revista; studio/media_kit.py, cada lunes).
+       · ../campanas/campanas.json → el nombre de la marca de cada campaña.
+     SELLOS de cada número: verificado (Lumi lo leyó de la plataforma), estimado (TikTok: fuente no oficial), declarado (lo
+     escribió el aliado, con captura). Las VISTAS de campaña = personas viendo cuando salió la tarjeta; solo cuentan si el canal
+     estaba en vivo. Precios: no se publican. Formulario: alta.html · panel (privado): panel.html · aviso: privacidad.html. -->
+</head><body>
+<header class="barra-sup"><a href="./" class="marca"><img src="../campanas/arte/game-effect-blanco.svg" alt="Game Effect"><span>RED</span></a>
+ <nav><a href="#red">La red</a><a href="#aliados">Aliados</a><a href="#campus">Campus</a><a href="#campanas">Campañas</a><a href="#paquetes">Paquetes</a><a class="cta" href="alta.html">Únete</a></nav></header>
+
+<main>
+<section class="hero">
+ <span class="tag"><i></i>Red Game Effect</span>
+ <h1>Comunidades, creadores<br>y universidades<br><em>juntos para tu marca</em></h1>
+ <p>La revista de videojuegos de México y su red de aliados: streamers, comunidades y clubes universitarios. Cada número dice de dónde sale y cada campaña se mide en vivo, en todas las plataformas.</p>
+ <div class="totales">
+  <div class="tot"><b data-t="seguidores">—</b><span>seguidores en la red, con Game Effect</span></div>
+  <div class="tot"><b data-t="comunidades">—</b><span>comunidades y creadores</span></div>
+  <div class="tot"><b data-t="universidades">—</b><span>universidades</span></div>
+  <div class="tot"><b data-t="vistas">—</b><span>personas vieron las campañas en vivo</span></div>
+ </div>
+ <p class="nota" id="actualizado"></p>
+</section>
+
+<section id="red">
+ <h2><span>01</span>La casa</h2>
+ <div class="casa card">
+  <img src="../campanas/arte/portada-ge-53.jpg" alt="Portada de la revista Game Effect" class="portada">
+  <div>
+   <h3>Game Effect MX</h3>
+   <p class="sub">La revista de videojuegos de México, gratis cada mes · edición <b data-m="revista">53</b></p>
+   <div class="fila">
+    <div><b data-m="game_effect.suscriptores">1,400</b><span>suscriptores en YouTube</span></div>
+    <div><b data-m="game_effect.vistas_mes">10,310</b><span>vistas al mes</span></div>
+    <div><b data-m="game_effect.horas_mes">804</b><span>horas vistas al mes</span></div>
+   </div>
+   <p class="nota">YouTube Analytics, últimos 28 días.</p>
+  </div>
+ </div>
+ <h3 class="mini">Seguidores de los aliados por plataforma</h3>
+ <div id="plataformas" class="plataformas"><p class="nota">Cargando…</p></div>
+ <div class="sellos">
+  <span class="sello verificado">✓ Verificado</span> Lumi lo leyó directo de la plataforma.
+  <span class="sello estimado">〜 Estimado</span> TikTok no tiene forma oficial; puede variar.
+  <span class="sello declarado">✎ Declarado</span> Lo reportó el aliado, con captura.
+ </div>
+</section>
+
+<section id="aliados">
+ <h2><span>02</span>Aliados</h2>
+ <div id="fichas" class="fichas"><p class="nota">Cargando aliados…</p></div>
+</section>
+
+<section id="campus">
+ <h2><span>03</span>Alcance en campus</h2>
+ <p class="intro">Game Effect tiene convenios con universidades de México: clubes de videojuegos y esports, eventos y torneos en campus. Un público universitario que se puede activar en persona y en redes.</p>
+ <div class="totales chico">
+  <div class="tot"><b data-t="universidades">—</b><span>universidades</span></div>
+  <div class="tot"><b data-t="estudiantes">—</b><span>estudiantes</span></div>
+  <div class="tot"><b data-t="clubes">—</b><span>clubes</span></div>
+  <div class="tot"><b data-t="eventos">—</b><span>eventos al año</span></div>
+ </div>
+ <div id="unis" class="fichas"></div>
+</section>
+
+<section id="campanas">
+ <h2><span>04</span>Campañas medidas</h2>
+ <p class="intro">La tarjeta de la marca sale en el OBS de cada aliado. Cada vez que aparece, se mide cuánta gente está viendo en ese momento en YouTube, Twitch, Kick, Facebook y TikTok, y se suma. Si el canal no estaba en vivo, no cuenta.</p>
+ <div id="camps" class="camps"><p class="nota">Cargando…</p></div>
+</section>
+
+<section id="paquetes">
+ <h2><span>05</span>Paquetes</h2>
+ <div class="paquetes">
+  <div class="card paq"><span class="tag"><i></i>Toda la red</span><h3>Campaña en la red</h3><ul><li>Tu tarjeta en el OBS de los aliados que elijas, en las fechas y horas que quieras</li><li>Conteo en vivo en YouTube, Twitch, Kick, Facebook y TikTok</li><li>Reporte por aliado y por plataforma</li></ul></div>
+  <div class="card paq"><span class="tag"><i></i>Revista + red</span><h3>Casa completa</h3><ul><li>Anuncio en la revista Game Effect del mes</li><li>Publicación en las redes de Game Effect</li><li>Campaña en la red, con su reporte</li></ul></div>
+  <div class="card paq"><span class="tag"><i></i>Universidades</span><h3>Campus</h3><ul><li>Presencia en eventos y torneos universitarios</li><li>Publicaciones en las redes de los clubes</li><li>Tu tarjeta en sus directos</li></ul></div>
+ </div>
+ <p class="nota">Precios a la medida: platícanos qué necesitas. Cada creador también tiene sus propios paquetes (por ejemplo, <a href="../patrocinios.html">Alexnier</a>).</p>
+</section>
+
+<section id="unete" class="unete card">
+ <div><h2 class="sin">¿Tienes una comunidad, canal o club universitario?</h2>
+ <p>Súmate a la Red Game Effect: llena el formulario, te damos tu tarjeta para OBS y entras en las campañas.</p></div>
+ <a class="boton" href="alta.html">Quiero unirme</a>
+</section>
+
+<section id="contacto">
+ <h2><span>06</span>Contacto</h2>
+ <p class="intro">¿Tienes una marca y quieres llegar a la red? Escríbenos.</p>
+ <div class="botones"><a class="boton" href="https://gameeffect.com.mx">gameeffect.com.mx</a><a class="boton sec" href="https://www.youtube.com/@GameEffectMX">YouTube</a></div>
+</section>
+</main>
+<footer><span>© 2026 Game Effect MX · Red Game Effect</span><span><a href="privacidad.html">Aviso de privacidad</a><a href="alta.html">Únete</a></span></footer>
+
+<script>
+const fmt = n => (n || 0).toLocaleString('es-MX');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const NOMBRE = { youtube: 'YouTube', twitch: 'Twitch', kick: 'Kick', facebook: 'Facebook', tiktok: 'TikTok', instagram: 'Instagram' };
+const SELLO = { verificado: '✓', estimado: '〜', declarado: '✎' };
+const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const pon = (sel, v) => document.querySelectorAll(sel).forEach(b => b.textContent = v);
+const json = async u => { try { return await (await fetch(u, { cache: 'no-cache' })).json(); } catch (e) { return null; } };
+
+(async () => {
+  const [r, m, c] = await Promise.all([json('red.json'), json('../mediakit.json'), json('../campanas/campanas.json')]);
+  if (m) {
+    const val = k => k.split('.').reduce((o, p) => (o || {})[p], m);
+    document.querySelectorAll('[data-m]').forEach(b => { const v = val(b.dataset.m); if (v != null && v !== '') b.textContent = typeof v === 'number' ? fmt(v) : v; });
+  }
+  if (!r) { document.querySelectorAll('#fichas .nota, #plataformas .nota, #camps .nota').forEach(p => p.textContent = 'No se pudieron cargar los datos; intenta más tarde.'); return; }
+  const t = r.totales || {}, s = t.seguidores || {};
+  const marcas = Object.fromEntries(((c || {}).campanas || []).map(k => [k.id, k.marca || k.id]));
+  const camps = (r.campanas || []).filter(k => marcas[k.id] && k.impresiones > 0);
+  const unis = (r.aliados || []).filter(a => a.tipo === 'universidad'), coms = (r.aliados || []).filter(a => a.tipo !== 'universidad');
+  // el total de la red incluye a la casa (suscriptores de YouTube de Game Effect, de mediakit.json)
+  pon('[data-t="seguidores"]', fmt((s.verificado || 0) + (s.estimado || 0) + (s.declarado || 0) + (((m || {}).game_effect || {}).suscriptores || 0)));
+  pon('[data-t="comunidades"]', fmt(t.comunidades)); pon('[data-t="universidades"]', t.universidades ? fmt(t.universidades) : 'Pronto');
+  pon('[data-t="estudiantes"]', fmt(t.estudiantes)); pon('[data-t="vistas"]', fmt(camps.reduce((x, k) => x + k.vistas, 0)));
+  pon('[data-t="clubes"]', fmt(unis.reduce((x, a) => x + ((a.universidad || {}).clubes || 0), 0)));
+  pon('[data-t="eventos"]', fmt(unis.reduce((x, a) => x + ((a.universidad || {}).eventos_anio || 0), 0)));
+  if (r.actualizado) { const [y, mo, d] = r.actualizado.slice(0, 10).split('-'); document.getElementById('actualizado').textContent = `Actualizado el ${+d} de ${MES[+mo - 1]} de ${y}.`; }
+
+  // seguidores por plataforma, partidos por sello
+  const pp = Object.entries(t.por_plataforma || {}).map(([p, v]) => [p, v, v.verificado + v.estimado + v.declarado]).sort((a, b) => b[2] - a[2]);
+  const max = Math.max(1, ...pp.map(x => x[2]));
+  document.getElementById('plataformas').innerHTML = pp.length ? pp.map(([p, v, tot]) => `<div class="pl"><span class="pn">${NOMBRE[p] || esc(p)}</span>
+    <div class="pb">${['verificado', 'estimado', 'declarado'].map(k => v[k] ? `<i class="${k}" style="width:${100 * v[k] / max}%" title="${k}: ${fmt(v[k])}"></i>` : '').join('')}</div><b>${fmt(tot)}</b></div>`).join('')
+    : '<p class="nota">Todavía no hay números.</p>';
+
+  const ficha = a => {
+    const nums = Object.entries(a.numeros || {}).map(([p, n]) => `<li><span>${NOMBRE[p] || esc(p)}</span><b>${fmt(n.n)}</b><span class="sello ${n.sello}" title="${n.sello}">${SELLO[n.sello] || ''}</span></li>`).join('');
+    const redes = Object.entries(a.redes || {}).map(([p, u]) => `<a href="${esc(u)}" rel="noopener" target="_blank">${NOMBRE[p] || esc(p)}</a>`).join('');
+    const u = a.universidad || {};
+    const uni = a.tipo === 'universidad' ? `<p class="uni">${[u.ciudad && esc(u.ciudad), u.estudiantes && fmt(u.estudiantes) + ' estudiantes', u.clubes && fmt(u.clubes) + ' clubes', u.eventos_anio && fmt(u.eventos_anio) + ' eventos al año'].filter(Boolean).join(' · ')}</p>` : '';
+    const camp = (a.campanas || {}).impresiones ? `<p class="camp">Campañas: <b>${fmt(a.campanas.impresiones)}</b> apariciones · <b>${fmt(a.campanas.vistas)}</b> personas en vivo</p>` : '';
+    const kit = a.id === 'alexnier' ? `<a class="kit" href="../patrocinios.html">Su media kit →</a>` : '';
+    return `<article class="ficha card">${a.logo ? `<img class="logo" src="${esc(a.logo)}" alt="">` : `<div class="logo ini">${esc((a.nombre || '?')[0])}</div>`}
+      <h3>${esc(a.nombre)}</h3><span class="tipo">${a.tipo === 'universidad' ? 'Universidad' : 'Comunidad'}</span>
+      ${a.descripcion ? `<p class="desc">${esc(a.descripcion)}</p>` : ''}${uni}<ul class="nums">${nums}</ul>${camp}<div class="redes">${redes}</div>${kit}</article>`;
+  };
+  document.getElementById('fichas').innerHTML = coms.map(ficha).join('') || '<p class="nota">Pronto, los primeros aliados.</p>';
+  document.getElementById('unis').innerHTML = unis.map(ficha).join('') || '<p class="nota">Muy pronto: las universidades con convenio.</p>';
+
+  document.getElementById('camps').innerHTML = camps.length ? camps.map(k => `<article class="card camp-c"><span class="tag"><i></i>${esc(marcas[k.id])}</span>
+    <div class="fila"><div><b>${fmt(k.impresiones)}</b><span>apariciones</span></div><div><b>${fmt(k.vistas)}</b><span>personas en vivo</span></div><div><b>${fmt(k.pico)}</b><span>pico</span></div><div><b>${fmt(k.aliados)}</b><span>canales</span></div></div>
+    <p class="nota">${fmt(k.verificadas)} verificadas${k.estimadas ? ` · ${fmt(k.estimadas)} estimadas (TikTok)` : ''}${Object.keys(k.plataformas || {}).length ? ' · ' + Object.entries(k.plataformas).map(([p, v]) => `${NOMBRE[p] || esc(p)} ${fmt(v)}`).join(' · ') : ''}</p></article>`).join('')
+    : '<p class="nota">Todavía no hay campañas.</p>';
+})();
+</script>
+</body></html>

@@ -1,0 +1,80 @@
+{
+ "actualizado": "2026-12-03 12:22",
+ "aliados": [
+  {
+   "id": "alexnier",
+   "tipo": "comunidad",
+   "nombre": "Alexnier",
+   "descripcion": "Directos de videojuegos retro y modernos en español, de martes a sábado, con Lumi.",
+   "logo": "logos/alexnier.png",
+   "redes": {
+    "youtube": "https://www.youtube.com/channel/UCCdCqcU1KpL0PyVr63vOMlw",
+    "twitch": "https://www.twitch.tv/alexnier_",
+    "facebook": "https://www.facebook.com/profile.php?id=338161729386361",
+    "tiktok": "https://www.tiktok.com/@alexnier_",
+    "instagram": "https://www.instagram.com/alexnier_"
+   },
+   "numeros": {
+    "youtube": {
+     "n": 597,
+     "sello": "verificado",
+     "fecha": "2026-12-03"
+    },
+    "facebook": {
+     "n": 43,
+     "sello": "verificado",
+     "fecha": "2026-12-03"
+    },
+    "tiktok": {
+     "n": 61,
+     "sello": "estimado",
+     "fecha": "2026-12-03"
+    }
+   },
+   "campanas": {
+    "impresiones": 51,
+    "vistas": 248,
+    "pico": 12
+   }
+  }
+ ],
+ "totales": {
+  "comunidades": 1,
+  "universidades": 0,
+  "estudiantes": 0,
+  "por_plataforma": {
+   "youtube": {
+    "verificado": 597,
+    "estimado": 0,
+    "declarado": 0
+   },
+   "facebook": {
+    "verificado": 43,
+    "estimado": 0,
+    "declarado": 0
+   },
+   "tiktok": {
+    "verificado": 0,
+    "estimado": 61,
+    "declarado": 0
+   }
+  },
+  "seguidores": {
+   "verificado": 640,
+   "estimado": 61,
+   "declarado": 0
+  }
+ },
+ "campanas": [
+  {
+   "id": "game-effect",
+   "impresiones": 51,
+   "vistas": 248,
+   "verificadas": 248,
+   "estimadas": 0,
+   "pico": 12,
+   "aliados": 1,
+   "plataformas": {}
+  }
+ ]
+}
