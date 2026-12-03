@@ -320,7 +320,11 @@
 <section id="apoyo">
  <h2><span class="cinta mor">Apoya al canal <small>サポート</small></span></h2>
  <div class="tarjetas">
-  <div class="tarjeta papel"><h3>Ko-fi</h3><p>Contenido gratis de Lumi y, si quieres, un tip de $1 al mes. Tu apoyo hace posible el canal.</p><a class="boton" href="https://ko-fi.com/alexnier">Apoyar</a></div>
+  <div class="tarjeta papel"><h3>Ko-fi</h3><p>Contenido gratis de Lumi y, si quieres, un tip de $1 al mes. Tu apoyo hace posible el canal.</p>
+   <!-- 3 dic 2026: meta mensual de Ko-fi (tablero.json → meta_kofi; bot apoyos.meta_kofi). Sin meta, no sale. -->
+   <div id="meta-kofi" style="display:none;margin:4px 0 14px"><b id="meta-kofi-t" style="font-family:var(--f-titulo);text-transform:uppercase;letter-spacing:.03em"></b>
+    <div style="height:14px;border:3px solid var(--tinta);border-radius:8px;background:#fff;overflow:hidden;margin-top:6px"><i id="meta-kofi-b" style="display:block;height:100%;width:0;background:var(--marca)"></i></div></div>
+   <a class="boton" href="https://ko-fi.com/alexnier">Apoyar</a></div>
   <div class="tarjeta papel"><h3>Game Effect</h3><p>La revista digital de videojuegos de México: reseñas, noticias, retro y entrevistas.</p><a class="boton" href="https://gameeffect.com.mx">Leerla gratis</a></div>
  </div>
 </section>
@@ -385,6 +389,12 @@
 })();
 </script>
 <script>
+(async () => {   /* 3 dic 2026: meta mensual de Ko-fi (tablero.json → meta_kofi) */
+  try { const m = (await (await fetch('tablero.json', { cache: 'no-cache' })).json()).meta_kofi || {};
+    if (m.monto) { document.getElementById('meta-kofi-t').textContent = `Meta del mes: $${Math.round(m.juntado || 0)} de $${m.monto}`;
+      document.getElementById('meta-kofi-b').style.width = Math.min(100, 100 * (m.juntado || 0) / m.monto) + '%';
+      document.getElementById('meta-kofi').style.display = ''; } } catch (e) {}
+})();
 (async () => {   /* 21 nov 2026: Fieles del chat (tablero.json) */
   try {
     const t = await (await fetch('tablero.json', { cache: 'no-cache' })).json(); let algo = false;
