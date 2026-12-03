@@ -1,5 +1,5 @@
 {
- "actualizado": 1796263691,
+ "actualizado": 1796269231,
  "sugerencias": [],
  "mvp": {
   "nombre": "MAURICIOFARFANREZA",
@@ -18,51 +18,39 @@
  "rachas": [
   {
    "nombre": "MAURICIOFARFANREZA",
-   "racha": 11,
+   "racha": 12,
+   "total": 12,
+   "insignia": "Leyenda de la red"
+  },
+  {
+   "nombre": "alcoholizamedia",
+   "racha": 2,
    "total": 11,
-   "insignia": "Leyenda de la red"
+   "insignia": ""
   },
   {
-   "nombre": "MorgilCharlotte",
-   "racha": 10,
-   "total": 10,
-   "insignia": "Leyenda de la red"
-  },
-  {
-   "nombre": "Caadzy",
-   "racha": 4,
-   "total": 8,
-   "insignia": "Señal estable"
-  },
-  {
-   "nombre": "marckorojas7703",
-   "racha": 4,
-   "total": 8,
-   "insignia": "Señal estable"
-  },
-  {
-   "nombre": "eduardomartinezdominguez8612",
-   "racha": 3,
-   "total": 4,
-   "insignia": "Señal estable"
+   "nombre": "Axes_1138",
+   "racha": 2,
+   "total": 5,
+   "insignia": ""
   }
  ],
  "top_mes": [
   {
    "nombre": "alcoholizamedia",
-   "pts": 97
+   "pts": 107
   },
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 85
+   "pts": 92
+  },
+  {
+   "nombre": "Axes_1138",
+   "pts": 61
   },
   {
    "nombre": "MorgilCharlotte",
    "pts": 58
-  },
-  {
-   "nombre": "Axes_1138",
-   "pts": 53
   },
   {
    "nombre": "eduardomartinezdominguez8612",
