@@ -17,7 +17,7 @@
      con el reporte semanal). El bloque de Game Effect usa SU marca (revista/DESIGN.md: Barlow Condensed, naranja #F5812B, negro;
      nunca morado). Lumi solo aparece en lo de Alexnier.
      3 dic 2026 (junta con Vick y Jacobo) · SE SEPARÓ: esta queda como la página INDIVIDUAL de Alexnier (sus números, su audiencia
-     y sus paquetes). Lo de Game Effect y el paquete «Casa completa» se pasaron a la RED GAME EFFECT (red/index.html), que junta a
+     y sus paquetes). Lo de Game Effect y el paquete «Casa completa» se pasaron a la RED GAME EFFECT (https://game-effect-mx.github.io/red/, antes red/index.html), que junta a
      todos los aliados con la marca de Game Effect; aquí queda una tarjeta que lleva a la red. -->
 <style>
 .numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -42,13 +42,13 @@
 </style>
 </head><body><div class="envoltura"><div class="kana">スポンサー</div>
 <header><a href="index.html"><img src="img/logo.png" alt="ALEXNIER · Retro & Modern Gaming"></a>
- <nav><a href="index.html">Inicio</a><a href="#casas">Mi canal</a><a href="#paquetes">Paquetes</a><a href="red/">Red Game Effect</a><a href="#contacto">Contacto</a></nav></header>
+ <nav><a href="index.html">Inicio</a><a href="#casas">Mi canal</a><a href="#paquetes">Paquetes</a><a href="https://game-effect-mx.github.io/red/">Red Game Effect</a><a href="#contacto">Contacto</a></nav></header>
 
 <div class="hero">
  <div class="txt">
   <span class="cinta osc"><i class="punto"></i>Patrocinios <small>スポンサー</small></span>
   <h1 class="titulo"><span data-t="TU MARCA">TU MARCA</span><span class="l2" data-t="EN EL DIRECTO">EN EL DIRECTO</span></h1>
-  <p><b>Alexnier</b>: directos de videojuegos retro y modernos en español, de martes a sábado a las 6:00 PM (Pacífico), con <b>Lumi</b>, la co-presentadora de los 90. Soy parte de la <a href="red/"><b>Red Game Effect</b></a>, la red de comunidades y universidades de la revista de videojuegos de México.</p>
+  <p><b>Alexnier</b>: directos de videojuegos retro y modernos en español, de martes a sábado a las 6:00 PM (Pacífico), con <b>Lumi</b>, la co-presentadora de los 90. Soy parte de la <a href="https://game-effect-mx.github.io/red/"><b>Red Game Effect</b></a>, la red de comunidades y universidades de la revista de videojuegos de México.</p>
   <a class="boton" href="#contacto">Hablemos</a>
  </div>
  <img class="lumi" src="img/lumi.webp" alt="Lumi saludando">
@@ -62,7 +62,7 @@
    <div class="fila"><div><b data-k="alexnier.suscriptores">597</b><span>suscriptores</span></div><div><b data-k="alexnier.vistas_mes">2,744</b><span>vistas al mes</span></div><div><b data-k="alexnier.horas_mes">354</b><span>horas vistas al mes</span></div></div>
    <div class="aud" data-aud="alexnier"></div>
   </div>
-  <a class="ge casa" href="red/" style="text-decoration:none;display:block">
+  <a class="ge casa" href="https://game-effect-mx.github.io/red/" style="text-decoration:none;display:block">
    <img class="logo" src="campanas/arte/game-effect-blanco.svg" alt="Game Effect">
    <h3>Red Game Effect</h3><div class="sub">Soy parte de la red de la revista de videojuegos de México: comunidades, creadores y universidades, con campañas medidas en YouTube, Twitch, Kick, Facebook y TikTok.</div>
    <div class="fila"><div><b data-r="seguidores">—</b><span>seguidores en la red</span></div><div><b data-r="aliados">—</b><span>aliados</span></div><div><b>→</b><span>ver la red</span></div></div>
@@ -95,7 +95,7 @@
  <h2><span class="cinta mor">Paquetes <small>パック</small></span></h2>
  <div class="paquetes">
   <div class="papel paq"><span class="tag">ALEXNIER</span><h3>En el directo</h3><ul><li>Tu tarjeta en pantalla durante los directos de una semana, con conteo de vistas</li><li>Lumi menciona tu marca con su voz (hasta 3 veces por directo)</li><li>Tu enlace en la descripción de los directos</li></ul></div>
-  <a class="ge paq" href="red/#paquetes" style="text-decoration:none;display:block"><span class="tag" style="background:#F5812B;color:#111">RED GAME EFFECT</span><h3>Más alcance</h3><ul style="color:#F3EBDD"><li>Tu campaña en toda la red: comunidades, creadores y universidades</li><li>Anuncio en la revista Game Effect</li><li>Conteo en todas las plataformas</li></ul></a>
+  <a class="ge paq" href="https://game-effect-mx.github.io/red/#paquetes" style="text-decoration:none;display:block"><span class="tag" style="background:#F5812B;color:#111">RED GAME EFFECT</span><h3>Más alcance</h3><ul style="color:#F3EBDD"><li>Tu campaña en toda la red: comunidades, creadores y universidades</li><li>Anuncio en la revista Game Effect</li><li>Conteo en todas las plataformas</li></ul></a>
   <div class="papel paq"><span class="tag">A TU MEDIDA</span><h3>Directo patrocinado</h3><ul><li>Un directo dedicado a tu juego o producto, con reseña honesta y el chat participando</li><li>Un Short del mejor momento</li><li>Clips en Facebook, Instagram, TikTok, Threads y Shorts</li></ul></div>
  </div>
  <p class="actualizado">Los precios se platican según lo que necesites.</p>
@@ -136,8 +136,8 @@
     const suma = k => (a[k] || 0) + (g[k] || 0);
     const J = { suscriptores: suma('suscriptores').toLocaleString('es-MX'), vistas_mes: Math.round(suma('vistas_mes') / 1000) + ' mil', horas_mes: suma('horas_mes').toLocaleString('es-MX') };
     document.querySelectorAll('[data-j]').forEach(b => { if (suma(b.dataset.j)) b.textContent = J[b.dataset.j]; });
-    try {   /* 3 dic 2026: totales de la Red Game Effect (red/red.json) */
-      const r = await (await fetch('red/red.json', { cache: 'no-cache' })).json(), s = (r.totales || {}).seguidores || {};
+    try {   /* 3 dic 2026: totales de la Red Game Effect (game-effect-mx.github.io/red/red.json; GitHub Pages deja leerlo desde aquí) */
+      const r = await (await fetch('https://game-effect-mx.github.io/red/red.json', { cache: 'no-cache' })).json(), s = (r.totales || {}).seguidores || {};
       const tot = (s.verificado || 0) + (s.estimado || 0) + (s.declarado || 0);
       document.querySelectorAll('[data-r="seguidores"]').forEach(b => { if (tot) b.textContent = tot.toLocaleString('es-MX'); });
       document.querySelectorAll('[data-r="aliados"]').forEach(b => b.textContent = (r.aliados || []).length);
