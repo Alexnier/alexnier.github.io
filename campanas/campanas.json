@@ -69,46 +69,11 @@
    "canales": [
     "*"
    ],
-   "activa": false,
+   "activa": true,
    "voz_cada_min": 40,
    "voz_max": 3,
    "lumi_dice": "¡Juega la demo!",
-   "_nota": "4 dic 2026: campaña con Bandprice (press kit en Descargas). PAUSADA hasta que Game Effect confirme fechas y canales: para prenderla, activa: true. Demo y Kickstarter salen el 8 de dic (nota de prensa); Kickstarter hasta el 15 ene 2027.",
-   "id": "twic-anuncio",
-   "titulo": "Demo gratis el 8 de diciembre",
-   "mensaje": "Juego mexicano de sigilo en pixel art. Agrégalo a tu wishlist en Steam.",
-   "enlace": "thewarinchiapas.com",
-   "inicio": "2026-12-05",
-   "fin": "2026-12-07",
-   "placa_texto": "Demo · 8 dic",
-   "portada_sello": "8 DIC",
-   "voz": [
-    "El 8 de diciembre sale la demo gratis de The War in Chiapas, un juego mexicano de sigilo en pixel art. Agréguenlo a su wishlist en Steam.",
-    "¿Ya conocen The War in Chiapas? Sigilo, estrategia y pixel art hecho en México. Demo gratis en Steam este 8 de diciembre."
-   ]
-  },
-  {
-   "marca": "The War in Chiapas",
-   "logo_claro": "twic-logo-negro.png",
-   "logo_oscuro": "twic-logo-blanco.png",
-   "color": "#10140F",
-   "acento": "#C8202C",
-   "placa_fondo": "#10140F",
-   "placa_acento": "#C8202C",
-   "portada": "twic-portada.jpg",
-   "qr": "qr-twic-steam.svg",
-   "dias": [],
-   "horas": "17:00-23:59",
-   "cada_min": 20,
-   "dura_seg": 25,
-   "canales": [
-    "*"
-   ],
-   "activa": false,
-   "voz_cada_min": 40,
-   "voz_max": 3,
-   "lumi_dice": "¡Juega la demo!",
-   "_nota": "4 dic 2026: campaña con Bandprice (press kit en Descargas). PAUSADA hasta que Game Effect confirme fechas y canales: para prenderla, activa: true. Demo y Kickstarter salen el 8 de dic (nota de prensa); Kickstarter hasta el 15 ene 2027.",
+   "_nota": "4 dic 2026: campaña con Bandprice. ACTIVA del 8 dic 2026 al 15 ene 2027 (demo gratis en Steam + Kickstarter), decidido por Alex; antes del 8 no sale nada. Canales: todos los aliados con la fuente de OBS.",
    "id": "twic-demo",
    "titulo": "Demo gratis ya en Steam",
    "mensaje": "Juega The War in Chiapas y apóyalo en Kickstarter hasta el 15 de enero.",
