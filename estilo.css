@@ -1,6 +1,7 @@
 /* ALEXNIER · sitio (20 nov 2026), estilo «Canal 404»: el mismo sistema de los overlays v7 y de Lumi Studio
    (studio/html/sistema/marca.css + c404.css): CEL (contorno de tinta + sombra dura), PAPEL, CINTAS moradas, TRAMA de puntos.
-   Más morado que rosa. Letras: Anton (títulos), Space Mono (datos), Zen Kaku Gothic New (japonés). */
+   Más morado que rosa. Letras: Anton (títulos), Space Mono (datos), Zen Kaku Gothic New (japonés).
+   MARCAS SEPARADAS (Alex, 4 dic 2026): solo del canal; nada de Game Effect aquí (ver studio/LEEME.md). */
 :root{--noche:#0D0716;--tinta:#12061F;--morado:#6B2FB0;--marca:#9B4DE0;--lavanda:#C46BFF;--lav-clara:#E7C2FF;--papel:#FFF3FC;--rec:#FF5A8A;
  --f-titulo:'Anton',Impact,sans-serif;--f-dato:'Space Mono',ui-monospace,monospace;--f-jp:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
