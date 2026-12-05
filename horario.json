@@ -6,16 +6,9 @@
  },
  "semana": [
   {
-   "dia": "VIE",
-   "fecha": "4/12",
-   "hoy": true,
-   "tipo": "directo",
-   "texto": "Directo"
-  },
-  {
    "dia": "SÁB",
    "fecha": "5/12",
-   "hoy": false,
+   "hoy": true,
    "tipo": "directo",
    "texto": "Directo"
   },
@@ -52,6 +45,13 @@
   {
    "dia": "JUE",
    "fecha": "10/12",
+   "hoy": false,
+   "tipo": "directo",
+   "texto": "Directo"
+  },
+  {
+   "dia": "VIE",
+   "fecha": "11/12",
    "hoy": false,
    "tipo": "directo",
    "texto": "Directo"
