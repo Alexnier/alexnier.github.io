@@ -7,11 +7,14 @@
       cruzan la pantalla al salir y se van al entrar (como el stinger de Lumi en OBS). DURACION ms.
    4. APP: registra sw.js (se puede instalar y abre sin internet lo que ya viste) y enseña «Instalar la app» cuando el navegador
       lo permite; en iPhone explica «Compartir → Agregar a inicio».
-   Todo respeta «reducir movimiento» del sistema (sin animaciones). Opciones (aquí): SECCIONES, ESCALON, DURACION. */
+   5. AVISOS «EN VIVO»: los botones [data-avisos] activan/quitan las notificaciones de cuando empieza el directo (Web Push; las
+      manda la laptop: bot integrations/canal_avisos.py, por Tailscale Funnel en AVISOS). En iPhone solo funcionan con la app
+      instalada (Apple lo pide así): si no, el botón explica cómo instalarla.
+   Todo respeta «reducir movimiento» del sistema (sin animaciones). Opciones (aquí): SECCIONES, ESCALON, DURACION, AVISOS. */
 (() => {
   const SECCIONES = { '': 'Inicio', 'directos': 'Directos', 'lumi': 'Lumi', 'comunidad': 'Comunidad', 'tienda': 'Tienda', 'resenas': 'Reseñas' };
   const KANA = { '': 'ホーム', 'directos': 'ライブ', 'lumi': 'ルミ', 'comunidad': '常連', 'tienda': 'ショップ', 'resenas': 'レビュー' };
-  const ESCALON = 0.08, DURACION = 520;
+  const ESCALON = 0.08, DURACION = 520, AVISOS = 'https://lumichan.tail13f4d9.ts.net/canal/avisos';
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const raiz = new URL(document.querySelector('base')?.href || './', location.href);   // la raíz del sitio (las secciones usan <base href="../">)
   const seccionDe = u => { const r = new URL(u, location.href).pathname.slice(raiz.pathname.length).split('/')[0]; return r === 'index.html' ? '' : r in SECCIONES ? r : (r.endsWith('.html') ? null : r); };
@@ -80,4 +83,30 @@
     if (!t) { t = document.createElement('div'); t.className = 'aviso-app papel'; document.body.appendChild(t); }
     t.textContent = ayuda; t.classList.add('ve'); setTimeout(() => t.classList.remove('ve'), 6000);
   }));
+
+  // 5. avisos «en vivo»
+  const avisar = m => { let t = document.querySelector('.aviso-app'); if (!t) { t = document.createElement('div'); t.className = 'aviso-app papel'; document.body.appendChild(t); }
+    t.textContent = m; t.classList.add('ve'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('ve'), 6000); };
+  const b64 = s => { const p = '='.repeat((4 - s.length % 4) % 4), r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+  const puede = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const suscripcion = async () => puede ? (await navigator.serviceWorker.ready).pushManager.getSubscription() : null;
+  const pintar = async () => { const s = await suscripcion().catch(() => null);
+    document.querySelectorAll('[data-avisos]').forEach(b => { b.classList.toggle('activo', !!s); const t = b.querySelector('.t') || b; t.textContent = s ? '✓ Te aviso cuando empiece · quitar' : '🔔 Avísame cuando haya directo'; }); };
+  document.querySelectorAll('[data-avisos]').forEach(b => b.addEventListener('click', async e => {
+    e.preventDefault();
+    if (!puede) { avisar(ios && !enApp ? 'En iPhone los avisos funcionan con la app: toca «Compartir» → «Agregar a inicio» y actívalos desde ahí.' : 'Este navegador no puede recibir avisos.'); return; }
+    try {
+      const ya = await suscripcion();
+      if (ya) { await fetch(AVISOS + '/baja', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: ya.endpoint }) }).catch(() => 0);
+        await ya.unsubscribe(); avisar('Listo: ya no te llegan avisos.'); return pintar(); }
+      if (await Notification.requestPermission() !== 'granted') { avisar('Para avisarte, permite las notificaciones de esta página en tu navegador.'); return; }
+      const { llave } = await (await fetch(AVISOS + '/llave')).json();
+      const sub = await (await navigator.serviceWorker.ready).pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(llave) });
+      const ua = /android/i.test(navigator.userAgent) ? 'android' : /iphone|ipad/i.test(navigator.userAgent) ? 'iphone' : 'pc';
+      const r = await fetch(AVISOS + '/alta', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sub: sub.toJSON(), ua }) });
+      if (!r.ok) throw new Error('alta');
+      avisar('¡Listo! Te aviso en cuanto empiece el directo.'); pintar();
+    } catch (err) { avisar('No se pudo activar los avisos. Intenta otra vez en un rato.'); }
+  }));
+  if (document.querySelector('[data-avisos]')) pintar();
 })();

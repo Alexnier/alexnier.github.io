@@ -240,3 +240,7 @@ header .logo img{height:52px}
 @media (display-mode:standalone){body{padding-top:env(safe-area-inset-top)}}
 @media (prefers-reduced-motion:reduce){.por-entrar{opacity:1}.stinger{display:none}*{animation:none!important;transition:none!important}}
 .envoltura{overflow-x:clip}   /* 4 dic 2026: el kana grande de la orilla ya no saca la página de lado en el celular (clip no rompe el menú fijo) */
+/* 4 dic 2026 · botón de avisos «en vivo» (comun.js → 5) */
+button.boton{cursor:pointer;font-family:var(--f-titulo)}
+.boton.avisos{margin-top:14px}.boton.avisos.activo{background:var(--tinta);border-color:var(--lavanda);box-shadow:4px 4px 0 var(--marca)}
+.todos .boton.avisos{margin-top:0}

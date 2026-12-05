@@ -3,8 +3,10 @@
      lo último guardado.
    · Estilos, código e imágenes: lo guardado al instante y se actualiza por detrás.
    · No toca red/ ni campanas/ (la tarjeta de OBS) ni nada de otros sitios (YouTube, Google Fonts, la tienda).
+   · AVISOS (4 dic 2026): «🔴 ALEXNIER EN VIVO» llega por Web Push desde la laptop (bot integrations/canal_avisos.py) con
+     {titulo, texto, url}; al tocarlo abre el directo.
    Cambiar VERSION cuando cambien PAGINAS o PIEZAS (borra lo viejo). Opciones (aquí): VERSION, PAGINAS, PIEZAS. */
-const VERSION = 'alexnier-v1';
+const VERSION = 'alexnier-v2';
 const PAGINAS = ['/', '/directos/', '/lumi/', '/comunidad/', '/tienda/', '/resenas/'];
 const PIEZAS = ['/estilo.css', '/comun.js', '/manifest.webmanifest', '/img/logo.png', '/img/lumi.webp', '/img/avatar.webp',
   '/img/app/icono-192.png', '/img/lumi-agenda.webp', '/img/chibi-gameboy-2.webp', '/img/chibi-v-guino-1.webp',
@@ -27,3 +29,9 @@ self.addEventListener('fetch', e => {
     return x || red;
   }));
 });
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data.json(); } catch (_) { d = { titulo: 'ALEXNIER', texto: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.titulo || 'ALEXNIER', { body: d.texto || '', icon: '/img/app/icono-192.png',
+    badge: '/img/app/icono-mask-192.png', tag: 'directo', renotify: true, data: { url: d.url || '/' } }));
+});
+self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(clients.openWindow(e.notification.data.url || '/')); });
