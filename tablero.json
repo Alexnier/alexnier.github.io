@@ -1,5 +1,5 @@
 {
- "actualizado": 1796454800,
+ "actualizado": 1796456605,
  "meta_kofi": {
   "texto": "Apoyo al canal de este mes",
   "monto": 30,
@@ -7,23 +7,18 @@
   "moneda": "USD",
   "enlace": "ko-fi.com/alexnier"
  },
- "sugerencias": [
-  {
-   "juego": "nombre polloyo",
-   "votos": 1
-  }
- ],
+ "sugerencias": [],
  "mvp": {
-  "nombre": "Axes_1138",
-  "juego": "Neon Genesis Evangelion",
-  "fecha": "2026-12-02"
+  "nombre": "MAURICIOFARFANREZA",
+  "juego": "Phantom Blade Zero",
+  "fecha": "2026-12-04"
  },
  "canal": {
   "suscriptores": 596,
   "vistas": 111983,
   "videos": 431,
-  "mensajes_directo": 810,
-  "horas_directo": 4.2,
+  "mensajes_directo": 819,
+  "horas_directo": 4.5,
   "personas_mes": 41
  },
  "mes": "diciembre",
