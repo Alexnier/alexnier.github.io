@@ -258,3 +258,5 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
  .resumenes .resumen:first-child b{font-size:1.3rem}}
 /* la app como una red más (data-instalar, comun.js → 4) */
 .red.app{background:linear-gradient(165deg,#5a1f9c,#2b1250)}
+/* 5 dic 2026 · el lema del canal arriba del texto de la portada */
+.hero p.lema{font-size:1.15rem;line-height:1.45;color:#fff;margin-bottom:6px}
