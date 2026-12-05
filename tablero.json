@@ -1,9 +1,9 @@
 {
- "actualizado": 1796456605,
+ "actualizado": 1796465674,
  "meta_kofi": {
   "texto": "Apoyo al canal de este mes",
   "monto": 30,
-  "juntado": 0,
+  "juntado": 0.0,
   "moneda": "USD",
   "enlace": "ko-fi.com/alexnier"
  },
@@ -16,7 +16,7 @@
  "canal": {
   "suscriptores": 596,
   "vistas": 111983,
-  "videos": 431,
+  "videos": 432,
   "mensajes_directo": 819,
   "horas_directo": 4.5,
   "personas_mes": 41
