@@ -11,17 +11,17 @@
 <link rel="stylesheet" href="estilo.css"><script src="comun.js" defer></script>
 <!-- 20 nov 2026 · sitio de ALEXNIER con el estilo «Canal 404». La sección «Lumichan» describe la app para la revisión de TikTok
      (no quitarla mientras se use la app de TikTok). El horario se calcula en el navegador desde la hora base (6:00 PM de Tijuana). -->
+<!-- 4 dic 2026 (noche) · UNA SOLA PÁGINA (opinión de diseño aceptada por Alex: la página reemplaza al Linktree y casi todos
+     llegan del celular; cada sección aparte tenía 1–2 bloques). Orden por lo que busca la gente: en vivo/horario, directos,
+     resúmenes de Lumi, tienda y apoyo, redes, Lumi (probadita), reseñas (3), comunidad. El menú salta a cada parte (comun.js
+     marca la que estás viendo). Solo quedan aparte lumi/ (ficha completa) y resenas/ (todas); directos/, comunidad/ y tienda/
+     solo mandan a su parte de esta página (enlaces viejos). Antes: -->
 <!-- 4 dic 2026 · SECCIONES con su propia página (directos/, lumi/, comunidad/, tienda/, resenas/), animaciones de los overlays (comun.js: entrada «v7in» de OBS al aparecer y transición tipo stinger entre secciones) y APP instalable (manifest.webmanifest + sw.js). El menú está igual en cada página (si agregas una sección: en todas, en comun.js → SECCIONES y en sw.js → PAGINAS). -->
 </head><body data-pagina="inicio"><div class="envoltura"><div class="kana">アレクスニエル</div>
 <header><a class="logo" href="./"><img src="img/logo.png" alt="ALEXNIER · アレクスニエル · Retro & Modern Gaming"></a>
- <nav id="menu" aria-label="Secciones"><a href="./">Inicio</a><a href="directos/">Directos</a><a href="lumi/">Lumi</a><a href="comunidad/">Comunidad</a><a href="tienda/">Tienda</a><a href="resenas/">Reseñas</a></nav>
+ <nav id="menu" aria-label="Secciones"><a href="./">Inicio</a><a href="./#directos">Directos</a><a href="./#resumenes">Resúmenes</a><a href="./#tienda">Tienda</a><a href="./#lumi">Lumi</a><a href="./#resenas">Reseñas</a><a href="./#comunidad">Comunidad</a></nav>
  <span class="rec"><i class="punto"></i>REC <b>CH-404</b></span>
 </header>
-<script>
-/* 4 dic 2026: las secciones se mudaron a su propia página; los enlaces viejos (alexnier.github.io/#tienda…) siguen sirviendo */
-(() => { const m = { '#directos': 'directos/', '#lumi': 'lumi/', '#fieles': 'comunidad/', '#tienda': 'tienda/', '#apoyo': 'tienda/#apoyo', '#resenas': 'resenas/' };
-  if (m[location.hash]) location.replace(m[location.hash]); })();
-</script>
 <a class="envivo" id="envivo" hidden href="https://www.youtube.com/@ALEXNIER/live"><i class="punto"></i><b>En vivo ahora</b><span id="envivo-t"></span><em>▶ Ver</em></a>
 <!-- 20 nov 2026: vivo.json (lo actualiza GitHub cada 10 min, actualizar_directos.py) dice si ALEXNIER está en vivo -->
 <div class="hero">
@@ -46,16 +46,66 @@
  <a class="especial papel" id="especial" hidden><span class="cinta osc"><i class="punto"></i>Directo especial</span>
   <b id="esp-q"></b><span id="esp-d"></span><small id="esp-t"></small></a>
 </section>
-<section id="secciones">
- <h2><span class="cinta mor">Explora el canal <small>チャンネル</small></span></h2>
- <!-- 4 dic 2026: una tarjeta por sección (cada una lleva a su página). -->
- <div class="secciones">
-  <a class="sec panel" href="directos/"><span class="sec-k">ライブ</span><b>Directos</b><span>El más reciente y los anteriores, para que no te pierdas nada.</span><img src="img/chibi-gameboy-2.webp" alt="" loading="lazy"><em>Ver →</em></a>
-  <a class="sec panel" href="lumi/"><span class="sec-k">ルミ</span><b>Lumi</b><span>Quién es mi co-presentadora y todo lo que le puedes pedir en el chat.</span><img src="img/chibi-v-guino-1.webp" alt="" loading="lazy"><em>Conócela →</em></a>
-  <a class="sec panel" href="comunidad/"><span class="sec-k">常連</span><b>Comunidad</b><span>Rachas, el top del mes, cumpleaños y la votación del próximo juego.</span><img src="img/chibi-saluda-control-2.webp" alt="" loading="lazy"><em>Entra →</em></a>
-  <a class="sec panel" href="tienda/"><span class="sec-k">ショップ</span><b>Tienda y apoyo</b><span>Playeras del canal y la meta del mes en Ko-fi.</span><img src="img/chibi-asoma-1.webp" alt="" loading="lazy"><em>Ver →</em></a>
-  <a class="sec panel" href="resenas/"><span class="sec-k">レビュー</span><b>Reseñas</b><span>Lo que escribo en Game Effect, la revista digital de videojuegos de México.</span><img src="img/lumi-agenda.webp" alt="" loading="lazy"><em>Leer →</em></a>
-  <a class="sec panel app" href="#" data-instalar><span class="sec-k">アプリ</span><b>La app</b><span>Instala la página como app en tu celular o tu PC: con su ícono, abre al instante y te avisa cuando empiece el directo (si activas los avisos).</span><img src="img/app/icono-192.png" alt="" loading="lazy"><em>Instalar →</em></a>
+<section id="directos">
+ <h2><span class="cinta osc"><i class="punto"></i><span id="dir-t">Directos recientes</span> <small>ライブ</small></span></h2>
+ <!-- 20 nov 2026 (idea de Vick): el reproductor usa la lista automática de directos del canal (UULV + id del canal): YouTube la
+      actualiza sola, el más reciente va primero. Las series son las listas de reproducción por juego (se agregan a mano aquí). -->
+ <div class="directos">
+  <div class="tele panel"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UULVCdCqcU1KpL0PyVr63vOMlw" title="Directos recientes de ALEXNIER"
+   loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  <div class="todos papel"><h3>¿Te perdiste uno?</h3><p>Todos los directos se quedan en el canal. Aquí arriba está el más reciente y abajo los anteriores; en el canal están todos.</p>
+   <a class="boton" href="https://www.youtube.com/@ALEXNIER/streams">▶ Todos los directos</a>
+   <button class="boton avisos" type="button" data-avisos>🔔 Avísame cuando haya directo</button></div>
+ </div>
+ <h3 class="sub">Directos anteriores <small>アーカイブ</small></h3>
+ <!-- directos.json lo actualiza GitHub cada hora (actualizar_directos.py + .github/workflows/directos.yml); aquí van del 2.º al
+      7.º (el 1.º ya está en el reproductor). Si no carga, se esconde la sección. -->
+ <div class="series" id="anteriores"></div>
+ <script>
+ (async () => {
+  const caja = document.getElementById('anteriores');
+  try {
+   const xs = (await (await fetch('directos.json', { cache: 'no-cache' })).json()).slice(1, 7);
+   const fecha = f => { const d = new Date(f + 'T12:00:00'), h = Math.round((Date.now() - d) / 864e5);
+     return h <= 0 ? 'hoy' : h === 1 ? 'ayer' : h < 7 ? 'hace ' + h + ' días' : d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }); };
+   for (const x of xs) {
+    const a = document.createElement('a'); a.className = 'serie'; a.href = 'https://www.youtube.com/watch?v=' + x.id;
+    a.innerHTML = '<span class="mini"><img alt="" loading="lazy"><i></i></span><small></small><b></b>';
+    a.querySelector('img').src = 'https://i.ytimg.com/vi/' + x.id + '/hqdefault.jpg';
+    a.querySelector('i').textContent = '▶ ' + fecha(x.fecha);
+    a.querySelector('small').textContent = x.juego; a.querySelector('b').textContent = x.gancho;
+    caja.appendChild(a);
+   }
+   if (!xs.length) throw 0;
+  } catch (e) { caja.previousElementSibling.previousElementSibling.remove(); caja.previousElementSibling.remove(); caja.remove(); }
+ })();
+ </script>
+</section>
+<section id="resumenes" hidden>
+ <h2><span class="cinta mor">Resúmenes de Lumi <small>まとめ</small></span><img class="chibi-titulo" src="img/chibi-asoma-1.webp" alt="" loading="lazy"></h2>
+ <!-- 4 dic 2026 (Alex: «agrega los videos, que sean 3, para promocionar los resúmenes de Lumi»): los 3 resúmenes largos más
+      nuevos (resumenes.json; lo actualiza GitHub cada 10 min con actualizar_directos.py: videos del canal cuyo título termina
+      en «(Resumen)», como los titula Lumi autónoma). El más nuevo va grande. Si no hay, la sección no sale. -->
+ <p class="intro">¿No alcanzaste el directo? Lumi lo resume en unos minutos: los jefes, las muertes y lo mejor del chat.</p>
+ <div class="resumenes" id="resumenes-l"></div>
+ <a class="boton" href="https://www.youtube.com/@ALEXNIER/search?query=Resumen">▶ Todos los resúmenes</a>
+</section>
+<section id="tienda">
+ <h2><span class="cinta mor">Tienda <small>ショップ</small></span></h2>
+ <!-- 20 nov 2026: tienda.json (los productos más nuevos de Niño Gamer; lo actualiza GitHub cada 10 min). Si no carga, quedan el texto y el botón. -->
+ <p class="intro">Playeras y sudaderas del canal en <b>Niño Gamer</b>, con envíos a todo México.</p>
+ <div class="productos" id="productos"></div>
+ <a class="boton" href="https://ninogamer.com/creadores/gameeffectmx">Ver toda la tienda</a>
+</section>
+<section id="apoyo">
+ <h2><span class="cinta mor">Apoya al canal <small>サポート</small></span></h2>
+ <div class="tarjetas">
+  <div class="tarjeta papel"><h3>Ko-fi</h3><p>Contenido gratis de Lumi y, si quieres, un tip de $1 al mes. Tu apoyo hace posible el canal.</p>
+   <!-- 3 dic 2026: meta mensual de Ko-fi (tablero.json → meta_kofi; bot apoyos.meta_kofi). Sin meta, no sale. -->
+   <div id="meta-kofi" style="display:none;margin:4px 0 14px"><b id="meta-kofi-t" style="font-family:var(--f-titulo);text-transform:uppercase;letter-spacing:.03em"></b>
+    <div style="height:14px;border:3px solid var(--tinta);border-radius:8px;background:#fff;overflow:hidden;margin-top:6px"><i id="meta-kofi-b" style="display:block;height:100%;width:0;background:var(--marca)"></i></div></div>
+   <a class="boton" href="https://ko-fi.com/alexnier">Apoyar</a></div>
+  <div class="tarjeta papel"><h3>Game Effect</h3><p>La revista digital de videojuegos de México: reseñas, noticias, retro y entrevistas.</p><a class="boton" href="https://gameeffect.com.mx">Leerla gratis</a></div>
  </div>
 </section>
 <section id="redes">
@@ -66,8 +116,88 @@
   <a class="red panel" href="https://www.tiktok.com/@alexnier_"><span class="ic">♪</span><div><b>TikTok</b><span>@Alexnier_</span></div></a>
   <a class="red panel" href="https://www.instagram.com/alexnier_"><span class="ic">◎</span><div><b>Instagram</b><span>@alexnier_</span></div></a>
   <a class="red panel" href="https://x.com/Alexnier_"><span class="ic">✕</span><div><b>X</b><span>@Alexnier_</span></div></a>
+  <a class="red panel app" href="#" data-instalar><span class="ic">⬇</span><div><b>La app</b><span>Instálala: avisa cuando hay directo</span></div></a>
   <a class="red panel" href="https://discord.gg/Cs3nYrgDSr"><span class="ic">◉</span><div><b>Discord</b><span>discord.gg/Cs3nYrgDSr</span></div></a>
  </div>
+</section>
+<section id="lumi">
+ <h2><span class="cinta osc">Conoce a Lumi <small>ルミ</small></span></h2>
+ <!-- 4 dic 2026: probadita de Lumi; la ficha completa con todos los comandos sigue en lumi/ (es larga y se comparte sola). -->
+ <div class="conoce">
+  <img class="lumi-gb" src="img/lumi-agenda.webp" alt="Lumi pensando con su agenda en la mano" loading="lazy">
+  <div class="papel ficha">
+   <h3>Mi co-presentadora</h3>
+   <p><b>Lumi</b> (Rumi Kisaragi) es una chica de Setagaya, Tokio, que se quedó en la red en noviembre de 1998. Ama el City Pop, Final Fantasy VII y Evangelion, es sarcástica con cariño y está en cada directo: platica con el chat, me molesta cuando muero y lleva la cuenta de todo.</p>
+   <h4>Para empezar, en el chat</h4>
+   <ul class="cmds">
+    <li><code>lumi …</code><span>Háblale como a cualquiera: te contesta en voz</span></li>
+    <li><code>lumi di: …</code><span>Lo repite en voz (con filtro)</span></li>
+    <li><code>!trivia · !adivina</code><span>Juega con ella y gana monedas</span></li>
+    <li><code>!puntos</code><span>Tus monedas de Lumi</span></li>
+   </ul>
+   <a class="boton" href="lumi/">Todos sus comandos →</a>
+  </div>
+ </div>
+</section>
+<section id="resenas">
+ <h2><span class="cinta mor">Escribo en Game Effect <small>レビュー</small></span></h2>
+ <!-- 4 dic 2026: las 4 más nuevas (en el celular van de 2 en 2); todas siguen en resenas/. Se copian de resenas/index.html (si cambias una, cambia las dos). -->
+ <p class="intro">Además de jugar en directo, escribo reseñas y avances para la revista digital de videojuegos de México.</p>
+ <div class="resenas">
+  <article class="resena">
+   <a class="pag" href="https://gameeffect.com.mx/portfolio/ano-6-numero-1/"><img src="img/revista/castlevania-belmonts-curse.jpg" alt="Página de la reseña de Castlevania: Belmont&#x27;s Curse en Game Effect 53" loading="lazy"><span class="nota joya">Joya de<br>la corona</span></a>
+   <span class="tipo">Reseña · Game Effect 53</span>
+   <h3>Castlevania: Belmont&#x27;s Curse</h3>
+   <blockquote>«Castlevania: Belmont&#x27;s Curse es una joya que todo fan de la saga debe probar. Es una evolución de lo que deberíamos ver en la saga en 2D.»</blockquote>
+   <a class="mas" href="https://gameeffect.com.mx/portfolio/ano-6-numero-1/">Leer en Game Effect 53 →</a>
+  </article>
+  <article class="resena">
+   <a class="pag" href="https://gameeffect.com.mx/portfolio/ano-5-numero-9/"><img src="img/revista/star-fox.jpg" alt="Página de la reseña de Star Fox en Game Effect 51" loading="lazy"><span class="nota joya">¡Juegazo!</span></a>
+   <span class="tipo">Reseña · Game Effect 51</span>
+   <h3>Star Fox</h3>
+   <blockquote>«…este remake no reemplaza para nada a la versión original, pero es un regalazo poder jugarlo, y para mí supera con creces a las versiones anteriores.»</blockquote>
+   <a class="mas" href="https://gameeffect.com.mx/portfolio/ano-5-numero-9/">Leer en Game Effect 51 →</a>
+  </article>
+  <article class="resena">
+   <a class="pag" href="https://gameeffect.com.mx/portfolio/ano-5-numero-7/"><img src="img/revista/replaced.jpg" alt="Página de la avance de REPLACED en Game Effect 49" loading="lazy"></a>
+   <span class="tipo">Avance · Game Effect 49</span>
+   <h3>REPLACED</h3>
+   <blockquote>«Tras haber probado la demo técnica actual, podemos afirmar que, si el cyberpunk es lo tuyo, este lanzamiento debe estar obligatoriamente en tu radar.»</blockquote>
+   <a class="mas" href="https://gameeffect.com.mx/portfolio/ano-5-numero-7/">Leer en Game Effect 49 →</a>
+  </article>
+  <article class="resena">
+   <a class="pag" href="https://gameeffect.com.mx/portfolio/ano-5-numero-5/"><img src="img/revista/resident-evil-requiem.jpg" alt="Página de la avance de Resident Evil Requiem en Game Effect 47" loading="lazy"></a>
+   <span class="tipo">Avance · Game Effect 47</span>
+   <h3>Resident Evil Requiem</h3>
+   <blockquote>«Este 2026 traerá de regreso a uno de los pilares más grandes del terror en los videojuegos.»</blockquote>
+   <a class="mas" href="https://gameeffect.com.mx/portfolio/ano-5-numero-5/">Leer en Game Effect 47 →</a>
+  </article>
+ </div>
+ <a class="boton" href="resenas/">Todas mis reseñas →</a>
+</section>
+<section id="comunidad">
+ <!-- 4 dic 2026: antes era comunidad/ (página aparte); «Fieles del chat» se esconde si no hay datos (tablero.json). -->
+<div id="fieles" hidden>
+ <h2><span class="cinta mor">Fieles del chat <small>常連</small></span><img class="chibi-titulo" src="img/chibi-v-guino-1.webp" alt="" loading="lazy"></h2>
+ <!-- 21 nov 2026: tablero.json = GET :8765/tablero del bot (integrations/comunidad.tablero): rachas, top del mes, cumpleaños del
+      mes y la votación del próximo juego. Lo baja la PC cada 30 min (~/.local/bin/tablero-pagina.sh, timer de usuario
+      «tablero-pagina») y lo sube solo si cambió. Si no hay datos, la sección no sale.
+      27 nov 2026: también el MVP del último directo (bajo Rachas) y, si no hay votación abierta, los juegos más pedidos con
+      «!sugerir» en el chat (tablero.json → mvp, sugerencias). -->
+ <div class="fieles">
+  <div class="papel ficha" id="f-rachas"><h3>Rachas</h3><ol class="tabla" id="f-rachas-l"></ol><p class="nota" id="f-mvp"></p></div>
+  <div class="papel ficha" id="f-mes"><h3>Top de <span id="f-mes-n">este mes</span></h3><ol class="tabla" id="f-mes-l"></ol>
+   <p class="nota" id="f-cumples"></p></div>
+  <div class="papel ficha" id="f-voto"><h3 id="f-voto-t">Vota el próximo juego</h3><ul class="tabla votos" id="f-voto-l"></ul><p class="nota" id="f-voto-n">En el chat del directo: <b>!voto</b> y el número.</p></div>
+ </div>
+</div>
+<div id="discord">
+ <h2><span class="cinta osc">Fuera del directo <small>ディスコード</small></span></h2>
+ <div class="tarjetas">
+  <div class="tarjeta papel"><h3>Discord</h3><p>Platica con el chat entre directos, avisos de cuándo empezamos y los clips del día.</p><a class="boton" href="https://discord.gg/Cs3nYrgDSr">Entrar al Discord</a></div>
+  <div class="tarjeta papel"><h3>En el chat</h3><p>Rachas, monedas, trivias y votaciones se juegan en el chat del directo. Todos los comandos están en la página de Lumi.</p><a class="boton" href="lumi/">Comandos de Lumi</a></div>
+ </div>
+</div>
 </section>
 <section id="lumichan">
  <h2><span class="cinta osc">Lumichan · Lumi Studio</span></h2>
@@ -144,6 +274,60 @@
   document.getElementById('esp-d').textContent = t.toLocaleString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }) + ' (tu hora)';
   document.getElementById('esp-t').textContent = t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles' }) + ' Pacífico' + (e.donde ? ' · ' + e.donde : '');
  } catch (_) {}
+})();
+</script>
+<script>
+/* 4 dic 2026: Resúmenes de Lumi (resumenes.json) */
+(async () => {
+ try {
+  const xs = (await (await fetch('resumenes.json', { cache: 'no-cache' })).json()).slice(0, 3), caja = document.getElementById('resumenes-l');
+  if (!xs.length) return;
+  const fecha = f => { const d = new Date(f + 'T12:00:00'), h = Math.round((Date.now() - d) / 864e5);
+    return h <= 0 ? 'hoy' : h === 1 ? 'ayer' : h < 7 ? 'hace ' + h + ' días' : d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }); };
+  for (const x of xs) {
+   const a = document.createElement('a'); a.className = 'serie resumen'; a.href = 'https://www.youtube.com/watch?v=' + x.id;
+   a.innerHTML = '<span class="mini"><img alt="" loading="lazy"><i></i></span><small></small><b></b>';
+   const img = a.querySelector('img'); img.src = 'https://i.ytimg.com/vi/' + x.id + '/maxresdefault.jpg';
+   img.onerror = () => { img.onerror = null; img.src = 'https://i.ytimg.com/vi/' + x.id + '/hqdefault.jpg'; };
+   a.querySelector('i').textContent = '▶ ' + fecha(x.fecha);
+   a.querySelector('small').textContent = x.juego; a.querySelector('b').textContent = x.gancho;
+   caja.appendChild(a);
+  }
+  document.getElementById('resumenes').hidden = false;
+ } catch (e) {}
+})();
+</script>
+<script>
+(async () => {   /* 3 dic 2026: meta mensual de Ko-fi (tablero.json → meta_kofi) */
+  try { const m = (await (await fetch('tablero.json', { cache: 'no-cache' })).json()).meta_kofi || {};
+    if (m.monto) { document.getElementById('meta-kofi-t').textContent = `Meta del mes: $${Math.round(m.juntado || 0)} de $${m.monto}`;
+      document.getElementById('meta-kofi-b').style.width = Math.min(100, 100 * (m.juntado || 0) / m.monto) + '%';
+      document.getElementById('meta-kofi').style.display = ''; } } catch (e) {}
+})();
+(async () => {   /* 21 nov 2026: Fieles del chat (tablero.json) */
+  try {
+    const t = await (await fetch('tablero.json', { cache: 'no-cache' })).json(); let algo = false;
+    const fila = (ul, izq, der, extra) => { const li = document.createElement('li'); const a = document.createElement('span'); a.textContent = izq;
+      const b = document.createElement('b'); b.textContent = der; li.append(a, b); if (extra) { const s = document.createElement('small'); s.textContent = extra; a.append(' ', s); } ul.appendChild(li); };
+    const R = document.getElementById('f-rachas-l');
+    (t.rachas || []).forEach(r => fila(R, r.nombre, r.racha + ' seguidos', r.insignia));
+    if (t.mvp && t.mvp.nombre) document.getElementById('f-mvp').textContent = '⭐ MVP del último directo: ' + t.mvp.nombre + (t.mvp.juego ? ' (' + t.mvp.juego + ')' : '');
+    if (!(t.rachas || []).length && !(t.mvp && t.mvp.nombre)) document.getElementById('f-rachas').hidden = true; else algo = true;
+    document.getElementById('f-mes-n').textContent = t.mes || 'este mes';
+    const M = document.getElementById('f-mes-l'); (t.top_mes || []).forEach(e => fila(M, e.nombre, e.pts + ' pts'));
+    const cs = t.cumples || []; document.getElementById('f-cumples').textContent = cs.length ? '🎂 Cumplen este mes: ' + cs.map(c => c.nombre + ' (' + c.dia + ')').join(', ') : '';
+    if (!(t.top_mes || []).length && !cs.length) document.getElementById('f-mes').hidden = true; else algo = true;
+    const v = t.votacion || {}, V = document.getElementById('f-voto-l');
+    if (v.activa) { (v.opciones || []).forEach((o, i) => fila(V, (i + 1) + '. ' + o.texto, o.votos + (o.votos === 1 ? ' voto' : ' votos'))); algo = true; }
+    else if (v.ganador) { fila(V, 'Ganó: ' + v.ganador, '🏆'); document.getElementById('f-voto-n').textContent = 'La votación ya cerró.'; algo = true; }
+    else if ((t.sugerencias || []).length) {   /* 27 nov 2026: sin votación, los más pedidos con !sugerir */
+      document.getElementById('f-voto-t').textContent = 'Juegos más pedidos';
+      t.sugerencias.forEach(s => fila(V, s.juego, s.votos + (s.votos === 1 ? ' lo pide' : ' lo piden')));
+      document.getElementById('f-voto-n').innerHTML = 'Sugiere el tuyo en el chat: <b>!sugerir</b> y el juego.'; algo = true;
+    }
+    else document.getElementById('f-voto').hidden = true;
+    if (algo) document.getElementById('fieles').hidden = false;
+  } catch (e) {}
 })();
 </script>
 </body></html>

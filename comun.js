@@ -1,6 +1,9 @@
 /* ALEXNIER · lo común de todas las páginas (4 dic 2026, Alex: «que mi página tenga secciones, animaciones como mi canal y que se
    pueda bajar como app; que se vea bonita»). Estilo «Canal 404» (el de los overlays v7 de OBS); nada de Game Effect.
    1. MENÚ: marca la sección donde estás (SECCIONES = carpeta de cada página; el menú está escrito igual en cada página).
+      Desde el 4 dic (noche) casi todo vive en Inicio y el menú salta a cada parte («./#directos»…): en Inicio se marca la
+      parte que estás viendo (la que cruza la línea a MIRA de la altura de la pantalla) y, en el celular, el menú se recorre
+      solo para que se vea; en lumi/ y resenas/ se marca su enlace (#lumi, #resenas).
    2. ENTRADA DE LOS OVERLAYS: cada tarjeta, panel y cinta entra como en OBS (overlays v7: «v7in», sube 26 px con un giro y un
       rebote; una tras otra, ESCALON s) cuando aparece en pantalla.
    3. TRANSICIÓN TIPO STINGER entre secciones: dos cintas en diagonal (morada y papel) con «CH-404» y el kana de la sección
@@ -10,18 +13,28 @@
    5. AVISOS «EN VIVO»: los botones [data-avisos] activan/quitan las notificaciones de cuando empieza el directo (Web Push; las
       manda la laptop: bot integrations/canal_avisos.py, por Tailscale Funnel en AVISOS). En iPhone solo funcionan con la app
       instalada (Apple lo pide así): si no, el botón explica cómo instalarla.
-   Todo respeta «reducir movimiento» del sistema (sin animaciones). Opciones (aquí): SECCIONES, ESCALON, DURACION, AVISOS. */
+   Todo respeta «reducir movimiento» del sistema (sin animaciones). Opciones (aquí): SECCIONES, KANA, ESCALON, DURACION, MIRA (0.3 = 30 % de la pantalla), AVISOS. */
 (() => {
-  const SECCIONES = { '': 'Inicio', 'directos': 'Directos', 'lumi': 'Lumi', 'comunidad': 'Comunidad', 'tienda': 'Tienda', 'resenas': 'Reseñas' };
-  const KANA = { '': 'ホーム', 'directos': 'ライブ', 'lumi': 'ルミ', 'comunidad': '常連', 'tienda': 'ショップ', 'resenas': 'レビュー' };
-  const ESCALON = 0.08, DURACION = 520, AVISOS = 'https://lumichan.tail13f4d9.ts.net/canal/avisos';
+  const SECCIONES = { '': 'Inicio', 'lumi': 'Lumi', 'resenas': 'Reseñas' };   // 4 dic (noche): directos/, comunidad/ y tienda/ ya solo redirigen
+  const KANA = { '': 'ホーム', 'lumi': 'ルミ', 'resenas': 'レビュー' };
+  const ESCALON = 0.08, DURACION = 520, MIRA = 0.3, AVISOS = 'https://lumichan.tail13f4d9.ts.net/canal/avisos';
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const raiz = new URL(document.querySelector('base')?.href || './', location.href);   // la raíz del sitio (las secciones usan <base href="../">)
   const seccionDe = u => { const r = new URL(u, location.href).pathname.slice(raiz.pathname.length).split('/')[0]; return r === 'index.html' ? '' : r in SECCIONES ? r : (r.endsWith('.html') ? null : r); };
   const aqui = seccionDe(location.href) ?? '';
 
   // 1. menú
-  document.querySelectorAll('#menu a').forEach(a => { if (seccionDe(a.href) === aqui) a.setAttribute('aria-current', 'page'); });
+  const enlaces = [...document.querySelectorAll('#menu a')], menu = document.getElementById('menu');
+  const marcar = a => { enlaces.forEach(x => x.toggleAttribute('aria-current', x === a)); if (a) a.setAttribute('aria-current', 'page');
+    if (a && menu && menu.scrollWidth > menu.clientWidth) menu.scrollTo({ left: a.offsetLeft - menu.clientWidth / 2 + a.offsetWidth / 2, behavior: quieto ? 'auto' : 'smooth' }); };
+  if (aqui) marcar(enlaces.find(a => new URL(a.href).hash === '#' + aqui) || enlaces.find(a => seccionDe(a.href) === aqui));
+  else {
+    const partes = enlaces.map(a => [a, new URL(a.href).hash && document.getElementById(new URL(a.href).hash.slice(1))]).filter(x => x[1]);
+    const mirar = () => { const y = innerHeight * MIRA; let cual = enlaces.find(a => !new URL(a.href).hash);
+      for (const [a, s] of partes) if (!s.hidden && s.getBoundingClientRect().top <= y) cual = a;
+      if (cual && !cual.hasAttribute('aria-current')) marcar(cual); };
+    let pend = 0; addEventListener('scroll', () => { if (!pend) pend = requestAnimationFrame(() => { pend = 0; mirar(); }); }, { passive: true }); mirar();
+  }
 
   // 2. entrada de los overlays (v7in) al aparecer
   if (!quieto && 'IntersectionObserver' in window) {

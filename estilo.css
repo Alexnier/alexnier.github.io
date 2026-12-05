@@ -244,3 +244,17 @@ header .logo img{height:52px}
 button.boton{cursor:pointer;font-family:var(--f-titulo)}
 .boton.avisos{margin-top:14px}.boton.avisos.activo{background:var(--tinta);border-color:var(--lavanda);box-shadow:4px 4px 0 var(--marca)}
 .todos .boton.avisos{margin-top:0}
+/* 4 dic 2026 (noche) · UNA SOLA PÁGINA: el menú salta a cada parte (comun.js → 1 marca la que estás viendo).
+   scroll-margin = lo que tapa el menú fijo del celular. */
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.envoltura>section[id]{scroll-margin-top:16px}
+@media (max-width:760px){.envoltura>section[id]{scroll-margin-top:136px}}
+/* Resúmenes de Lumi (resumenes.json): el más nuevo grande a la izquierda, los otros dos apilados; en celular, el nuevo arriba
+   a todo lo ancho y los otros dos lado a lado. Sin cinta encima: las miniaturas de Lumi ya dicen «RESUMEN». */
+.resumenes{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto auto;gap:20px 22px;margin-bottom:22px}
+.resumenes .resumen:first-child{grid-row:span 2}
+.resumenes .resumen:first-child b{font-size:1.6rem}
+@media (max-width:760px){.resumenes{grid-template-columns:1fr 1fr;gap:18px 14px}.resumenes .resumen:first-child{grid-column:1/-1;grid-row:auto}
+ .resumenes .resumen:first-child b{font-size:1.3rem}}
+/* la app como una red más (data-instalar, comun.js → 4) */
+.red.app{background:linear-gradient(165deg,#5a1f9c,#2b1250)}

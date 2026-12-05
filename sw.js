@@ -6,8 +6,8 @@
    · AVISOS (4 dic 2026): «🔴 ALEXNIER EN VIVO» llega por Web Push desde la laptop (bot integrations/canal_avisos.py) con
      {titulo, texto, url}; al tocarlo abre el directo.
    Cambiar VERSION cuando cambien PAGINAS o PIEZAS (borra lo viejo). Opciones (aquí): VERSION, PAGINAS, PIEZAS. */
-const VERSION = 'alexnier-v2';
-const PAGINAS = ['/', '/directos/', '/lumi/', '/comunidad/', '/tienda/', '/resenas/'];
+const VERSION = 'alexnier-v3';   // v3 (4 dic, noche): una sola página; directos/, comunidad/ y tienda/ solo redirigen
+const PAGINAS = ['/', '/lumi/', '/resenas/'];
 const PIEZAS = ['/estilo.css', '/comun.js', '/manifest.webmanifest', '/img/logo.png', '/img/lumi.webp', '/img/avatar.webp',
   '/img/app/icono-192.png', '/img/lumi-agenda.webp', '/img/chibi-gameboy-2.webp', '/img/chibi-v-guino-1.webp',
   '/img/chibi-saluda-control-2.webp', '/img/chibi-asoma-1.webp'];

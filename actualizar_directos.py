@@ -8,7 +8,11 @@ cada archivo se guarda solo si cambió, así no hay versiones de más.
   bot de Lumi (isLiveNow / isLive, y un directo solo programado NO cuenta). La página pone arriba «EN VIVO AHORA».
 · tienda.json — los productos publicados de la tienda en Niño Gamer (TIENDA), los más nuevos primero (máximo TIENDA_MAX):
   [{"id", "nombre", "precio", "moneda", "imagen", "url"}]. Mismo método que integrations/tienda_monitor.py del bot.
-Solo usa la biblioteca de Python. Se edita aquí: CANAL, LISTA, MAX, TIENDA, TIENDA_MAX."""
+· resumenes.json (4 dic 2026, Alex: «agrega los videos, que sean 3, para promocionar los resúmenes de Lumi») — los resúmenes
+  largos que sube Lumi autónoma (studio/resumen_largo.py): feed de los VIDEOS subidos del canal (SUBIDOS = UULF + id; sin
+  directos ni Shorts) cuyo título termina en «(Resumen)» (así los titula Lumi), los RESUMENES_MAX más nuevos:
+  [{"id", "titulo", "juego", "gancho", "fecha", "vistas"}] (gancho sin «(Resumen)»). La página los enseña en «Resúmenes de Lumi».
+Solo usa la biblioteca de Python. Se edita aquí: CANAL, LISTA, SUBIDOS, MAX, RESUMENES_MAX, TIENDA, TIENDA_MAX."""
 import json
 import re
 import urllib.request
@@ -18,6 +22,8 @@ from pathlib import Path
 CANAL = "UCCdCqcU1KpL0PyVr63vOMlw"
 LISTA = "UULV" + CANAL[2:]
 MAX = 15
+SUBIDOS = "UULF" + CANAL[2:]
+RESUMENES_MAX = 3
 TIENDA = "https://ninogamer.com/creadores/gameeffectmx"
 TIENDA_MAX = 8
 AQUI = Path(__file__).resolve().parent
@@ -30,10 +36,11 @@ def _bajar(url):
         return r.read()
 
 
-def directos():
-    raiz = ET.fromstring(_bajar(f"https://www.youtube.com/feeds/videos.xml?playlist_id={LISTA}"))
+def directos(lista=LISTA, cuantos=MAX, filtro=None):
+    raiz = ET.fromstring(_bajar(f"https://www.youtube.com/feeds/videos.xml?playlist_id={lista}"))
     out = []
-    for e in raiz.findall("a:entry", NS)[:MAX]:
+    entradas = [e for e in raiz.findall("a:entry", NS) if not filtro or filtro(e.findtext("a:title", "", NS))]
+    for e in entradas[:cuantos]:
         titulo = e.findtext("a:title", "", NS).strip()
         juego, _, gancho = titulo.partition("|")
         est = e.find("m:group/m:community/m:statistics", NS)
@@ -41,6 +48,14 @@ def directos():
                     "gancho": gancho.strip() or titulo, "fecha": e.findtext("a:published", "", NS)[:10],
                     "vistas": int(est.get("views", 0)) if est is not None else 0})
     return out
+
+
+def resumenes():
+    """4 dic 2026: los RESUMENES_MAX resúmenes de Lumi más nuevos (ver resumenes.json arriba)."""
+    xs = directos(SUBIDOS, RESUMENES_MAX, lambda t: re.search(r"\(\s*resumen\s*\)\s*$", t.strip(), re.I))
+    for x in xs:
+        x["gancho"] = re.sub(r"\s*\(\s*resumen\s*\)\s*$", "", x["gancho"], flags=re.I).strip()
+    return xs
 
 
 def vivo():
@@ -88,7 +103,8 @@ def _guardar(nombre, nuevo, clave=lambda x: x):
 
 if __name__ == "__main__":
     for nombre, fn, clave in (("directos.json", directos, lambda xs: [(x["id"], x["titulo"]) for x in xs]),   # las vistas no cuentan
-                              ("vivo.json", vivo, lambda x: x), ("tienda.json", tienda, lambda x: x)):
+                              ("vivo.json", vivo, lambda x: x), ("tienda.json", tienda, lambda x: x),
+                              ("resumenes.json", resumenes, lambda xs: [(x["id"], x["titulo"]) for x in xs])):
         try:
             datos = fn()
             if nombre != "vivo.json" and not datos:
