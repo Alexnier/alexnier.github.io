@@ -35,6 +35,10 @@
      los streamers les sale al mismo tiempo). Fuera de campaña la fuente queda TRANSPARENTE y vacía (no enseña nada).
      VISTAS (27 nov 2026): cada vez que una tarjeta sale (no en ?prueba=1) avisa a VISTAS con la campaña y el canal; el bot de
      Lumi cuenta impresiones y, si el canal está en "canales_youtube", cuánta gente lo veía en ese momento (vistas estimadas).
+     TIPO (5 dic 2026): "tipo" en cada campaña cambia la palabra de la etiqueta según el tema (tabla TIPOS más abajo):
+        patrocinio (por defecto) «Patrocinado» · colaboracion «Colaboración» · indie «Apoyo indie» · hecho_mx «Hecho en México» ·
+        recomendado «Recomendado» · estreno «Estreno» · evento «Evento» · casa «De la casa» (en lumi, versión corta en la cinta,
+        su letrero japonés y las letras grandes del fondo). "etiqueta" (texto libre) manda sobre el tipo si está puesta.
      Quién manda: campanas.json (lo edita Alex). El arte va en campanas/arte/ (PNG o WebP, idealmente 1200×300). -->
 <meta name="viewport" content="width=1920">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Barlow+Condensed:wght@300;500;600;700;800&family=Encode+Sans+Condensed:wght@400;600&family=Inter:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
@@ -260,6 +264,21 @@ const PAPEL = q.get('tema') === 'papel';   /* 28 nov 2026: tema papel de Game Ef
 const ICO_GE = '<svg viewBox="0 0 248 362"><path fill="#F5812B" d="M0 0H248V135H135V247H0Z"/><rect x="135" y="247" width="113" height="115" fill="#fff"/></svg>';   /* icono GE (animaciones/tema.js) */
 c.className = ['arriba-izq', 'arriba-der', 'abajo-izq', 'abajo-der', 'abajo-centro'].includes(q.get('pos')) ? q.get('pos') : 'abajo-der';
 document.body.style.setProperty('--tam', Math.min(2, Math.max(.5, parseFloat(q.get('tam')) || 1)));
+/* 5 dic 2026 · TIPOS DE CAMPAÑA (Alex: «patrocinado se escucha medio mal para apoyar a un juego»; que haya palabras para cada
+   tema). Campo "tipo" de la campaña (por defecto "patrocinio"): larga = etiqueta de los estilos ge y neutral; corta = cinta del
+   estilo lumi; jp = letrerito japonés de la cinta; kana = letras grandes del fondo (lumi). "etiqueta" (texto libre) manda sobre
+   larga y corta si está puesta. Se elige en Lumi Studio → Campañas → «✏️ Qué dice» (campanas_studio.TIPOS, misma lista). */
+const TIPOS = {
+  patrocinio:  { larga: 'Patrocinado',     corta: 'Patrocina',   jp: 'スポンサー', kana: '広告' },
+  colaboracion:{ larga: 'Colaboración',    corta: 'Colabora',    jp: 'コラボ',     kana: '協力' },
+  indie:       { larga: 'Apoyo indie',     corta: 'Apoyo indie', jp: 'インディー', kana: '応援' },
+  hecho_mx:    { larga: 'Hecho en México', corta: 'Hecho en MX', jp: 'メキシコ製', kana: '応援' },
+  recomendado: { larga: 'Recomendado',     corta: 'Recomienda',  jp: 'おすすめ',   kana: '推薦' },
+  estreno:     { larga: 'Estreno',         corta: 'Estreno',     jp: '新作',       kana: '新作' },
+  evento:      { larga: 'Evento',          corta: 'Evento',      jp: 'イベント',   kana: '告知' },
+  casa:        { larga: 'De la casa',      corta: 'De la casa',  jp: 'おしらせ',   kana: '告知' },
+};
+const tipoDe = k => TIPOS[k.tipo] || TIPOS.patrocinio;
 let campanas = [], mostrando = null;
 if (PRUEBA) document.body.classList.add('prueba');
 
@@ -285,15 +304,15 @@ async function cargar() {
 }
 function pintar(k) {
   c.innerHTML = '';
-  const etq = document.createElement('div'); etq.className = 'etq'; etq.textContent = k.etiqueta || (ESTILO === 'lumi' ? 'Patrocina' : 'Patrocinado');
+  const etq = document.createElement('div'); etq.className = 'etq'; etq.textContent = k.etiqueta || (ESTILO === 'lumi' ? tipoDe(k).corta : tipoDe(k).larga);
   if (k.imagen) { const im = document.createElement('img'); im.src = 'arte/' + k.imagen; im.alt = k.marca || ''; c.append(im); }
   else if (ESTILO === 'lumi') {   /* 28 nov 2026: Canal 404 rehecho (ver CSS «estilo lumi») */
     const t = document.createElement('div'); t.className = 'lumi'; t.style.setProperty('--dura', (k.dura_seg || 20) + 's');
     const logo = k.placa_fondo ? (k.logo_oscuro || k.logo_claro) : (k.logo_claro || k.logo_oscuro);   /* placa oscura → logo claro */
-    t.innerHTML = '<div class="fondo"><div class="trama"></div><div class="kana">広告</div><div class="brillo"></div></div>'
+    t.innerHTML = '<div class="fondo"><div class="trama"></div><div class="kana">' + tipoDe(k).kana + '</div><div class="brillo"></div></div>'
       + '<img class="chibi" src="arte/lumi-senala.webp" alt="">'
       + (k.lumi_dice === '' ? '' : '<div class="globo"></div>')
-      + '<div class="cinta">' + (k.etiqueta ? '' : 'Patrocina') + '<small>スポンサー</small></div>'
+      + '<div class="cinta">' + (k.etiqueta ? '' : tipoDe(k).corta) + '<small>' + tipoDe(k).jp + '</small></div>'
       + '<div class="osd"><i></i>CH-404 ▸ COMERCIAL</div>'
       + '<div class="placa"><div class="visor"><i></i><i></i><i></i><i></i></div>' + (logo ? '<img alt="">' : '<strong></strong>') + '</div>'
       + '<div class="tx"><b class="tit"></b><span class="msg"></span>' + (k.enlace ? '<span class="cta"><b>▶</b><em></em></span>' : '') + '</div>'
@@ -362,7 +381,7 @@ function pintar(k) {
       caja.append(po);
     }
     if (ge) {
-      t.querySelector('.tag span').textContent = k.etiqueta || 'Patrocinado';
+      t.querySelector('.tag span').textContent = k.etiqueta || tipoDe(k).larga;
       if (k.placa_fondo && !PAPEL) caja.style.setProperty('--pf', k.placa_fondo);
       if (k.placa_texto) { const f = document.createElement('div'); f.className = 'franja'; f.textContent = k.placa_texto; caja.append(f); }
       else caja.style.paddingBottom = '12px';
@@ -372,7 +391,7 @@ function pintar(k) {
         const i = document.createElement('i'); if (g) i.className = g;
         i.style.cssText = `left:${x}%;top:${y}%;--d:${(x / 100 * .7).toFixed(2)}s`; cq.append(i);
       });
-    } else t.querySelector('.etq2 span').textContent = (k.etiqueta || 'Patrocinado') + (k.titulo && k.marca ? ' · ' + k.marca : '');
+    } else t.querySelector('.etq2 span').textContent = (k.etiqueta || tipoDe(k).larga) + (k.titulo && k.marca ? ' · ' + k.marca : '');
     c.append(t);
     const fit = () => ajustar(t.querySelector('.tit'), ge ? 44 : 36, ge ? 26 : 22);
     fit(); if (document.fonts) document.fonts.ready.then(fit);
