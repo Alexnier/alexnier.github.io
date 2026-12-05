@@ -1,5 +1,5 @@
 {
- "actualizado": 1796441971,
+ "actualizado": 1796443831,
  "meta_kofi": {
   "texto": "Apoyo al canal de este mes",
   "monto": 30,
@@ -24,6 +24,12 @@
  "mes": "diciembre",
  "rachas": [
   {
+   "nombre": "Caadzy",
+   "racha": 6,
+   "total": 10,
+   "insignia": "Habitante de la 404"
+  },
+  {
    "nombre": "Axes_1138",
    "racha": 3,
    "total": 6,
@@ -33,7 +39,7 @@
  "top_mes": [
   {
    "nombre": "Axes_1138",
-   "pts": 247
+   "pts": 253
   },
   {
    "nombre": "MAURICIOFARFANREZA",
