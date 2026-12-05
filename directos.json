@@ -1,11 +1,19 @@
 [
  {
+  "id": "5ANqxo8ycJc",
+  "titulo": "Phantom Blade Zero | Un Golpe lo DECIDE Todo 🗡️",
+  "juego": "Phantom Blade Zero",
+  "gancho": "Un Golpe lo DECIDE Todo 🗡️",
+  "fecha": "2026-12-05",
+  "vistas": 0
+ },
+ {
   "id": "NC_5AgmpXoc",
   "titulo": "Neon Genesis Evangelion | Patrón azul: ¡Ángel detectado! 🔵",
   "juego": "Neon Genesis Evangelion",
   "gancho": "Patrón azul: ¡Ángel detectado! 🔵",
-  "fecha": "2026-12-02",
-  "vistas": 0
+  "fecha": "2026-12-03",
+  "vistas": 276
  },
  {
   "id": "DE_z_KU3qow",
@@ -13,7 +21,7 @@
   "juego": "Phantom Blade Zero",
   "gancho": "La Serpiente Oculta ALGO 🐍",
   "fecha": "2026-12-02",
-  "vistas": 163
+  "vistas": 187
  },
  {
   "id": "shwtZtfHr1k",
@@ -21,7 +29,7 @@
   "juego": "Phantom Blade Zero",
   "gancho": "El Reto Que NADIE Recomienda 💀",
   "fecha": "2026-11-29",
-  "vistas": 240
+  "vistas": 243
  },
  {
   "id": "mp9E8FP3yNI",
@@ -37,7 +45,7 @@
   "juego": "Mischief Makers",
   "gancho": "El Profesor Ha DESAPARECIDO 🚨",
   "fecha": "2026-11-26",
-  "vistas": 283
+  "vistas": 286
  },
  {
   "id": "CMH7GHdy9Yc",
@@ -45,7 +53,7 @@
   "juego": "Phantom Blade Zero",
   "gancho": "El Refugio OCULTA Algo 🏕️",
   "fecha": "2026-11-26",
-  "vistas": 150
+  "vistas": 151
  },
  {
   "id": "7FiEUij-Yik",
@@ -110,13 +118,5 @@
   "gancho": "Cosmo Canyon: Secretos De Los GI 👻",
   "fecha": "2026-10-10",
   "vistas": 121
- },
- {
-  "id": "6LFCeFnnQQA",
-  "titulo": "FF7 Rebirth | Cosmo Canyon: La PRUEBA de Red 🔥",
-  "juego": "FF7 Rebirth",
-  "gancho": "Cosmo Canyon: La PRUEBA de Red 🔥",
-  "fecha": "2026-10-09",
-  "vistas": 71
  }
 ]
