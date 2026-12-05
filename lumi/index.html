@@ -1,0 +1,168 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<title>Lumi · ALEXNIER</title>
+<meta name="description" content="Conoce a Lumi, la co-presentadora de los directos de Alexnier, y todo lo que le puedes pedir en el chat.">
+<meta property="og:title" content="Lumi · ALEXNIER"><meta property="og:description" content="Conoce a Lumi, la co-presentadora de los directos de Alexnier, y todo lo que le puedes pedir en el chat.">
+<meta property="og:image" content="https://alexnier.github.io/img/compartir.jpg"><meta name="theme-color" content="#0D0716">
+<link rel="icon" href="img/avatar.webp"><link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/app/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Alexnier">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css"><script src="comun.js" defer></script>
+<!-- 4 dic 2026 · sección de alexnier.github.io (Alex: «que mi página tenga secciones, animaciones como mi canal y que se pueda bajar como app»). <base href="../">: imágenes, estilo.css, comun.js y los .json se leen de la raíz. El menú está igual en cada página (si agregas una sección, agrégala en todas y en comun.js → SECCIONES y en sw.js → PAGINAS). -->
+</head><body data-pagina="lumi"><div class="envoltura"><div class="kana">ルミ</div>
+<header><a class="logo" href="./"><img src="img/logo.png" alt="ALEXNIER · アレクスニエル · Retro & Modern Gaming"></a>
+ <nav id="menu" aria-label="Secciones"><a href="./">Inicio</a><a href="directos/">Directos</a><a href="lumi/">Lumi</a><a href="comunidad/">Comunidad</a><a href="tienda/">Tienda</a><a href="resenas/">Reseñas</a></nav>
+ <span class="rec"><i class="punto"></i>REC <b>CH-404</b></span>
+</header>
+<div class="portada-sec"><span class="cinta osc"><i class="punto"></i>Mi co-presentadora</span>
+ <h1 class="titulo"><span data-t="CONOCE">CONOCE</span><span class="l2" data-t="A LUMI">A LUMI</span></h1>
+ <p>La chica de los 90 que me acompaña en cada directo: platica, juega con el chat y lleva la cuenta de todo.</p></div>
+<section id="lumi">
+ <h2><span class="cinta osc">Su ficha <small>ルミ</small></span></h2>
+ <!-- 20 nov 2026: quién es Lumi y qué le puede pedir el chat (los comandos de integrations/ayudante.py del bot).
+      21 nov 2026: + apuestas, trivia, rachas, cumpleaños y canjes (integrations/publico.py); en la tarde + bingo, duelo, adivina,
+      ppt, voto, top y meta (integrations/comunidad.py). La misma lista va en «!comandos»
+      del bot (commands/handler.py): si cambias una, cambia la otra. Desde el 21 nov (tarde) va en 3 tarjetas: platica (aquí),
+      «Juega con Lumi» y «Monedas de Lumi» (premios: integrations/publico.py y comunidad.py; si cambian, cámbialos aquí).
+      22 nov 2026: precios nuevos (PRECIOS de publico.py: grito 400, apodo 600, encuesta 900, dedicatoria 3000), meta cada
+      300 mensajes (comunidad.META), !monedas = !puntos (handler.ALIAS_PUNTOS) y !aceptar para los duelos.
+      26 nov 2026: lista COMPLETA (Alex: «pon todos los comandos que sirven con Lumi»): + !rachas, !lore, !amigos, !merch,
+      !mascota/!alimentar (Ciber-Chocobo), !meta, !top, frases sin «!» («lumi haz una trivia», «lumi marca eso»…), la
+      tarjeta «Lo nuevo de Lumi» y «Para mí y los mods» (los de ayudante.py/comunidad.py con permiso + la voz: oido_alex.py).
+      27 nov 2026: + !juzga, !marcador («Lumi contra el chat»), «lumi juzga …» y !reacciona (integrations/segmentos.py del bot),
+      y «Lo nuevo» del 27 (plática en voz, opiniones fijas de data/opiniones.json). -->
+ <div class="conoce">
+  <img class="lumi-gb" src="img/lumi-agenda.webp" alt="Lumi pensando con su agenda en la mano" loading="lazy">
+  <div class="papel ficha">
+   <h3>Mi co-presentadora</h3>
+   <p><b>Lumi</b> (Rumi Kisaragi) es una chica japonesa de Setagaya, Tokio, de 21 años, que se quedó en la red en noviembre de 1998. Ama el City Pop, Final Fantasy VII y Evangelion, es sarcástica con cariño y está en cada directo: platica con el chat, me molesta cuando muero y hace de todo para que el directo esté vivo.</p>
+   <h4>Platica con ella en el chat</h4>
+   <ul class="cmds">
+    <li><code>lumi …</code><span>Háblale como a cualquiera: te contesta en voz durante el directo</span></li>
+    <li><code>lumi di: …</code><span>Lo repite en voz (con filtro y sin albures, ¡pórtense bien!)</span></li>
+    <li><code>!pregunta …</code><span>Una pregunta para mí; Lumi me la lee</span></li>
+    <li><code>!idea …</code><span>Una idea para el canal; me llega al terminar el directo</span></li>
+    <li><code>!clip</code><span>Marca un momento para los clips</span></li>
+    <li><code>!racha</code><span>Cuántos directos seguidos llevas; Lumi celebra a los fieles</span></li>
+    <li><code>!cumple 3 de mayo</code><span>Lumi te festeja en tu día, con regalo</span></li>
+    <li><code>!rachas</code><span>Las 3 rachas más largas del chat</span></li>
+    <li><code>!lore</code><span>Lumi cuenta algo de su historia (o «lumi, dime el lore de @alguien»)</span></li>
+    <li><code>!amigos</code><span>Los canales de mis amigos</span></li>
+    <li><code>!merch</code><span>La tienda: playeras y cosas del canal</span></li>
+    <li><code>!cantar</code><span>Lumi canta</span></li>
+    <li><code>!comandos · !ayuda</code><span>La lista en el chat</span></li>
+   </ul>
+   <h4>Sin «!» también te entiende</h4>
+   <ul class="cmds">
+    <li><code>lumi haz una trivia</code><span>Igual que !trivia</span></li>
+    <li><code>lumi adivina</code><span>Igual que !adivina</span></li>
+    <li><code>lumi marca eso</code><span>Igual que !clip</span></li>
+    <li><code>lumi canta</code><span>Igual que !cantar</span></li>
+    <li><code>lumi cuál es mi racha</code><span>Igual que !racha</span></li>
+    <li><code>lumi voto por la 2</code><span>Igual que !voto 2</span></li>
+    <li><code>lumi dile a @alguien que …</code><span>Le pasa tu recado en voz</span></li>
+    <li><code>lumi juzga …</code><span>Igual que !juzga</span></li>
+   </ul>
+  </div>
+ </div>
+ <!-- 21 nov 2026 (tarde): juegos y monedas aparte, con las Lumi chibi (img/chibi-*.webp, de overlays/assets/branding/chibis) -->
+ <div class="lumi-juegos">
+  <div class="papel ficha con-chibi">
+   <img class="chibi" src="img/chibi-gameboy-2.webp" alt="Lumi chibi con un Game Boy" loading="lazy">
+   <h3>Juega con Lumi</h3>
+   <ul class="cmds">
+    <li><code>1 · 2 · 3 · 4</code><span>Vota en sus encuestas y contesta la trivia</span></li>
+    <li><code>!trivia</code><span>Preguntas del juego que estoy jugando</span></li>
+    <li><code>!adivina</code><span>Pistas de uno de 126 juegos clásicos (no se repiten hasta que salgan todos); el primero que atine gana</span></li>
+    <li><code>!bingo</code><span>Tu cartón del directo: Lumi lo va tachando sola</span></li>
+    <li><code>!apuesta</code><span>¿Cuántas veces muero antes del jefe? Una apuesta por jefe</span></li>
+    <li><code>!muerte · !vencido</code><span>Cuenta mis muertes y jefes en pantalla (<b>!muertes</b> dice cuántas van)</span></li>
+    <li><code>!duelo @alguien 50</code><span>Reta a alguien por monedas (acepta con <b>!acepto</b> en 90 s)</span></li>
+    <li><code>!ppt piedra</code><span>Piedra, papel o tijera contra Lumi</span></li>
+    <li><code>!voto 2</code><span>Vota el juego del próximo directo (cuando haya votación)</span></li>
+    <li><code>!mascota · !alimentar</code><span>Cómo está el Ciber-Chocobo; denle de comer cuando tenga hambre</span></li>
+    <li><code>!meta · !top</code><span>Cuánto falta para la meta del directo · los 3 primeros del mes</span></li>
+    <li><code>!juzga …</code><span>Lumi le pone calificación del 1 al 10 a lo que quieras, con su opinión sin filtro</span></li>
+    <li><code>!marcador</code><span>Lumi contra el chat: si nadie le atina a la trivia, el punto es para ella</span></li>
+   </ul>
+  </div>
+  <div class="papel ficha con-chibi">
+   <img class="chibi" src="img/chibi-saluda-control-2.webp" alt="Lumi chibi saludando con un control de PlayStation" loading="lazy">
+   <h3>Monedas de Lumi</h3>
+   <p>Ganas monedas por estar en el directo y gastarlas es parte del juego. Revisa las tuyas con <b>!puntos</b> (o <b>!monedas</b>), o pregúntale: «lumi, ¿cuántas monedas tengo?».</p>
+   <h4>Cómo se ganan</h4>
+   <ul class="lista">
+    <li>Platicando en el chat: <b>5</b> por mensaje</li>
+    <li>Atinándole a la trivia: <b>50</b> · adivinando el juego: <b>100</b> · completando el bingo: <b>200</b></li>
+    <li>Cuando el chat llega a la meta del directo (<b>!meta</b>, cada 300 mensajes y luego cada 400): <b>100</b> para todos los que escribieron</li>
+    <li>En tu cumpleaños: <b>500</b> de regalo</li>
+   </ul>
+   <h4>En qué se gastan (<b>!canjes</b>)</h4>
+   <ul class="lista">
+    <li><code>!canje pregunta …</code> tu pregunta pasa al frente de la fila · <b>300</b></li>
+    <li><code>!canje grito …</code> tu mensaje en grande en pantalla · <b>400</b></li>
+    <li><code>!canje trivia</code> o <code>!canje adivina</code> sale ya, sin esperar · <b>500</b></li>
+    <li><code>!canje apodo …</code> le pones nombre al jefe de turno · <b>600</b></li>
+    <li><code>!canje voto</code> tu voto del próximo juego vale doble · <b>700</b></li>
+    <li><code>!canje encuesta …</code> Lumi lanza una encuesta de tu tema · <b>900</b></li>
+    <li><code>!canje chocobo …</code> le pones nombre al Ciber-Chocobo · <b>1000</b></li>
+    <li><code>!canje reto …</code> un reto para mí en pantalla; si lo cumplo ganas puntos del mes · <b>1500</b></li>
+    <li><code>!canje saludo …</code> durante un mes Lumi te recibe con tu frase al llegar · <b>1500</b></li>
+    <li><code>!canje final</code> tu nombre en la pantalla de «Gracias» como patrocinador del directo · <b>2000</b></li>
+    <li><code>!canje dedicatoria …</code> tu mensaje en la tarjeta grande del centro y Lumi lo lee en voz · <b>3000</b></li>
+    <li>También se apuestan en duelos y en piedra, papel o tijera</li>
+   </ul>
+   <p class="premio-mes">🏆 Platicar y jugar también da <b>puntos del mes</b> (<b>!top</b>). Quien junte más en el mes es el campeón del chat y le mando un premio.</p>
+  </div>
+ </div>
+ <!-- 26 nov 2026: lo nuevo y los comandos con permiso (Alex, mods y amigos). -->
+ <div class="lumi-juegos">
+  <div class="papel ficha con-chibi">
+   <img class="chibi" src="img/chibi-v-guino-1.webp" alt="Lumi chibi guiñando un ojo" loading="lazy">
+   <h3>Lo nuevo de Lumi</h3>
+   <p>Lo que estrenamos el 26 y el 27 de noviembre.</p>
+   <ul class="lista">
+    <li><b>Plática de verdad:</b> cuando Lumi me contesta, puedo seguirle la plática con la voz sin decir «Lumi», y si la interrumpo, se calla y me escucha</li>
+    <li><b>Opiniones de siempre:</b> ya tiene sus favoritos y sus pleitos (Chrono Trigger, Kefka, la pizza con piña…) y no cambia de opinión</li>
+    <li><b>!juzga:</b> pídele que califique lo que sea, del 1 al 10</li>
+    <li><b>Lumi contra el chat:</b> las trivias ahora llevan marcador, y si nadie le atina se burla</li>
+    <li><b>Lumi reacciona:</b> vemos tráilers y videos juntos y ella comenta lo que ve</li>
+    <li>Entiende mejor de qué están hablando en el chat («lumi, ¿cuál es el juego que dijo Mau?») y ya no inventa cosas de mí que no sabe</li>
+    <li>Cuenta cuántas veces muero con el mismo jefe y te dice cuál fue el más difícil del directo</li>
+    <li><b>Ya me oye:</b> le hablo con mi micrófono («Lumi, súmame una muerte», «Lumi, abre una votación entre…») y lo hace al momento</li>
+    <li><b>Adivina el juego</b> ahora tiene 126 juegos de NES, Super Nintendo, Mega Drive, PlayStation, Nintendo 64, arcadias y PC, y no repite</li>
+    <li>Pregúntale tus monedas como quieras: «¿cuántas lumicoins tengo, lumi?» también funciona</li>
+    <li><b>7 canjes nuevos:</b> pregunta al frente, trivia ya, voto doble, nombre al Chocobo, reto para mí, saludo de entrada y tu nombre al final</li>
+    <li>Sabe la hora de tu país («lumi, ¿qué hora es en Chile?») y si le pides el lore de alguien nuevo, te cuenta lo que sabe de él</li>
+    <li>Ahora te habla de tú y cuida más su ortografía</li>
+    <li>Es japonesa, de Tokio: ni china ni coreana (¬_¬)</li>
+    <li>¿Albures? Ya no se deja: no los repite y te contesta con ingenio</li>
+    <li>La trivia general creció a más de 300 preguntas</li>
+    <li>En los juegos retro las encuestas salen chiquitas para no tapar el juego (completas al empezar y al final)</li>
+   </ul>
+  </div>
+  <div class="papel ficha con-chibi">
+   <img class="chibi" src="img/chibi-asoma-1.webp" alt="Lumi chibi asomándose" loading="lazy">
+   <h3>Para mí y los mods</h3>
+   <p>Estos solo funcionan si los escribo yo, un mod o un amigo del canal.</p>
+   <ul class="cmds">
+    <li><code>!encuesta</code><span>Lumi inventa una encuesta del juego (o «!encuesta ¿Pregunta? | A | B»)</span></li>
+    <li><code>!cerrar</code><span>Cierra la encuesta</span></li>
+    <li><code>!votacion A | B | C</code><span>Votación del juego del próximo directo · <b>!votacion cerrar</b> dice el ganador</span></li>
+    <li><code>!muertes 5 · !jefes 2</code><span>Corrige el contador (<b>!muerte -1</b> resta una)</span></li>
+    <li><code>!apuesta stop</code><span>Cancela la apuesta</span></li>
+    <li><code>!preguntas</code><span>Lumi lee la siguiente pregunta del chat</span></li>
+    <li><code>!resumen</code><span>Lumi hace el resumen del directo antes de despedirnos</span></li>
+    <li><code>!reto cumplido · !reto fallado</code><span>Cierra el reto que canjearon (si lo cumplo, gana puntos del mes)</span></li>
+    <li><code>!reacciona 10</code><span>Lumi reacciona a lo que se ve esos minutos (tráiler, video, clip) · <b>!reacciona stop</b> la para</span></li>
+    <li><code>Lumi, … (con mi voz)</code><span>Cualquiera de estos, dicho al micrófono</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<footer><span>© 2026 ALEXNIER · Retro &amp; Modern Gaming</span><span><button class="instalar" type="button" hidden>⬇ Instalar la app</button><a href="patrocinios.html">Patrocinios</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="https://linktr.ee/Alexnier">Contacto</a></span></footer>
+</div>
+</body></html>

@@ -169,3 +169,74 @@ ol.tabla li span::before{content:counter(t) ". ";font-weight:700;color:var(--mar
 .dia small em{font:700 .62rem/1 var(--f-dato,monospace);font-style:normal;opacity:.8;letter-spacing:0}
 .dia.hoy{outline:3px solid var(--lav-clara,#E7C2FF);outline-offset:2px}
 a.dia.amigo:hover{filter:brightness(1.08)}
+
+/* ═══ 4 dic 2026 · SECCIONES, ANIMACIONES DE LOS OVERLAYS Y APP (comun.js) ═══
+   Menú = cintas como las de OBS (la sección donde estás va en cinta morada); «REC CH-404» como el visor de los overlays;
+   cada sección tiene su portada (.portada-sec) con el título en relieve; en Inicio, una tarjeta por sección (.secciones).
+   Entrada de las piezas = «v7in» de overlays/assets/sistema/v7.css (sube 26 px, gira y rebota; --retraso lo pone comun.js).
+   Stinger = dos cintas en diagonal (morada y papel) con «CH-404» y el kana de la sección. Sin movimiento si el sistema lo pide. */
+header{padding:10px 0}
+header .logo img{height:52px}
+#menu{gap:8px}
+#menu a{padding:.22em .6em .12em;border:3px solid transparent;border-radius:4px;transition:transform .15s,background .15s}
+#menu a:hover{background:var(--tinta);border-color:var(--tinta);box-shadow:4px 4px 0 var(--marca);transform:rotate(-2deg);color:#fff}
+#menu a[aria-current=page]{background:linear-gradient(180deg,#B565F5,var(--marca));border-color:var(--tinta);box-shadow:4px 4px 0 var(--tinta);color:#fff;transform:rotate(-2deg);text-shadow:.05em .05em 0 var(--tinta)}
+.rec{display:inline-flex;align-items:center;gap:.45em;font:700 .78rem var(--f-dato);letter-spacing:.12em;color:var(--lav-clara);padding:4px 10px;border:2px solid rgba(196,107,255,.45);border-radius:6px}
+.rec b{color:#fff}.rec .punto{animation:v7late 1s steps(1) infinite}
+@media (max-width:760px){
+ header{position:sticky;top:0;z-index:20;margin:0 -20px;padding:8px 14px;background:rgba(13,7,22,.92);backdrop-filter:blur(8px);border-bottom:3px solid var(--tinta);box-shadow:0 3px 0 rgba(155,77,224,.45)}
+ header .logo img{height:38px}.rec{display:none}
+ #menu{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 2px 6px;gap:6px}#menu::-webkit-scrollbar{display:none}
+ #menu a{flex:none;font-size:.95rem}}
+/* portada de cada sección */
+.portada-sec{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin:36px 0 10px;position:relative;z-index:1}
+.portada-sec p{max-width:620px}
+.portada-sec .titulo{font-size:clamp(52px,9vw,104px)}
+.portada-sec + section{margin-top:40px}
+/* Inicio: una tarjeta por sección */
+.secciones{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sec{position:relative;display:flex;flex-direction:column;gap:8px;min-height:210px;padding:22px 22px 20px;text-decoration:none;color:var(--lav-clara);overflow:visible;transition:transform .18s,box-shadow .18s}
+.sec:hover{transform:translate(-3px,-4px) rotate(-.6deg);box-shadow:inset 0 0 0 2px rgba(196,107,255,.6),11px 11px 0 var(--morado)}
+.sec b{font:400 2.1rem/1 var(--f-titulo);text-transform:uppercase;color:#fff;text-shadow:3px 3px 0 var(--morado);max-width:62%}
+.sec span:not(.sec-k){font-size:.88rem;max-width:64%}
+.sec .sec-k{font:900 .8rem var(--f-jp);color:var(--lavanda);letter-spacing:.1em}
+.sec em{margin-top:auto;font:400 1.1rem var(--f-titulo);font-style:normal;text-transform:uppercase;letter-spacing:.04em;color:#fff;
+ align-self:flex-start;padding:4px 12px 2px;background:var(--tinta);border:2px solid var(--lavanda);border-radius:6px}
+.sec img{position:absolute;right:-10px;bottom:-6px;height:150px;max-width:44%;object-fit:contain;transform:rotate(4deg);transition:transform .2s;
+ filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(5px 5px 0 var(--morado))}
+.sec:hover img{transform:rotate(-3deg) translateY(-6px) scale(1.04)}
+.sec.app{background:linear-gradient(165deg,#5a1f9c,#2b1250)}.sec.app img{height:110px;border-radius:50%;filter:drop-shadow(5px 5px 0 var(--tinta))}
+@media (max-width:900px){.secciones{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.secciones{grid-template-columns:1fr;gap:18px}.sec{min-height:170px}.sec img{height:120px}}
+/* entrada de los overlays (v7in) */
+.por-entrar{opacity:0}
+.por-entrar.entra{opacity:1;animation:v7in .7s cubic-bezier(.2,.9,.25,1.15) backwards;animation-delay:var(--retraso,0s)}
+@keyframes v7in{from{opacity:0;transform:translateY(26px) rotate(var(--giro,-1.5deg)) scale(.96)}}
+/* el título en relieve tiembla un instante al entrar (como el corte de los overlays) */
+.portada-sec .titulo.entra span,.hero .titulo.entra span{animation:corte .5s steps(2) .35s 1 both}
+@keyframes corte{0%{transform:translateX(-6px);text-shadow:-4px 0 0 var(--rec),.02em .02em 0 var(--tinta),.1em .1em 0 var(--tinta)}50%{transform:translateX(4px)}100%{transform:none}}
+/* stinger entre secciones */
+.stinger{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden}
+.stinger i{position:absolute;left:-30%;width:160%;height:62%;border:5px solid var(--tinta);transform:translateX(-110%) rotate(-12deg);transition:transform .5s cubic-bezier(.7,0,.25,1)}
+.stinger .c1{top:-8%;background:linear-gradient(180deg,#B565F5,var(--marca));box-shadow:0 10px 0 var(--tinta)}
+.stinger .c2{bottom:-8%;background:var(--papel);transition-delay:.05s;
+ background-image:radial-gradient(circle,var(--lav-clara) 34%,transparent 36%);background-size:16px 16px}
+.stinger b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg) scale(.6);opacity:0;transition:.25s .2s;display:flex;align-items:center;gap:.4em;
+ font:400 clamp(44px,8vw,96px)/1 var(--f-titulo);color:#fff;-webkit-text-stroke:.04em var(--tinta);paint-order:stroke fill;text-shadow:.06em .06em 0 var(--tinta);white-space:nowrap}
+.stinger b em{font:900 .55em var(--f-jp);font-style:normal;color:var(--lav-clara)}
+.stinger b .punto{width:.32em;height:.32em;animation:v7late .5s steps(1) infinite}
+.stinger.entra-c i,.stinger.cubre i{transform:translateX(0) rotate(-12deg)}
+.stinger.entra-c b,.stinger.cubre b{opacity:1;transform:translate(-50%,-50%) rotate(-6deg)}
+.stinger.cubre i,.stinger.cubre b{transition:none}
+.stinger.sale i{transform:translateX(110%) rotate(-12deg)}
+.stinger.sale b{opacity:0;transition:.2s}
+/* la app */
+.instalar{font:400 .95rem var(--f-titulo);text-transform:uppercase;letter-spacing:.04em;color:#fff;cursor:pointer;margin-left:14px;padding:4px 12px 2px;
+ background:linear-gradient(180deg,#B565F5,var(--marca));border:3px solid var(--tinta);box-shadow:3px 3px 0 var(--tinta)}
+.instalar[hidden]{display:none}
+.aviso-app{position:fixed;left:50%;bottom:22px;z-index:90;max-width:min(92vw,440px);padding:14px 18px;font-size:.9rem;font-weight:700;
+ transform:translate(-50%,160%);transition:transform .35s cubic-bezier(.2,.9,.25,1.15)}
+.aviso-app.ve{transform:translate(-50%,0)}
+@media (display-mode:standalone){body{padding-top:env(safe-area-inset-top)}}
+@media (prefers-reduced-motion:reduce){.por-entrar{opacity:1}.stinger{display:none}*{animation:none!important;transition:none!important}}
+.envoltura{overflow-x:clip}   /* 4 dic 2026: el kana grande de la orilla ya no saca la página de lado en el celular (clip no rompe el menú fijo) */

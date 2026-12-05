@@ -1,0 +1,99 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<title>Tienda y apoyo · ALEXNIER</title>
+<meta name="description" content="Playeras del canal de Alexnier en Niño Gamer y cómo apoyar el canal en Ko-fi.">
+<meta property="og:title" content="Tienda y apoyo · ALEXNIER"><meta property="og:description" content="Playeras del canal de Alexnier en Niño Gamer y cómo apoyar el canal en Ko-fi.">
+<meta property="og:image" content="https://alexnier.github.io/img/compartir.jpg"><meta name="theme-color" content="#0D0716">
+<link rel="icon" href="img/avatar.webp"><link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/app/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Alexnier">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css"><script src="comun.js" defer></script>
+<!-- 4 dic 2026 · sección de alexnier.github.io (Alex: «que mi página tenga secciones, animaciones como mi canal y que se pueda bajar como app»). <base href="../">: imágenes, estilo.css, comun.js y los .json se leen de la raíz. El menú está igual en cada página (si agregas una sección, agrégala en todas y en comun.js → SECCIONES y en sw.js → PAGINAS). -->
+</head><body data-pagina="tienda"><div class="envoltura"><div class="kana">ショップ</div>
+<header><a class="logo" href="./"><img src="img/logo.png" alt="ALEXNIER · アレクスニエル · Retro & Modern Gaming"></a>
+ <nav id="menu" aria-label="Secciones"><a href="./">Inicio</a><a href="directos/">Directos</a><a href="lumi/">Lumi</a><a href="comunidad/">Comunidad</a><a href="tienda/">Tienda</a><a href="resenas/">Reseñas</a></nav>
+ <span class="rec"><i class="punto"></i>REC <b>CH-404</b></span>
+</header>
+<div class="portada-sec"><span class="cinta osc"><i class="punto"></i>Tienda y apoyo</span>
+ <h1 class="titulo"><span data-t="TIENDA">TIENDA</span><span class="l2" data-t="Y APOYO">Y APOYO</span></h1>
+ <p>Playeras y sudaderas del canal, y la meta del mes en Ko-fi. Todo ayuda a que el canal siga.</p></div>
+<section id="tienda">
+ <h2><span class="cinta mor">Tienda <small>ショップ</small></span></h2>
+ <!-- 20 nov 2026: tienda.json (los productos más nuevos de Niño Gamer; lo actualiza GitHub cada 10 min). Si no carga, quedan el texto y el botón. -->
+ <p class="intro">Playeras y sudaderas del canal en <b>Niño Gamer</b>, con envíos a todo México.</p>
+ <div class="productos" id="productos"></div>
+ <a class="boton" href="https://ninogamer.com/creadores/gameeffectmx">Ver toda la tienda</a>
+</section>
+<section id="apoyo">
+ <h2><span class="cinta mor">Apoya al canal <small>サポート</small></span></h2>
+ <div class="tarjetas">
+  <div class="tarjeta papel"><h3>Ko-fi</h3><p>Contenido gratis de Lumi y, si quieres, un tip de $1 al mes. Tu apoyo hace posible el canal.</p>
+   <!-- 3 dic 2026: meta mensual de Ko-fi (tablero.json → meta_kofi; bot apoyos.meta_kofi). Sin meta, no sale. -->
+   <div id="meta-kofi" style="display:none;margin:4px 0 14px"><b id="meta-kofi-t" style="font-family:var(--f-titulo);text-transform:uppercase;letter-spacing:.03em"></b>
+    <div style="height:14px;border:3px solid var(--tinta);border-radius:8px;background:#fff;overflow:hidden;margin-top:6px"><i id="meta-kofi-b" style="display:block;height:100%;width:0;background:var(--marca)"></i></div></div>
+   <a class="boton" href="https://ko-fi.com/alexnier">Apoyar</a></div>
+  <div class="tarjeta papel"><h3>Game Effect</h3><p>La revista digital de videojuegos de México: reseñas, noticias, retro y entrevistas.</p><a class="boton" href="https://gameeffect.com.mx">Leerla gratis</a></div>
+ </div>
+</section>
+
+<footer><span>© 2026 ALEXNIER · Retro &amp; Modern Gaming</span><span><button class="instalar" type="button" hidden>⬇ Instalar la app</button><a href="patrocinios.html">Patrocinios</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="https://linktr.ee/Alexnier">Contacto</a></span></footer>
+</div>
+<script>
+/* 20 nov 2026: en vivo (vivo.json) y productos de la tienda (tienda.json); los actualiza GitHub cada 10 min */
+(async () => {
+ try {
+  const v = await (await fetch('vivo.json', { cache: 'no-cache' })).json();
+  if (v.vivo && v.id) {
+   const a = document.getElementById('envivo'); if (a) { a.hidden = false; a.href = 'https://www.youtube.com/watch?v=' + v.id;
+   document.getElementById('envivo-t').textContent = v.titulo || ''; }
+   const f = document.querySelector('.tele iframe'); if (f) f.src = 'https://www.youtube-nocookie.com/embed/' + v.id;
+   const dt = document.getElementById('dir-t'); if (dt) dt.textContent = 'En vivo ahora';
+  }
+ } catch (e) {}
+ try {
+  const xs = await (await fetch('tienda.json', { cache: 'no-cache' })).json(), caja = document.getElementById('productos');
+  for (const p of xs.slice(0, 4)) {
+   const a = document.createElement('a'); a.className = 'prod papel'; a.href = p.url;
+   a.innerHTML = '<img alt="" loading="lazy"><b></b><span></span>';
+   a.querySelector('img').src = p.imagen; a.querySelector('b').textContent = p.nombre;
+   a.querySelector('span').textContent = '$' + p.precio + ' ' + (p.moneda || 'MXN'); caja.appendChild(a);
+  }
+ } catch (e) {}
+})();
+</script>
+<script>
+(async () => {   /* 3 dic 2026: meta mensual de Ko-fi (tablero.json → meta_kofi) */
+  try { const m = (await (await fetch('tablero.json', { cache: 'no-cache' })).json()).meta_kofi || {};
+    if (m.monto) { document.getElementById('meta-kofi-t').textContent = `Meta del mes: $${Math.round(m.juntado || 0)} de $${m.monto}`;
+      document.getElementById('meta-kofi-b').style.width = Math.min(100, 100 * (m.juntado || 0) / m.monto) + '%';
+      document.getElementById('meta-kofi').style.display = ''; } } catch (e) {}
+})();
+(async () => {   /* 21 nov 2026: Fieles del chat (tablero.json) */
+  try {
+    const t = await (await fetch('tablero.json', { cache: 'no-cache' })).json(); let algo = false;
+    const fila = (ul, izq, der, extra) => { const li = document.createElement('li'); const a = document.createElement('span'); a.textContent = izq;
+      const b = document.createElement('b'); b.textContent = der; li.append(a, b); if (extra) { const s = document.createElement('small'); s.textContent = extra; a.append(' ', s); } ul.appendChild(li); };
+    const R = document.getElementById('f-rachas-l');
+    (t.rachas || []).forEach(r => fila(R, r.nombre, r.racha + ' seguidos', r.insignia));
+    if (t.mvp && t.mvp.nombre) document.getElementById('f-mvp').textContent = '⭐ MVP del último directo: ' + t.mvp.nombre + (t.mvp.juego ? ' (' + t.mvp.juego + ')' : '');
+    if (!(t.rachas || []).length && !(t.mvp && t.mvp.nombre)) document.getElementById('f-rachas').hidden = true; else algo = true;
+    document.getElementById('f-mes-n').textContent = t.mes || 'este mes';
+    const M = document.getElementById('f-mes-l'); (t.top_mes || []).forEach(e => fila(M, e.nombre, e.pts + ' pts'));
+    const cs = t.cumples || []; document.getElementById('f-cumples').textContent = cs.length ? '🎂 Cumplen este mes: ' + cs.map(c => c.nombre + ' (' + c.dia + ')').join(', ') : '';
+    if (!(t.top_mes || []).length && !cs.length) document.getElementById('f-mes').hidden = true; else algo = true;
+    const v = t.votacion || {}, V = document.getElementById('f-voto-l');
+    if (v.activa) { (v.opciones || []).forEach((o, i) => fila(V, (i + 1) + '. ' + o.texto, o.votos + (o.votos === 1 ? ' voto' : ' votos'))); algo = true; }
+    else if (v.ganador) { fila(V, 'Ganó: ' + v.ganador, '🏆'); document.getElementById('f-voto-n').textContent = 'La votación ya cerró.'; algo = true; }
+    else if ((t.sugerencias || []).length) {   /* 27 nov 2026: sin votación, los más pedidos con !sugerir */
+      document.getElementById('f-voto-t').textContent = 'Juegos más pedidos';
+      t.sugerencias.forEach(s => fila(V, s.juego, s.votos + (s.votos === 1 ? ' lo pide' : ' lo piden')));
+      document.getElementById('f-voto-n').innerHTML = 'Sugiere el tuyo en el chat: <b>!sugerir</b> y el juego.'; algo = true;
+    }
+    else document.getElementById('f-voto').hidden = true;
+    if (algo) document.getElementById('fieles').hidden = false;
+  } catch (e) {}
+})();
+</script>
+</body></html>

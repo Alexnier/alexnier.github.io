@@ -1,0 +1,83 @@
+/* ALEXNIER · lo común de todas las páginas (4 dic 2026, Alex: «que mi página tenga secciones, animaciones como mi canal y que se
+   pueda bajar como app; que se vea bonita»). Estilo «Canal 404» (el de los overlays v7 de OBS); nada de Game Effect.
+   1. MENÚ: marca la sección donde estás (SECCIONES = carpeta de cada página; el menú está escrito igual en cada página).
+   2. ENTRADA DE LOS OVERLAYS: cada tarjeta, panel y cinta entra como en OBS (overlays v7: «v7in», sube 26 px con un giro y un
+      rebote; una tras otra, ESCALON s) cuando aparece en pantalla.
+   3. TRANSICIÓN TIPO STINGER entre secciones: dos cintas en diagonal (morada y papel) con «CH-404» y el kana de la sección
+      cruzan la pantalla al salir y se van al entrar (como el stinger de Lumi en OBS). DURACION ms.
+   4. APP: registra sw.js (se puede instalar y abre sin internet lo que ya viste) y enseña «Instalar la app» cuando el navegador
+      lo permite; en iPhone explica «Compartir → Agregar a inicio».
+   Todo respeta «reducir movimiento» del sistema (sin animaciones). Opciones (aquí): SECCIONES, ESCALON, DURACION. */
+(() => {
+  const SECCIONES = { '': 'Inicio', 'directos': 'Directos', 'lumi': 'Lumi', 'comunidad': 'Comunidad', 'tienda': 'Tienda', 'resenas': 'Reseñas' };
+  const KANA = { '': 'ホーム', 'directos': 'ライブ', 'lumi': 'ルミ', 'comunidad': '常連', 'tienda': 'ショップ', 'resenas': 'レビュー' };
+  const ESCALON = 0.08, DURACION = 520;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const raiz = new URL(document.querySelector('base')?.href || './', location.href);   // la raíz del sitio (las secciones usan <base href="../">)
+  const seccionDe = u => { const r = new URL(u, location.href).pathname.slice(raiz.pathname.length).split('/')[0]; return r === 'index.html' ? '' : r in SECCIONES ? r : (r.endsWith('.html') ? null : r); };
+  const aqui = seccionDe(location.href) ?? '';
+
+  // 1. menú
+  document.querySelectorAll('#menu a').forEach(a => { if (seccionDe(a.href) === aqui) a.setAttribute('aria-current', 'page'); });
+
+  // 2. entrada de los overlays (v7in) al aparecer
+  if (!quieto && 'IntersectionObserver' in window) {
+    const piezas = document.querySelectorAll('.hero .txt > *, .hero .lumi, .portada-sec > *, section h2, .papel, .panel, .serie, .prod, .resena, .zona, .dia, .sec');   // .envivo no: ya tiene su latido
+    piezas.forEach(p => p.classList.add('por-entrar'));
+    const obs = new IntersectionObserver(es => {
+      let n = 0;
+      for (const e of es) if (e.isIntersecting) {
+        e.target.style.setProperty('--retraso', (n++ * ESCALON).toFixed(2) + 's');
+        e.target.classList.add('entra'); obs.unobserve(e.target);
+      }
+    }, { rootMargin: '0px 0px -6% 0px' });
+    piezas.forEach(p => obs.observe(p));
+  }
+
+  // 3. transición tipo stinger
+  const cortina = document.createElement('div');
+  cortina.className = 'stinger'; cortina.setAttribute('aria-hidden', 'true');
+  cortina.innerHTML = '<i class="c1"></i><i class="c2"></i><b><span class="punto"></span>CH-404 <em></em></b>';
+  const ponerKana = s => { cortina.querySelector('em').textContent = KANA[s] ?? 'アレクスニエル'; };
+  document.body.appendChild(cortina);
+  try {
+    if (!quieto && sessionStorage.getItem('stinger')) {
+      sessionStorage.removeItem('stinger'); ponerKana(aqui);
+      cortina.classList.add('cubre'); requestAnimationFrame(() => requestAnimationFrame(() => cortina.classList.replace('cubre', 'sale')));
+      setTimeout(() => cortina.classList.remove('sale'), DURACION + 80);
+    }
+  } catch (e) {}
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (quieto || !a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash) || u.pathname.startsWith(raiz.pathname + 'red/') || u.pathname.startsWith(raiz.pathname + 'campanas/')) return;
+    const s = seccionDe(u.href); if (s === null || !(s in SECCIONES)) return;   // solo entre secciones (no Patrocinios, Términos…)
+    e.preventDefault(); ponerKana(s);
+    try { sessionStorage.setItem('stinger', '1'); } catch (_) {}
+    cortina.classList.add('entra-c');
+    setTimeout(() => { location.href = u.href; }, DURACION);
+  });
+  addEventListener('pageshow', e => { if (e.persisted) cortina.className = 'stinger'; });   // al regresar con «atrás»
+
+  // 4. la app
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register(new URL('sw.js', raiz)).catch(() => {});
+  const enApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
+  let pedido = null;
+  const botones = () => document.querySelectorAll('.instalar, [data-instalar]');
+  const mostrar = si => document.querySelectorAll('.instalar').forEach(b => b.hidden = !si);
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; mostrar(true); });
+  addEventListener('appinstalled', () => { pedido = null; mostrar(false); });
+  if (ios && !enApp) mostrar(true);
+  if (enApp) document.querySelectorAll('[data-instalar]').forEach(b => b.remove());
+  botones().forEach(b => b.addEventListener('click', async e => {
+    e.preventDefault();
+    if (pedido) { pedido.prompt(); await pedido.userChoice.catch(() => 0); pedido = null; mostrar(false); return; }
+    const ayuda = ios ? 'En iPhone: toca «Compartir» (el cuadro con la flecha) y luego «Agregar a inicio».'
+      : 'Abre el menú del navegador (⋮) y elige «Instalar app» o «Agregar a la pantalla principal».';
+    let t = document.querySelector('.aviso-app');
+    if (!t) { t = document.createElement('div'); t.className = 'aviso-app papel'; document.body.appendChild(t); }
+    t.textContent = ayuda; t.classList.add('ve'); setTimeout(() => t.classList.remove('ve'), 6000);
+  }));
+})();
