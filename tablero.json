@@ -1,5 +1,5 @@
 {
- "actualizado": 1796434580,
+ "actualizado": 1796441971,
  "meta_kofi": {
   "texto": "Apoyo al canal de este mes",
   "monto": 30,
@@ -24,58 +24,16 @@
  "mes": "diciembre",
  "rachas": [
   {
-   "nombre": "MAURICIOFARFANREZA",
-   "racha": 12,
-   "total": 12,
-   "insignia": "Leyenda de la red"
-  },
-  {
-   "nombre": "MorgilCharlotte",
-   "racha": 11,
-   "total": 11,
-   "insignia": "Leyenda de la red"
-  },
-  {
-   "nombre": "marckorojas7703",
-   "racha": 5,
-   "total": 9,
-   "insignia": "Habitante de la 404"
-  },
-  {
-   "nombre": "Caadzy",
-   "racha": 5,
-   "total": 9,
-   "insignia": "Habitante de la 404"
-  },
-  {
-   "nombre": "alcoholizamedia",
-   "racha": 2,
-   "total": 11,
-   "insignia": ""
-  },
-  {
-   "nombre": "Rodriguez117",
-   "racha": 2,
-   "total": 9,
-   "insignia": ""
-  },
-  {
    "nombre": "Axes_1138",
-   "racha": 2,
-   "total": 5,
-   "insignia": ""
-  },
-  {
-   "nombre": "pacorodriguez1983",
-   "racha": 2,
-   "total": 5,
-   "insignia": ""
+   "racha": 3,
+   "total": 6,
+   "insignia": "Señal estable"
   }
  ],
  "top_mes": [
   {
    "nombre": "Axes_1138",
-   "pts": 237
+   "pts": 247
   },
   {
    "nombre": "MAURICIOFARFANREZA",
