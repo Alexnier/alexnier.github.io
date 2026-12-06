@@ -6,20 +6,9 @@
  },
  "semana": [
   {
-   "dia": "SÁB",
-   "fecha": "5/12",
-   "hoy": true,
-   "tipo": "directo",
-   "texto": "Directo",
-   "hora": "19:00",
-   "hora_txt": "7:00 PM",
-   "cambiada": true,
-   "juego": "The Grinch"
-  },
-  {
    "dia": "DOM",
    "fecha": "6/12",
-   "hoy": false,
+   "hoy": true,
    "tipo": "descanso",
    "texto": "Descanso"
   },
@@ -63,7 +52,7 @@
    "hora": "18:00",
    "hora_txt": "6:00 PM",
    "cambiada": false,
-   "juego": "Phantom Blade Zero"
+   "juego": "The Game Awards 2026"
   },
   {
    "dia": "VIE",
@@ -74,7 +63,18 @@
    "hora": "18:00",
    "hora_txt": "6:00 PM",
    "cambiada": false,
-   "juego": "Phantom Blade Zero"
+   "juego": "The Game Awards 2026"
+  },
+  {
+   "dia": "SÁB",
+   "fecha": "12/12",
+   "hoy": false,
+   "tipo": "directo",
+   "texto": "Directo",
+   "hora": "18:00",
+   "hora_txt": "6:00 PM",
+   "cambiada": false,
+   "juego": "The Game Awards 2026"
   }
  ],
  "proximo": {
