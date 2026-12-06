@@ -1,5 +1,5 @@
 {
- "actualizado": 1796529556,
+ "actualizado": 1796531356,
  "meta_kofi": {
   "texto": "Apoyo al canal de este mes",
   "monto": 30,
@@ -40,16 +40,22 @@
    "racha": 4,
    "total": 13,
    "insignia": "Señal estable"
+  },
+  {
+   "nombre": "ErickVZG22",
+   "racha": 2,
+   "total": 6,
+   "insignia": ""
   }
  ],
  "top_mes": [
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 333
+   "pts": 340
   },
   {
    "nombre": "alcoholizamedia",
-   "pts": 283
+   "pts": 301
   },
   {
    "nombre": "Axes_1138",
