@@ -282,9 +282,10 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 .fan dl div{background:var(--tinta);color:#fff;border-radius:10px;padding:10px 12px}.fan dt{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lavanda)}
 .fan dd{margin:2px 0 0;font:400 1.6rem/1 var(--f-titulo)}.fan dd small{font-size:.8rem;color:var(--lavanda)}
 .boton.chico{padding:6px 12px;font-size:.9rem;margin:4px 4px 0 0}
-/* 5 dic 2026 (Alex: en su iPhone «Directos recientes» se cortaba a la derecha): Safari de iOS ensancha los iframes (el
-   reproductor de YouTube) al ancho de su contenido aunque digan width:100%. Arreglo conocido: width:1px + min-width:100%; y el
-   cuadro y su columna no pueden crecer más que la pantalla (min-width:0, overflow:hidden). */
+/* 5 dic 2026 (Alex: en su iPhone «Directos recientes» se cortaba a la derecha; con width:1px + min-width:100% ya no salía
+   nada): Safari de iOS decide el ancho de los iframes por su contenido. Forma clásica que funciona en todos: el iframe en
+   posición ABSOLUTA pegado a las 4 orillas del cuadro (que ya tiene su tamaño 16:9), así Safari no puede cambiar su ancho.
+   El cuadro (.tele) conserva su padding de 10px. */
 .directos>*{min-width:0}
-.tele{overflow:hidden;max-width:100%}
-.tele iframe{width:1px;min-width:100%;max-width:100%}
+.tele{position:relative;overflow:hidden;max-width:100%}
+.tele iframe{position:absolute;top:10px;left:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
