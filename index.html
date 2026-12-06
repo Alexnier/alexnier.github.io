@@ -72,10 +72,12 @@
      return h <= 0 ? 'hoy' : h === 1 ? 'ayer' : h < 7 ? 'hace ' + h + ' días' : d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }); };
    for (const x of xs) {
     const a = document.createElement('a'); a.className = 'serie'; a.href = 'https://www.youtube.com/watch?v=' + x.id;
-    a.innerHTML = '<span class="mini"><img alt="" loading="lazy"><i></i></span><small></small><b></b>';
-    a.querySelector('img').src = 'https://i.ytimg.com/vi/' + x.id + '/hqdefault.jpg';
-    a.querySelector('i').textContent = '▶ ' + fecha(x.fecha);
-    a.querySelector('small').textContent = x.juego; a.querySelector('b').textContent = x.gancho;
+    // 5 dic 2026: la fecha va en el renglón de abajo (antes tapaba el logo de la miniatura) y la miniatura en alta
+    a.innerHTML = '<span class="mini"><img alt="" loading="lazy"></span><small></small><b></b>';
+    const img = a.querySelector('img'); img.src = 'https://i.ytimg.com/vi/' + x.id + '/maxresdefault.jpg';
+    img.onerror = () => { img.onerror = null; img.src = 'https://i.ytimg.com/vi/' + x.id + '/hqdefault.jpg'; };
+    a.querySelector('small').textContent = '▶ ' + fecha(x.fecha) + ' · ' + x.juego; a.querySelector('b').textContent = x.gancho;
+    a.title = x.juego + ' · ' + x.gancho;
     caja.appendChild(a);
    }
    if (!xs.length) throw 0;
@@ -288,11 +290,11 @@
     return h <= 0 ? 'hoy' : h === 1 ? 'ayer' : h < 7 ? 'hace ' + h + ' días' : d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }); };
   for (const x of xs) {
    const a = document.createElement('a'); a.className = 'serie resumen'; a.href = 'https://www.youtube.com/watch?v=' + x.id;
-   a.innerHTML = '<span class="mini"><img alt="" loading="lazy"><i></i></span><small></small><b></b>';
+   a.innerHTML = '<span class="mini"><img alt="" loading="lazy"></span><small></small><b></b>';   // 5 dic 2026: fecha abajo (ver directos)
    const img = a.querySelector('img'); img.src = 'https://i.ytimg.com/vi/' + x.id + '/maxresdefault.jpg';
    img.onerror = () => { img.onerror = null; img.src = 'https://i.ytimg.com/vi/' + x.id + '/hqdefault.jpg'; };
-   a.querySelector('i').textContent = '▶ ' + fecha(x.fecha);
-   a.querySelector('small').textContent = x.juego; a.querySelector('b').textContent = x.gancho;
+   a.querySelector('small').textContent = '▶ ' + fecha(x.fecha) + ' · ' + x.juego; a.querySelector('b').textContent = x.gancho;
+   a.title = x.juego + ' · ' + x.gancho;
    caja.appendChild(a);
   }
   document.getElementById('resumenes').hidden = false;
