@@ -10,7 +10,11 @@
    "fecha": "5/12",
    "hoy": true,
    "tipo": "directo",
-   "texto": "Directo"
+   "texto": "Directo",
+   "hora": "18:00",
+   "hora_txt": "6:00 PM",
+   "cambiada": false,
+   "juego": "The Grinch"
   },
   {
    "dia": "DOM",
@@ -33,28 +37,50 @@
    "fecha": "8/12",
    "hoy": false,
    "tipo": "directo",
-   "texto": "Directo"
+   "texto": "Directo",
+   "hora": "18:00",
+   "hora_txt": "6:00 PM",
+   "cambiada": false,
+   "juego": "The Grinch"
   },
   {
    "dia": "MIÉ",
    "fecha": "9/12",
    "hoy": false,
    "tipo": "directo",
-   "texto": "Directo"
+   "texto": "Directo",
+   "hora": "18:00",
+   "hora_txt": "6:00 PM",
+   "cambiada": false,
+   "juego": "The Grinch"
   },
   {
    "dia": "JUE",
    "fecha": "10/12",
    "hoy": false,
    "tipo": "directo",
-   "texto": "Directo"
+   "texto": "Directo",
+   "hora": "18:00",
+   "hora_txt": "6:00 PM",
+   "cambiada": false,
+   "juego": "The Grinch"
   },
   {
    "dia": "VIE",
    "fecha": "11/12",
    "hoy": false,
    "tipo": "directo",
-   "texto": "Directo"
+   "texto": "Directo",
+   "hora": "18:00",
+   "hora_txt": "6:00 PM",
+   "cambiada": false,
+   "juego": "The Grinch"
   }
- ]
+ ],
+ "proximo": {
+  "fecha": "2026-12-05",
+  "hora_txt": "6:00 PM",
+  "juego": "The Grinch",
+  "inicio": "2026-12-05T18:00:00-08:00"
+ }
 }

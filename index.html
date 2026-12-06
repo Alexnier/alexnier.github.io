@@ -39,6 +39,8 @@
  <h2><span class="cinta mor"><span id="dias-t">Martes a sábado</span> · <span id="hora-base">6:00 PM</span> Pacífico</span></h2>
  <!-- 28 nov 2026: la semana (directo / canal amigo / descanso) sale de horario.json, que arma Lumi Studio (studio/pagina_horario.py)
       con lo que manda: el banner principal de tus overlays. -->
+ <!-- 5 dic 2026: PRÓXIMO DIRECTO (horario.json → «proximo»: juego y hora reales de ese día, del plan de la Bandeja) con cuenta regresiva -->
+ <div class="proximo papel" id="proximo" hidden><small>PRÓXIMO DIRECTO <em>次回</em></small><b id="prox-j"></b><span id="prox-c"></span><i id="prox-h"></i></div>
  <div class="semana" id="semana"></div>
  <div class="zonas" id="zonas"></div>
  <p style="margin-top:14px;font-size:.9rem">La hora de tu ciudad se calcula sola (con horario de verano).</p>
@@ -221,9 +223,18 @@
 </div>
 <script>
 /* 28 nov 2026: título y tira de la semana desde horario.json (Lumi Studio, studio/pagina_horario.py) */
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 (async()=>{try{const h=await (await fetch('horario.json',{cache:'no-cache'})).json();
  document.getElementById('dias-t').textContent=h.titulo;const caja=document.getElementById('semana');
- caja.innerHTML=h.semana.map(d=>`<${d.enlace?'a href="'+d.enlace+'" target="_blank" rel="noopener"':'div'} class="dia papel ${d.tipo}${d.hoy?' hoy':''}"><small>${d.dia}${d.fecha?` <em>${d.fecha}</em>`:''}</small><b>${d.texto}</b>${d.nota?`<i>${d.nota}${d.enlace?' ↗':''}</i>`:''}</${d.enlace?'a':'div'}>`).join('');
+ caja.innerHTML=h.semana.map(d=>`<${d.enlace?'a href="'+d.enlace+'" target="_blank" rel="noopener"':'div'} class="dia papel ${d.tipo}${d.hoy?' hoy':''}"><small>${d.dia}${d.fecha?` <em>${d.fecha}</em>`:''}</small><b>${esc(d.juego||d.texto)}</b>${d.hora_txt?`<i class="${d.cambiada?'otra':''}">${d.hora_txt}</i>`:''}${d.nota?`<i>${d.nota}${d.enlace?' ↗':''}</i>`:''}</${d.enlace?'a':'div'}>`).join('');
+ /* 5 dic 2026: próximo directo + cuenta regresiva; los relojes de las ciudades usan la hora REAL de ese día */
+ const p=h.proximo;if(p&&p.inicio){const ini=new Date(p.inicio),c=document.getElementById('proximo');
+  const dia=ini.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('prox-j').textContent=p.juego||'Juego por anunciar';
+  document.getElementById('prox-h').textContent=dia[0].toUpperCase()+dia.slice(1)+' · '+p.hora_txt+' Pacífico';
+  const tic=()=>{const m=Math.round((ini-Date.now())/6e4);document.getElementById('prox-c').textContent=
+    m<=0?'¡Ya empezó o está por empezar!':m<60?`Empieza en ${m} min`:m<1440?`Empieza en ${Math.floor(m/60)} h ${m%60} min`:`Faltan ${Math.round(m/1440)} día${Math.round(m/1440)>1?'s':''}`;};
+  tic();setInterval(tic,30000);c.hidden=false;if(window.pintarZonas)pintarZonas(ini);}
 }catch(e){}})();
 /* El horario en varias ciudades y en la del visitante, desde la hora base (6:00 PM en Tijuana = Pacífico de México). */
 (function(){
@@ -232,12 +243,14 @@
  const off=(d,tz)=>{const v=new Intl.DateTimeFormat("en-US",{timeZone:tz,timeZoneName:"longOffset"}).formatToParts(d).find(x=>x.type==="timeZoneName").value;
   const m=v.match(/GMT([+-])(\d{2}):?(\d{2})?/);return m?(m[1]==="-"?-1:1)*(+m[2]*60+(+(m[3]||0))):0};
  const hoy=new Intl.DateTimeFormat("en-CA",{timeZone:BASE.zona}).format(new Date()).split("-").map(Number);
- const g=Date.UTC(hoy[0],hoy[1]-1,hoy[2],BASE.h,BASE.m);let t=g-off(new Date(g),BASE.zona)*60000;t=g-off(new Date(t),BASE.zona)*60000;const cuando=new Date(t);
+ const g=Date.UTC(hoy[0],hoy[1]-1,hoy[2],BASE.h,BASE.m);let t=g-off(new Date(g),BASE.zona)*60000;t=g-off(new Date(t),BASE.zona)*60000;let cuando=new Date(t);
  const hora=tz=>new Intl.DateTimeFormat("es-MX",{timeZone:tz,hour:"numeric",minute:"2-digit",hour12:true}).format(cuando).replace(/\s?a\.?\s?m\.?/i," AM").replace(/\s?p\.?\s?m\.?/i," PM");
  const mia=Intl.DateTimeFormat().resolvedOptions().timeZone,caja=document.getElementById("zonas");if(!caja)return;
  const html=[];if(mia&&!ZONAS.some(z=>z[1]===mia))html.push(`<div class="zona papel tuya"><small>TU HORA</small><b>${hora(mia)}</b></div>`);
  for(const [n,tz] of ZONAS)html.push(`<div class="zona papel${tz===mia?" tuya":""}"><small>${tz===mia?"TU HORA · ":""}${n}</small><b>${hora(tz)}</b></div>`);
  caja.innerHTML=html.join("");
+ window.pintarZonas=d=>{cuando=d;const x=[];if(mia&&!ZONAS.some(z=>z[1]===mia))x.push(`<div class="zona papel tuya"><small>TU HORA</small><b>${hora(mia)}</b></div>`);
+  for(const [n,tz] of ZONAS)x.push(`<div class="zona papel${tz===mia?" tuya":""}"><small>${tz===mia?"TU HORA · ":""}${n}</small><b>${hora(tz)}</b></div>`);caja.innerHTML=x.join("");};   /* 5 dic 2026: hora real del próximo directo */
 })();
 </script>
 <script>

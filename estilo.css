@@ -267,3 +267,10 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 .red.app{background:linear-gradient(165deg,#5a1f9c,#2b1250)}
 /* 5 dic 2026 · el lema del canal arriba del texto de la portada */
 .hero p.lema{font-size:1.15rem;line-height:1.45;color:#fff;margin-bottom:6px}
+
+/* 5 dic 2026: PRÓXIMO DIRECTO (juego + cuenta regresiva, de horario.json) y la hora de cada día en la tira de la semana */
+.proximo{display:grid;gap:2px;padding:14px 18px;margin:0 0 14px;border-left:8px solid var(--marca)}
+.proximo small{font:400 .8rem var(--f-titulo);letter-spacing:.12em;color:var(--marca)}.proximo small em{font-style:normal;opacity:.7}
+.proximo b{font:400 clamp(1.6rem,5vw,2.4rem)/1 var(--f-titulo);text-transform:uppercase}
+.proximo span{font-weight:700}.proximo i{font-style:normal;font-size:.85rem}
+.dia i.otra{background:#fff;color:var(--tinta);border-radius:4px;padding:0 3px;display:inline-block}
