@@ -1,5 +1,5 @@
 {
- "actualizado": 1796509396,
+ "actualizado": 1796529556,
  "meta_kofi": {
   "texto": "Apoyo al canal de este mes",
   "monto": 30,
@@ -25,47 +25,35 @@
  "rachas": [
   {
    "nombre": "MAURICIOFARFANREZA",
-   "racha": 13,
-   "total": 13,
-   "insignia": "Leyenda de la red"
-  },
-  {
-   "nombre": "MorgilCharlotte",
-   "racha": 12,
-   "total": 12,
+   "racha": 14,
+   "total": 14,
    "insignia": "Leyenda de la red"
   },
   {
    "nombre": "Caadzy",
-   "racha": 6,
-   "total": 10,
+   "racha": 7,
+   "total": 11,
    "insignia": "Habitante de la 404"
   },
   {
    "nombre": "alcoholizamedia",
-   "racha": 3,
-   "total": 12,
-   "insignia": "Señal estable"
-  },
-  {
-   "nombre": "Axes_1138",
-   "racha": 3,
-   "total": 6,
+   "racha": 4,
+   "total": 13,
    "insignia": "Señal estable"
   }
  ],
  "top_mes": [
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 315
+   "pts": 333
+  },
+  {
+   "nombre": "alcoholizamedia",
+   "pts": 283
   },
   {
    "nombre": "Axes_1138",
    "pts": 256
-  },
-  {
-   "nombre": "alcoholizamedia",
-   "pts": 254
   },
   {
    "nombre": "MorgilCharlotte",
