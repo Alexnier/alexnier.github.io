@@ -11,9 +11,9 @@
    "hoy": true,
    "tipo": "directo",
    "texto": "Directo",
-   "hora": "18:00",
-   "hora_txt": "6:00 PM",
-   "cambiada": false,
+   "hora": "19:00",
+   "hora_txt": "7:00 PM",
+   "cambiada": true,
    "juego": "The Grinch"
   },
   {
@@ -79,8 +79,8 @@
  ],
  "proximo": {
   "fecha": "2026-12-05",
-  "hora_txt": "6:00 PM",
+  "hora_txt": "7:00 PM",
   "juego": "The Grinch",
-  "inicio": "2026-12-05T18:00:00-08:00"
+  "inicio": "2026-12-05T19:00:00-08:00"
  }
 }
