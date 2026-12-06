@@ -1,11 +1,19 @@
 [
  {
+  "id": "jmvDDooJNWQ",
+  "titulo": "The Grinch | Whoville NUNCA Olvidará Esto 🎁",
+  "juego": "The Grinch",
+  "gancho": "Whoville NUNCA Olvidará Esto 🎁",
+  "fecha": "2026-12-06",
+  "vistas": 85
+ },
+ {
   "id": "5ANqxo8ycJc",
   "titulo": "Phantom Blade Zero | Un Golpe lo DECIDE Todo 🗡️",
   "juego": "Phantom Blade Zero",
   "gancho": "Un Golpe lo DECIDE Todo 🗡️",
   "fecha": "2026-12-05",
-  "vistas": 0
+  "vistas": 188
  },
  {
   "id": "NC_5AgmpXoc",
@@ -13,7 +21,7 @@
   "juego": "Neon Genesis Evangelion",
   "gancho": "Patrón azul: ¡Ángel detectado! 🔵",
   "fecha": "2026-12-03",
-  "vistas": 276
+  "vistas": 296
  },
  {
   "id": "DE_z_KU3qow",
@@ -21,7 +29,7 @@
   "juego": "Phantom Blade Zero",
   "gancho": "La Serpiente Oculta ALGO 🐍",
   "fecha": "2026-12-02",
-  "vistas": 187
+  "vistas": 194
  },
  {
   "id": "shwtZtfHr1k",
@@ -29,7 +37,7 @@
   "juego": "Phantom Blade Zero",
   "gancho": "El Reto Que NADIE Recomienda 💀",
   "fecha": "2026-11-29",
-  "vistas": 243
+  "vistas": 244
  },
  {
   "id": "mp9E8FP3yNI",
@@ -110,13 +118,5 @@
   "gancho": "Yharnam: Sin Vuelta ATRÁS 🩸",
   "fecha": "2026-10-12",
   "vistas": 650
- },
- {
-  "id": "1FStHreHJMw",
-  "titulo": "FF VII Rebirth | Cosmo Canyon: Secretos De Los GI 👻",
-  "juego": "FF VII Rebirth",
-  "gancho": "Cosmo Canyon: Secretos De Los GI 👻",
-  "fecha": "2026-10-10",
-  "vistas": 121
  }
 ]
