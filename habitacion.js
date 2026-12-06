@@ -9,7 +9,8 @@
       · RETO DEL DÍA (#reto): 3 preguntas iguales para todos (/canal/fan/reto); una vez al día; monedas reales del directo.
       · VOTAR el próximo juego desde «Fieles del chat» (/canal/fan/voto; misma votación que «!voto» en el chat).
       · BIENVENIDA: BIENVENIDA monedas una sola vez al ligar tu nombre desde la APP INSTALADA (/canal/fan/bienvenida).
-   4. SOLO EN LA APP (#regalo): el wallpaper fijo del mes (WALLPAPER); fuera de la app, cómo instalarla.
+   4. SOLO EN LA APP (#regalo): el wallpaper fijo del mes (WALLPAPER: plantilla «Wallpapers» de Lumi Studio, diseño Canal 404, con una
+      Lumi distinta a la del animado de miembros) y un enlace a la membresía (MEMBRESIA) para el animado; fuera de la app, cómo instalarla.
    5. LO MEJOR DE LA SEMANA (#mejores): reels.json (studio/pagina_extra.py: Shorts que publicó Lumi en 14 días); la miniatura
       vertical se cambia por el video al tocarla (no carga YouTube hasta entonces).
    6. DIARIO DE LUMI (#diario): diario.json (studio/pagina_extra.py, lo escribe Gemma con la voz de Lumi tras cada directo).
@@ -22,6 +23,7 @@
    Opciones (aquí): API, BIENVENIDA, WALLPAPER, STICKERS, RESPUESTAS. Quién manda: las monedas y rachas viven en el bot. */
 (() => {
   const API = 'https://lumichan.tail13f4d9.ts.net/canal/fan', BIENVENIDA = 100;
+  const MEMBRESIA = 'https://www.youtube.com/@ALEXNIER/join';   // 5 dic 2026: el wallpaper ANIMADO es de miembros (nivel Operador, $59)
   const WALLPAPER = { nombre: 'Lumi · Navidad 2026', mini: 'img/app/wallpaper-2026-12-mini.jpg', celular: 'img/app/wallpaper-2026-12-celular.jpg', pc: 'img/app/wallpaper-2026-12-pc.jpg' };
   const $ = id => document.getElementById(id);
   const e = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -106,6 +108,7 @@
     c.innerHTML = enApp
       ? `<div class="wall404"><img src="${WALLPAPER.mini}" alt=""><div><b>Wallpaper del mes · ${e(WALLPAPER.nombre)}</b><p class="nota404">Gracias por instalar la app 💜</p>
          <a class="boton chico" href="${WALLPAPER.celular}" download>⬇ Celular</a> <a class="boton chico" href="${WALLPAPER.pc}" download>⬇ PC</a></div></div>
+         <p class="nota404">¿Lo quieres <b>animado</b> (nieve, luces de la ciudad, en bucle)? Viene con la membresía <b>Operador de Lumi</b> en YouTube. <a href="${MEMBRESIA}">Ver membresías →</a></p>
          <p class="nota404">${mio ? (localStorage.getItem('h404-bienvenida-' + sin(mio)) ? '✓ Ya tienes tus ' + BIENVENIDA + ' monedas de bienvenida.' : '') : `Escribe tu nombre del chat y te llevas <b>${BIENVENIDA} monedas</b> de bienvenida.`}</p>`
       : `<div class="wall404"><img src="${WALLPAPER.mini}" alt="" class="borroso"><div><b>Instala la app y llévate:</b><ul class="lista404">
          <li>el wallpaper de Lumi del mes</li><li><b>${BIENVENIDA} monedas</b> de Lumi para el directo</li><li>aviso cuando Alex entra en vivo</li></ul>
