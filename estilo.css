@@ -292,3 +292,49 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
    que el 16:9 sale del truco clásico: un ::before con padding-top 56.25 % del ancho (no depende de aspect-ratio). */
 .tele::before{content:"";display:block;padding-top:56.25%}
 .tele iframe{position:absolute;top:10px;left:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
+/* 5 dic 2026 · LA HABITACIÓN 404 (habitacion.js): Lumi te saluda, cómo funciona, juega, regalo de la app, lo mejor de la semana,
+   diario, simulador, muro, stickers y credencial. Mismo sistema del canal: papel, cinta, sombra dura morada. */
+.dice{display:flex;align-items:flex-end;gap:12px;margin:-10px 0 26px}.dice img{width:92px;flex:0 0 auto;filter:drop-shadow(4px 4px 0 var(--morado))}
+.dice p{position:relative;padding:14px 16px;margin:0 0 18px;font-weight:700;line-height:1.45}
+.dice p::before{content:"";position:absolute;left:-14px;bottom:16px;border:8px solid transparent;border-right:12px solid var(--tinta)}
+.pasos3{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pasos3 li{display:grid;gap:6px;padding:16px;text-align:center;justify-items:center}.pasos3 img{height:110px}
+.pasos3 b{font:400 1.3rem/1 var(--f-titulo);text-transform:uppercase}.pasos3 span{font-size:.88rem}
+.juega{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}.juega>*{min-width:0}
+.fila-yo{display:flex;gap:8px}.fila-yo input,.sim-f input{flex:1;min-width:0;font:700 1rem var(--f-dato);padding:10px 12px;border:4px solid var(--tinta);border-radius:10px;background:#fff;color:var(--tinta)}
+.enlace{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0 4px}
+.preg{border:0;padding:0;margin:0 0 12px}.preg legend{font-weight:700;margin-bottom:6px}.preg label{display:flex;gap:8px;align-items:center;padding:6px 10px;margin:4px 0;border:3px solid var(--tinta);border-radius:8px;cursor:pointer;background:#fff}
+.preg label.bien{background:#c8f7c5}.preg label.mal{background:#ffc9d6}.preg input{accent-color:var(--marca)}.hecho{font-size:1.05rem}
+.wall404{display:flex;gap:12px;align-items:flex-start}.wall404 img{width:90px;border:4px solid var(--tinta);border-radius:10px;box-shadow:5px 5px 0 var(--morado)}.wall404 img.borroso{filter:blur(3px)}
+.lista404{margin:6px 0 10px;padding-left:18px;font-size:.9rem}
+.reels{display:flex;gap:16px;overflow-x:auto;padding:4px 4px 18px;scroll-snap-type:x mandatory}
+.reel{flex:0 0 210px;scroll-snap-align:start;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;display:grid;gap:6px}
+.reel .rv{position:relative;display:block;border:4px solid var(--tinta);border-radius:12px;overflow:hidden;box-shadow:6px 6px 0 var(--morado);background:#000}
+.reel .rv::before{content:"";display:block;padding-top:177.78%}
+.reel .rv img,.reel .rv iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.reel .rv i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 2.4rem var(--f-titulo);color:#fff;text-shadow:3px 3px 0 var(--morado);font-style:normal}
+.reel small{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lavanda);font-weight:700}.reel b{font:400 1rem/1.1 var(--f-titulo);text-transform:uppercase;color:#fff}
+.diario{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.pagina-d{position:relative;padding:18px 18px 16px;background-image:repeating-linear-gradient(transparent 0 27px,rgba(123,47,208,.18) 27px 28px)}
+.pagina-d img{position:absolute;right:-10px;top:-26px;width:74px;transform:rotate(6deg)}.pagina-d small{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--marca);font-weight:700}
+.pagina-d h3{font:400 1.6rem/1 var(--f-titulo);text-transform:uppercase;margin:6px 70px 8px 0}.pagina-d p{line-height:28px;margin:0}.pagina-d i{display:block;font-style:normal;font-size:.8rem;margin-top:8px}
+.pagina-d .firma{display:block;text-align:right;font-family:var(--f-jp);font-weight:900;margin-top:6px}
+.sim{margin-top:22px;padding:0;overflow:hidden}.sim-cab{padding:10px 14px;font:400 1.1rem var(--f-titulo);text-transform:uppercase;border-bottom:3px solid var(--tinta)}
+.sim-l{height:260px;overflow-y:auto;padding:12px 14px;display:grid;gap:8px;align-content:start;font-size:.92rem}
+.sim-l .m b{color:var(--lavanda);margin-right:4px}.sim-l .m.lumi b{color:#ff8ae2}
+.sim-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}.chip404{background:var(--tinta);color:#fff;border:2px solid var(--lavanda);border-radius:20px;padding:4px 10px;font:700 .8rem var(--f-dato);cursor:pointer}
+.sim-f{display:flex;gap:8px;padding:0 14px 14px}
+.muro{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-bottom:22px}
+.tarjeta404{display:grid;grid-template-columns:70px 1fr;grid-template-rows:auto auto auto;column-gap:12px;padding:14px;align-items:center}
+.tarjeta404 img{grid-row:1/4;width:70px}.tarjeta404 small{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--marca);font-weight:700}
+.tarjeta404 b{font:400 1.4rem/1.05 var(--f-titulo);text-transform:uppercase;overflow-wrap:anywhere}.tarjeta404 span{font-size:.8rem}
+.votar{margin-left:8px}
+.album{margin-top:14px}.album-cab{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:10px;margin-top:10px}
+.stickers figure{margin:0;text-align:center;background:var(--tinta);border-radius:10px;padding:8px 4px}.stickers img{height:70px;display:block;margin:0 auto 4px}
+.stickers figcaption{font-size:.62rem;color:#fff;line-height:1.2}.stickers .no img{filter:grayscale(1) brightness(.35)}.stickers .no figcaption{color:var(--lavanda)}
+.toast404{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99;background:var(--tinta);color:#fff;border:3px solid var(--lavanda);border-radius:12px;
+  padding:12px 16px;font-weight:700;box-shadow:6px 6px 0 var(--morado);max-width:92vw;animation:toast404 .3s ease-out}
+@keyframes toast404{from{transform:translate(-50%,30px);opacity:0}}
+@media (max-width:760px){.pasos3,.juega{grid-template-columns:1fr}.pasos3 li{grid-template-columns:80px 1fr;text-align:left;justify-items:start}.pasos3 img{height:80px;grid-row:1/3}.dice img{width:70px}}
+.nota404{font-size:.85rem;color:#3a1566;margin:4px 0 10px}

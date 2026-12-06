@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Alexnier">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=7"><script src="comun.js?v=7" defer></script>
+<link rel="stylesheet" href="estilo.css?v=8"><script src="comun.js?v=7" defer></script>
 <!-- 20 nov 2026 · sitio de ALEXNIER con el estilo «Canal 404». La sección «Lumichan» describe la app para la revisión de TikTok
      (no quitarla mientras se use la app de TikTok). El horario se calcula en el navegador desde la hora base (6:00 PM de Tijuana). -->
 <!-- 4 dic 2026 (noche) · UNA SOLA PÁGINA (opinión de diseño aceptada por Alex: la página reemplaza al Linktree y casi todos
@@ -19,7 +19,7 @@
 <!-- 4 dic 2026 · SECCIONES con su propia página (directos/, lumi/, comunidad/, tienda/, resenas/), animaciones de los overlays (comun.js: entrada «v7in» de OBS al aparecer y transición tipo stinger entre secciones) y APP instalable (manifest.webmanifest + sw.js). El menú está igual en cada página (si agregas una sección: en todas, en comun.js → SECCIONES y en sw.js → PAGINAS). -->
 </head><body data-pagina="inicio"><div class="envoltura"><div class="kana">アレクスニエル</div>
 <header><a class="logo" href="./"><img src="img/logo.png" alt="ALEXNIER · アレクスニエル · Retro & Modern Gaming"></a>
- <nav id="menu" aria-label="Secciones"><a href="./">Inicio</a><a href="./#directos">Directos</a><a href="./#resumenes">Resúmenes</a><a href="./#tienda">Tienda</a><a href="./#lumi">Lumi</a><a href="./#resenas">Reseñas</a><a href="./#comunidad">Comunidad</a></nav>
+ <nav id="menu" aria-label="Secciones"><a href="./">Inicio</a><a href="./#juega">Juega</a><a href="./#directos">Directos</a><a href="./#resumenes">Resúmenes</a><a href="./#tienda">Tienda</a><a href="./#lumi">Lumi</a><a href="./#resenas">Reseñas</a><a href="./#comunidad">Comunidad</a></nav>
  <span class="rec"><i class="punto"></i>REC <b>CH-404</b></span>
 </header>
 <a class="envivo" id="envivo" hidden href="https://www.youtube.com/@ALEXNIER/live"><i class="punto"></i><b>En vivo ahora</b><span id="envivo-t"></span><em>▶ Ver</em></a>
@@ -35,7 +35,30 @@
  </div>
  <img class="lumi" src="img/lumi.webp" alt="Lumi saludando con un beeper de los 90">
 </div>
-<section id="horario">
+<!-- 5 dic 2026 · LA HABITACIÓN 404 (plan de Alex: «más didáctica y divertida, que te motive a entrar y descargarla»).
+     Todo lo de abajo marcado «habitación 404» lo maneja habitacion.js (ver su encabezado: qué hace, de dónde salen los datos
+     y sus opciones). Si algo no carga, su bloque se queda escondido. -->
+<div class="dice" id="lumi-dice" hidden><img id="lumi-dice-i" src="img/stickers/saluda-control-1.webp" alt=""><p class="papel" id="lumi-dice-t"></p></div>
+<section id="como">
+ <h2><span class="cinta mor">¿Cómo funciona? <small>はじめて</small></span></h2>
+ <ol class="pasos3">
+  <li class="papel"><img src="img/stickers/saluda-control-1.webp" alt="" loading="lazy"><b>1 · Entra al directo</b><span>Martes a sábado en YouTube. Escribe en el chat aunque sea un «hola».</span></li>
+  <li class="papel"><img src="img/stickers/senala-1.webp" alt="" loading="lazy"><b>2 · Háblale a Lumi</b><span>Escribe «lumi» y lo que quieras: te contesta en voz y se aprende tu nombre.</span></li>
+  <li class="papel"><img src="img/stickers/gameboy-1.webp" alt="" loading="lazy"><b>3 · Gana monedas</b><span>Por platicar, jugar trivias y apostar. Aquí también: juega el reto del día.</span></li>
+ </ol>
+ <a class="boton" href="#lumi" data-sim-ir>💬 Pruébalo aquí sin entrar al directo</a>
+</section>
+<section id="juega" hidden>
+ <h2><span class="cinta osc"><i class="punto"></i>Juega con Lumi <small>ゲーム</small></span></h2>
+ <div class="juega">
+  <div class="papel ficha" id="yo"><h3>Tu nombre del chat</h3>
+   <p class="nota404" id="yo-n">Escríbelo como sale en el chat de YouTube: con él juegas, ganas monedas de verdad y ves tu racha.</p>
+   <div class="fila-yo"><input type="search" id="yo-q" list="fan-l" placeholder="Tu nombre del chat" autocomplete="off"><button class="boton chico" type="button" id="yo-b">Listo</button></div>
+   <p id="yo-r"></p></div>
+  <div class="papel ficha" id="reto"><h3>Reto del día</h3><p class="nota404" id="reto-n">3 preguntas, las mismas para todos. 20 monedas por acierto y 40 extra si sacas las 3.</p><div id="reto-q"></div></div>
+  <div class="papel ficha" id="regalo"><h3>🎁 Solo en la app</h3><div id="regalo-c"></div></div>
+ </div>
+</section>
  <h2><span class="cinta mor"><span id="dias-t">Martes a sábado</span> · <span id="hora-base">6:00 PM</span> Pacífico</span></h2>
  <!-- 28 nov 2026: la semana (directo / canal amigo / descanso) sale de horario.json, que arma Lumi Studio (studio/pagina_horario.py)
       con lo que manda: el banner principal de tus overlays. -->
@@ -86,6 +109,16 @@
   } catch (e) { caja.previousElementSibling.previousElementSibling.remove(); caja.previousElementSibling.remove(); caja.remove(); }
  })();
  </script>
+</section>
+<section id="mejores" hidden>
+ <h2><span class="cinta mor">Lo mejor de la semana <small>ハイライト</small></span></h2>
+ <p>Los momentos que Lumi recortó de los directos. Toca uno para verlo aquí.</p>
+ <div class="reels" id="reels"></div>
+</section>
+<section id="diario" hidden>
+ <h2><span class="cinta osc">Diario de Lumi <small>にっき</small></span></h2>
+ <p>Lumi escribe en su cuaderno después de cada directo. Ojo: es sincera.</p>
+ <div class="diario" id="diario-l"></div>
 </section>
 <section id="resumenes" hidden>
  <h2><span class="cinta mor">Resúmenes de Lumi <small>まとめ</small></span><img class="chibi-titulo" src="img/chibi-asoma-1.webp" alt="" loading="lazy"></h2>
@@ -144,6 +177,11 @@
    <a class="boton" href="lumi/">Todos sus comandos →</a>
   </div>
  </div>
+ <!-- habitación 404: SIMULADOR DEL CHAT (respuestas preparadas; no habla con el bot) -->
+ <div class="sim panel" id="sim" hidden><div class="sim-cab"><i class="punto"></i>Chat de práctica <small>れんしゅう</small></div>
+  <div class="sim-l" id="sim-l" aria-live="polite"></div>
+  <div class="sim-chips" id="sim-chips"></div>
+  <form class="sim-f" id="sim-f"><input id="sim-q" placeholder="Escribe «lumi hola» o toca uno de arriba" autocomplete="off"><button class="boton chico">Enviar</button></form></div>
 </section>
 <section id="resenas">
  <h2><span class="cinta mor">Escribo en Game Effect <small>レビュー</small></span></h2>
@@ -190,6 +228,7 @@
       «tablero-pagina») y lo sube solo si cambió. Si no hay datos, la sección no sale.
       27 nov 2026: también el MVP del último directo (bajo Rachas) y, si no hay votación abierta, los juegos más pedidos con
       «!sugerir» en el chat (tablero.json → mvp, sugerencias). -->
+ <div class="muro" id="muro"></div>   <!-- habitación 404: MVP, campeón del mes y cumpleañeros con su chibi (tablero.json) -->
  <div class="fieles">
   <div class="papel ficha" id="f-rachas"><h3>Rachas</h3><ol class="tabla" id="f-rachas-l"></ol><p class="nota" id="f-mvp"></p></div>
   <div class="papel ficha" id="f-mes"><h3>Top de <span id="f-mes-n">este mes</span></h3><ol class="tabla" id="f-mes-l"></ol>
@@ -377,7 +416,7 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
   const buscar = (t, guardar) => {
    const k = sin(t); if (!k) { r.innerHTML = ''; return; }
    const exacto = xs.find(f => sin(f.nombre) === k), parecidos = xs.filter(f => sin(f.nombre).includes(k)).slice(0, 6);
-   if (exacto) { r.innerHTML = ficha(exacto); if (guardar) localStorage.setItem('alexnier-fan', exacto.nombre); return; }
+   if (exacto) { r.innerHTML = ficha(exacto); if (guardar) localStorage.setItem('alexnier-fan', exacto.nombre); if (window.H404) H404.ficha(exacto, r, d.mes); return; }
    r.innerHTML = parecidos.length ? '<p class="nota">¿Eres…?</p>' + parecidos.map(f => `<button class="boton chico" type="button" data-fan="${e(f.nombre)}">${e(f.nombre)}</button>`).join(' ')
      : '<p class="nota">No te encuentro. Escribe en el chat de un directo y apareces en menos de un día.</p>';
    r.querySelectorAll('[data-fan]').forEach(b => b.onclick = () => { q.value = b.dataset.fan; buscar(b.dataset.fan, true); });
@@ -390,4 +429,5 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
  } catch (e) {}
 })();
 </script>
+<script src="habitacion.js?v=8" defer></script>
 </body></html>
