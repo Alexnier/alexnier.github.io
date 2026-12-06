@@ -1,26 +1,28 @@
 /* ALEXNIER · la app (4 dic 2026). Guarda las páginas para abrir al instante y sin internet (lo que ya viste).
    · Páginas y datos (.json: directos, en vivo, horario, tablero, tienda): primero internet (siempre lo más nuevo); sin internet,
      lo último guardado.
-   · Estilos, código e imágenes: lo guardado al instante y se actualiza por detrás.
+   · Estilos y código (5 dic 2026): también primero internet. Imágenes: lo guardado al instante y se actualiza por detrás.
    · No toca red/ ni campanas/ (la tarjeta de OBS) ni nada de otros sitios (YouTube, Google Fonts, la tienda).
    · AVISOS (4 dic 2026): «🔴 ALEXNIER EN VIVO» llega por Web Push desde la laptop (bot integrations/canal_avisos.py) con
      {titulo, texto, url}; al tocarlo abre el directo.
    Cambiar VERSION cuando cambien PAGINAS o PIEZAS (borra lo viejo). Opciones (aquí): VERSION, PAGINAS, PIEZAS. */
-const VERSION = 'alexnier-v6';   // v6 (5 dic): reproductor 16:9 sin aspect-ratio (iPhone) · v5: iframe absoluto · v4: reproductor en iPhone, próximo directo y Busca tus datos · v3 (4 dic, noche): una sola página
+const VERSION = 'alexnier-v7';   // v7 (5 dic): estilo y código siempre frescos (iPhone seguía con el viejo) ·   // v6 (5 dic): reproductor 16:9 sin aspect-ratio (iPhone) · v5: iframe absoluto · v4: reproductor en iPhone, próximo directo y Busca tus datos · v3 (4 dic, noche): una sola página
 const PAGINAS = ['/', '/lumi/', '/resenas/'];
 const PIEZAS = ['/estilo.css', '/comun.js', '/manifest.webmanifest', '/img/logo.png', '/img/lumi.webp', '/img/avatar.webp',
   '/img/app/icono-192.png', '/img/lumi-agenda.webp', '/img/chibi-gameboy-2.webp', '/img/chibi-v-guino-1.webp',
   '/img/chibi-saluda-control-2.webp', '/img/chibi-asoma-1.webp'];
-self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll([...PAGINAS, ...PIEZAS])).then(() => self.skipWaiting())));
+// 5 dic 2026: cache:'reload' = al instalar, baja TODO del servidor (antes podía guardar otra vez lo viejo de la caché del navegador)
+self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll([...PAGINAS, ...PIEZAS].map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k))))
   .then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/red/') || u.pathname.startsWith('/campanas/')) return;
-  const fresco = r.mode === 'navigate' || u.pathname.endsWith('.json') || u.pathname.endsWith('.html') || u.pathname.endsWith('/');
+  // 5 dic 2026: .css y .js también «primero internet» (con el viejo «lo guardado primero», un arreglo de estilo tardaba en llegar al iPhone)
+  const fresco = r.mode === 'navigate' || /\.(json|html|css|js)$/.test(u.pathname) || u.pathname.endsWith('/');
   if (fresco) {
-    const clave = u.pathname.endsWith('.json') ? u.pathname : r;   // los .json se guardan sin «?…»
-    e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(VERSION).then(k => k.put(clave, c)); } return res; })
+    const clave = /\.(json|css|js)$/.test(u.pathname) ? u.pathname : r;   // .json, .css y .js se guardan sin «?…»
+    e.respondWith(fetch(r, { cache: 'no-cache' }).then(res => { if (res.ok) { const c = res.clone(); caches.open(VERSION).then(k => k.put(clave, c)); } return res; })
       .catch(() => caches.match(clave, { ignoreSearch: true }).then(x => x || caches.match('/'))));
     return;
   }
