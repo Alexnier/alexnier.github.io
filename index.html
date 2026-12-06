@@ -197,6 +197,16 @@
   <div class="papel ficha" id="f-voto"><h3 id="f-voto-t">Vota el próximo juego</h3><ul class="tabla votos" id="f-voto-l"></ul><p class="nota" id="f-voto-n">En el chat del directo: <b>!voto</b> y el número.</p></div>
  </div>
 </div>
+<!-- 5 dic 2026 · BUSCA TUS DATOS (Alex: «que puedan buscar los datos»): fans.json = GET :8765/fans del bot
+     (integrations/comunidad.fans: monedas, racha, directos, insignia, puntos y lugar del mes, mensajes, clase y club). Lo baja la
+     PC cada 30 min (~/.local/bin/tablero-pagina.sh). Se busca por el nombre del chat; la app recuerda el último que buscaste
+     («Tu ficha») y ?fan=nombre abre la de alguien (para compartirla). Sin fans.json, el bloque no sale. -->
+<div id="buscar" hidden>
+ <h2><span class="cinta osc">Busca tus datos <small>データ</small></span></h2>
+ <div class="papel ficha buscar"><p>Escribe tu nombre como sale en el chat y ve tus monedas de Lumi, tu racha y tu lugar del mes.</p>
+  <input type="search" id="fan-q" placeholder="Tu nombre del chat" autocomplete="off" list="fan-l"><datalist id="fan-l"></datalist>
+  <div id="fan-r"></div><p class="nota" id="fan-act"></p></div>
+</div>
 <div id="discord">
  <h2><span class="cinta osc">Fuera del directo <small>ディスコード</small></span></h2>
  <div class="tarjetas">
@@ -345,6 +355,39 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
     else document.getElementById('f-voto').hidden = true;
     if (algo) document.getElementById('fieles').hidden = false;
   } catch (e) {}
+})();
+</script>
+<script>
+/* 5 dic 2026 · BUSCA TUS DATOS (fans.json; ver el comentario del bloque #buscar) */
+(async () => {
+ try {
+  const d = await (await fetch('fans.json', { cache: 'no-cache' })).json(), xs = d.fans || [];
+  if (!xs.length) return;
+  const caja = document.getElementById('buscar'), q = document.getElementById('fan-q'), r = document.getElementById('fan-r');
+  const sin = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^@/, '').trim();
+  const e = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  document.getElementById('fan-l').innerHTML = xs.map(f => `<option value="${e(f.nombre)}">`).join('');
+  document.getElementById('fan-act').textContent = `${xs.length} personas del chat · se actualiza cada 30 min · ` + new Date(d.actualizado * 1000).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  const ficha = f => `<div class="fan"><b>${e(f.nombre)}</b>${f.insignia ? `<span class="cinta mor">${e(f.insignia)}</span>` : ''}
+   <dl><div><dt>Monedas de Lumi</dt><dd>${f.monedas.toLocaleString('es-MX')}</dd></div><div><dt>Racha</dt><dd>${f.racha} ${f.racha === 1 ? 'directo' : 'directos'}</dd></div>
+   <div><dt>Directos en total</dt><dd>${f.directos}</dd></div><div><dt>Puntos de ${e(d.mes)}</dt><dd>${f.pts_mes}${f.puesto_mes ? ` <small>· lugar ${f.puesto_mes}</small>` : ''}</dd></div>
+   <div><dt>Mensajes</dt><dd>${f.mensajes.toLocaleString('es-MX')}</dd></div>${f.clase ? `<div><dt>Clase</dt><dd>${e(f.clase)}</dd></div>` : ''}${f.club ? `<div><dt>Club</dt><dd>${e(f.club)}</dd></div>` : ''}</dl>
+   ${f.cumple_mes ? '<p class="nota">🎂 ¡Cumples este mes! Lumi te festeja en el directo.</p>' : ''}
+   <p class="nota">Comparte tu ficha: <a href="?fan=${encodeURIComponent(f.nombre)}#buscar">alexnier.github.io/?fan=${e(f.nombre)}</a></p></div>`;
+  const buscar = (t, guardar) => {
+   const k = sin(t); if (!k) { r.innerHTML = ''; return; }
+   const exacto = xs.find(f => sin(f.nombre) === k), parecidos = xs.filter(f => sin(f.nombre).includes(k)).slice(0, 6);
+   if (exacto) { r.innerHTML = ficha(exacto); if (guardar) localStorage.setItem('alexnier-fan', exacto.nombre); return; }
+   r.innerHTML = parecidos.length ? '<p class="nota">¿Eres…?</p>' + parecidos.map(f => `<button class="boton chico" type="button" data-fan="${e(f.nombre)}">${e(f.nombre)}</button>`).join(' ')
+     : '<p class="nota">No te encuentro. Escribe en el chat de un directo y apareces en menos de un día.</p>';
+   r.querySelectorAll('[data-fan]').forEach(b => b.onclick = () => { q.value = b.dataset.fan; buscar(b.dataset.fan, true); });
+  };
+  let t0; q.oninput = () => { clearTimeout(t0); t0 = setTimeout(() => buscar(q.value, true), 250); };
+  const url = new URLSearchParams(location.search).get('fan'), mio = localStorage.getItem('alexnier-fan');
+  if (url || mio) { q.value = url || mio; buscar(q.value, !url); }
+  caja.hidden = false;
+  if (url && location.hash === '#buscar') setTimeout(() => caja.scrollIntoView({ block: 'start' }), 300);
+ } catch (e) {}
 })();
 </script>
 </body></html>
