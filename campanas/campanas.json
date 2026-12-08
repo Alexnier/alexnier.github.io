@@ -19,7 +19,7 @@
    "canales": [
     "alexnier"
    ],
-   "activa": true,
+   "activa": false,
    "voz": [
     "No se olviden de descargar la revista número 53 de Game Effect, la revista de videojuegos de México. Es gratis y el link está en la descripción.",
     "¿Ya leyeron la Game Effect 53? Reseñas, avances y todo gratis; el link está en la descripción.",
@@ -67,7 +67,8 @@
    "cada_min": 20,
    "dura_seg": 25,
    "canales": [
-    "*"
+    "alexnier",
+    "vick"
    ],
    "activa": true,
    "voz_cada_min": 40,
