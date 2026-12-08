@@ -6,18 +6,9 @@
  },
  "semana": [
   {
-   "dia": "LUN",
-   "fecha": "7/12",
-   "hoy": true,
-   "tipo": "amigo",
-   "texto": "Floppy MX",
-   "nota": "Canal amigo",
-   "enlace": "https://www.youtube.com/@Floppy_geek"
-  },
-  {
    "dia": "MAR",
    "fecha": "8/12",
-   "hoy": false,
+   "hoy": true,
    "tipo": "directo",
    "texto": "Directo",
    "hora": "18:00",
@@ -75,6 +66,15 @@
    "hoy": false,
    "tipo": "descanso",
    "texto": "Descanso"
+  },
+  {
+   "dia": "LUN",
+   "fecha": "14/12",
+   "hoy": false,
+   "tipo": "amigo",
+   "texto": "Floppy MX",
+   "nota": "Canal amigo",
+   "enlace": "https://www.youtube.com/@Floppy_geek"
   }
  ],
  "proximo": {
