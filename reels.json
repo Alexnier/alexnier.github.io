@@ -1,5 +1,11 @@
 [
  {
+  "id": "7NLB8ZNkPMI",
+  "titulo": "Jefe vencido: Yubi, Marioneta Espadachina Núm. 21 · 4 muertes",
+  "juego": "Phantom Blade Zero",
+  "fecha": "2026-12-09"
+ },
+ {
   "id": "uAkctticS4M",
   "titulo": "Jefe vencido: Discípulo principal y Roja, la Espadachina Misteriosa · 3 muertes",
   "juego": "Phantom Blade Zero",
@@ -64,11 +70,5 @@
   "titulo": "Jefe vencido: Cortajinetes, vigilante de élite de las Sombras · 1 muerte",
   "juego": "Phantom Blade Zero",
   "fecha": "2026-12-01"
- },
- {
-  "id": "jW9e9amRGyo",
-  "titulo": "Jefe vencido: Marioneta Aberrante de Tres Caras · 3 muertes",
-  "juego": "Phantom Blade Zero",
-  "fecha": "2026-11-30"
  }
 ]
