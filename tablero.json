@@ -1,5 +1,5 @@
 {
- "actualizado": 1796793760,
+ "actualizado": 1796795591,
  "meta_kofi": {
   "texto": "Apoyo al canal de este mes",
   "monto": 30,
@@ -51,11 +51,11 @@
  "top_mes": [
   {
    "nombre": "alcoholizamedia",
-   "pts": 416
+   "pts": 451
   },
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 411
+   "pts": 433
   },
   {
    "nombre": "Axes_1138",
@@ -63,11 +63,11 @@
   },
   {
    "nombre": "MorgilCharlotte",
-   "pts": 159
+   "pts": 164
   },
   {
-   "nombre": "marckorojas7703",
-   "pts": 88
+   "nombre": "Vick_Aguirre",
+   "pts": 103
   }
  ],
  "cumples": [],
@@ -76,7 +76,7 @@
   "opciones": [
    {
     "texto": "Dragon Quest VIII",
-    "votos": 2
+    "votos": 3
    },
    {
     "texto": "Alundra",
