@@ -65,7 +65,7 @@
    "dias": [],
    "horas": "17:00-23:59",
    "cada_min": 10,
-   "dura_seg": 25,
+   "dura_seg": 30,
    "canales": [
     "alexnier",
     "vick"
