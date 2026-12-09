@@ -64,8 +64,8 @@
    "qr": "qr-twic-steam.svg",
    "dias": [],
    "horas": "17:00-23:59",
-   "cada_min": 10,
-   "dura_seg": 30,
+   "cada_min": 20,
+   "dura_seg": 20,
    "canales": [
     "alexnier",
     "vick"
