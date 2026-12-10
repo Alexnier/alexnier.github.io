@@ -1,5 +1,11 @@
 [
  {
+  "id": "BXtNPCc8sq8",
+  "titulo": "Jefe vencido: Maestro Bi Yuan de la Secta Tianxuan · 1 muerte",
+  "juego": "Phantom Blade Zero",
+  "fecha": "2026-12-09"
+ },
+ {
   "id": "7NLB8ZNkPMI",
   "titulo": "Jefe vencido: Yubi, Marioneta Espadachina Núm. 21 · 4 muertes",
   "juego": "Phantom Blade Zero",
@@ -64,11 +70,5 @@
   "titulo": "Jefe vencido: Wu Xuan, El General Caído · 2 muertes",
   "juego": "Phantom Blade Zero",
   "fecha": "2026-12-02"
- },
- {
-  "id": "FmA3PPyKYGg",
-  "titulo": "Jefe vencido: Cortajinetes, vigilante de élite de las Sombras · 1 muerte",
-  "juego": "Phantom Blade Zero",
-  "fecha": "2026-12-01"
  }
 ]
