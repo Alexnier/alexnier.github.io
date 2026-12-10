@@ -1,5 +1,5 @@
 {
- "actualizado": 1796877023,
+ "actualizado": 1796878853,
  "meta_kofi": {
   "texto": "Apoyo al canal de este mes",
   "monto": 30,
@@ -52,16 +52,22 @@
    "racha": 2,
    "total": 7,
    "insignia": ""
+  },
+  {
+   "nombre": "PODCASTDELANIME",
+   "racha": 2,
+   "total": 4,
+   "insignia": ""
   }
  ],
  "top_mes": [
   {
    "nombre": "alcoholizamedia",
-   "pts": 516
+   "pts": 547
   },
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 500
+   "pts": 515
   },
   {
    "nombre": "Axes_1138",
