@@ -6,20 +6,9 @@
  },
  "semana": [
   {
-   "dia": "MIÉ",
-   "fecha": "9/12",
-   "hoy": true,
-   "tipo": "directo",
-   "texto": "Directo",
-   "hora": "18:00",
-   "hora_txt": "6:00 PM",
-   "cambiada": false,
-   "juego": "Phantom Blade Zero"
-  },
-  {
    "dia": "JUE",
    "fecha": "10/12",
-   "hoy": false,
+   "hoy": true,
    "tipo": "directo",
    "texto": "Directo",
    "hora": "18:00",
@@ -68,6 +57,17 @@
   {
    "dia": "MAR",
    "fecha": "15/12",
+   "hoy": false,
+   "tipo": "directo",
+   "texto": "Directo",
+   "hora": "18:00",
+   "hora_txt": "6:00 PM",
+   "cambiada": false,
+   "juego": "Juego de la votación"
+  },
+  {
+   "dia": "MIÉ",
+   "fecha": "16/12",
    "hoy": false,
    "tipo": "directo",
    "texto": "Directo",
