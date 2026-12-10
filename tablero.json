@@ -1,5 +1,5 @@
 {
- "actualizado": 1796889806,
+ "actualizado": 1796891689,
  "meta_kofi": {
   "texto": "Apoyo al canal de este mes",
   "monto": 30,
@@ -11,15 +11,15 @@
  "mvp": {
   "nombre": "alcoholizamedia",
   "juego": "Phantom Blade Zero",
-  "fecha": "2026-12-08"
+  "fecha": "2026-12-09"
  },
  "canal": {
   "suscriptores": 597,
-  "vistas": 114090,
+  "vistas": 114224,
   "videos": 446,
-  "mensajes_directo": 636,
-  "horas_directo": 3.9,
-  "personas_mes": 42
+  "mensajes_directo": 585,
+  "horas_directo": 3.8,
+  "personas_mes": 36
  },
  "mes": "diciembre",
  "rachas": [
@@ -48,13 +48,13 @@
    "insignia": ""
   },
   {
-   "nombre": "Vick_Aguirre",
+   "nombre": "FelipeFuentesM",
    "racha": 2,
    "total": 12,
    "insignia": ""
   },
   {
-   "nombre": "FelipeFuentesM",
+   "nombre": "Vick_Aguirre",
    "racha": 2,
    "total": 12,
    "insignia": ""
@@ -79,7 +79,7 @@
   },
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 629
+   "pts": 630
   },
   {
    "nombre": "Axes_1138",
@@ -91,7 +91,7 @@
   },
   {
    "nombre": "MorgilCharlotte",
-   "pts": 196
+   "pts": 197
   }
  ],
  "cumples": [],
