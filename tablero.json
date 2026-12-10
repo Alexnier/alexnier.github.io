@@ -1,5 +1,5 @@
 {
- "actualizado": 1796878853,
+ "actualizado": 1796880684,
  "meta_kofi": {
   "texto": "Apoyo al canal de este mes",
   "monto": 30,
@@ -42,6 +42,12 @@
    "insignia": "Habitante de la 404"
   },
   {
+   "nombre": "MorgilCharlotte",
+   "racha": 2,
+   "total": 14,
+   "insignia": ""
+  },
+  {
    "nombre": "FelipeFuentesM",
    "racha": 2,
    "total": 12,
@@ -63,11 +69,11 @@
  "top_mes": [
   {
    "nombre": "alcoholizamedia",
-   "pts": 547
+   "pts": 568
   },
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 515
+   "pts": 526
   },
   {
    "nombre": "Axes_1138",
@@ -75,7 +81,7 @@
   },
   {
    "nombre": "MorgilCharlotte",
-   "pts": 172
+   "pts": 174
   },
   {
    "nombre": "Vick_Aguirre",
