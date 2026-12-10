@@ -66,7 +66,13 @@
    "acento": "#fed8ff",
    "enlace": "gdconf.com",
    "etiqueta": "10% Descuento",
-   "qr": "qr-nueva.png"
+   "qr": "qr-nueva.png",
+   "voz": [
+    "¿Ya vieron lo de la GDC? Game Effect les deja el pase con diez por ciento de descuento usando el código GDC27-Aw1mf. Y no, no es magia: es que yo tengo contactos.",
+    "Futuros desarrolladores del chat, esto es para ustedes: pase para la GDC con diez por ciento menos con el código GDC27-Aw1mf. El link está en la descripción, no me hagan repetirlo.",
+    "Si van a la GDC, vayan con descuento: código GDC27-Aw1mf, diez por ciento en su pase. Cortesía de Game Effect y de esta servidora, que para algo está aquí."
+   ],
+   "lumi_dice": "¡10% en tu pase!"
   }
  ],
  "canales_youtube": {
