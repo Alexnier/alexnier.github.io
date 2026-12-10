@@ -1,5 +1,11 @@
 [
  {
+  "id": "gVuXduAKCew",
+  "titulo": "Jefe vencido: Chang Hong, el Lancero del Trueno",
+  "juego": "Phantom Blade Zero",
+  "fecha": "2026-12-10"
+ },
+ {
   "id": "BXtNPCc8sq8",
   "titulo": "Jefe vencido: Maestro Bi Yuan de la Secta Tianxuan · 1 muerte",
   "juego": "Phantom Blade Zero",
@@ -64,11 +70,5 @@
   "titulo": "Jefe vencido: Wan Jun, el Destrozacobre · 6 muertes",
   "juego": "Phantom Blade Zero",
   "fecha": "2026-12-03"
- },
- {
-  "id": "V02-BNoBug4",
-  "titulo": "Jefe vencido: Wu Xuan, El General Caído · 2 muertes",
-  "juego": "Phantom Blade Zero",
-  "fecha": "2026-12-02"
  }
 ]
