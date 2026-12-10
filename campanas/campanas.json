@@ -88,6 +88,29 @@
     "Dato: The War in Chiapas tiene demo gratis en Steam y campaña en Kickstarter. Hecho en México, en pixel art y sin IA."
    ],
    "tipo": "hecho_mx"
+  },
+  {
+   "id": "nueva",
+   "marca": "GDC X Game Effect",
+   "inicio": "2026-12-09",
+   "fin": "2026-12-09",
+   "dias": [],
+   "horas": "18:00-23:59",
+   "cada_min": 15,
+   "dura_seg": 20,
+   "canales": [
+    "*"
+   ],
+   "activa": false,
+   "tipo": "evento",
+   "mensaje": "Utiliza nuestro código \"GDC27-Aw1mf\" y obtén un descuento en tu pase.",
+   "titulo": "GDC X Game Effect",
+   "logo_oscuro": "gdc-x-ggame-effect.png",
+   "logo_claro": "gdc-x-ggame-effect.png",
+   "color": "#fed8ff",
+   "acento": "#fed8ff",
+   "enlace": "https://gdconf.com/",
+   "etiqueta": "10% Descuento"
   }
  ],
  "canales_youtube": {
