@@ -42,10 +42,16 @@
    "id": "nueva",
    "marca": "GDC X Game Effect",
    "inicio": "2026-12-09",
-   "fin": "2026-12-09",
-   "dias": [],
-   "horas": "18:00-23:59",
-   "cada_min": 15,
+   "fin": "2026-12-11",
+   "dias": [
+    "lun",
+    "mar",
+    "mie",
+    "jue",
+    "vie"
+   ],
+   "horas": "12:00-23:59",
+   "cada_min": 20,
    "dura_seg": 20,
    "canales": [
     "*"
