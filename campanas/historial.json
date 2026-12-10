@@ -1,0 +1,67 @@
+{
+ "_como_funciona": "Historial de campañas de sitio/campanas/ (Lumi Studio → Campañas → «📚 Historial»). Cada campaña guardada: ficha (copia de la campaña tal como estaba en campanas.json: marca, titulo, mensaje, enlace, fechas, dias, horas, canales, dura_seg, color, QR, portada…), canales (los números del reporte de la laptop para esa campaña, tal cual: canal → impresiones, vistas, pico, ultima y dias), archivada (cuándo se guardó, AAAA-MM-DD HH:MM) y origen («quitada» = se guardó sola al pulsar «Quitar esta campaña»; «recuperada» = se guardaron a mano unos números que quedaron de una campaña que ya no está). La clave es el id de la campaña. numeros() resume canales (impresiones, vistas, promedio, pico, minutos en pantalla, días, última vez) y texto_reporte() lo vuelve texto para «Copiar reporte». Lo escribe Lumi Studio (archivar()); no se edita a mano. Se sube con «Guardar y publicar» (git add campanas) junto con campanas.json.",
+ "campanas": {
+  "game-effect": {
+   "ficha": {
+    "id": "game-effect",
+    "marca": "Game Effect",
+    "titulo": "La revista de videojuegos de México",
+    "mensaje": "Reseñas, avances y la edición 53 gratis en línea.",
+    "enlace": "gameeffect.com.mx",
+    "logo_claro": "game-effect-negro.svg",
+    "logo_oscuro": "game-effect-blanco.svg",
+    "color": "#0A0A0A",
+    "inicio": "2026-11-27",
+    "fin": "2026-12-03",
+    "dias": [],
+    "horas": "18:00-23:59",
+    "cada_min": 15,
+    "dura_seg": 25,
+    "canales": [
+     "alexnier"
+    ],
+    "activa": false,
+    "voz": [
+     "No se olviden de descargar la revista número 53 de Game Effect, la revista de videojuegos de México. Es gratis y el link está en la descripción.",
+     "¿Ya leyeron la Game Effect 53? Reseñas, avances y todo gratis; el link está en la descripción.",
+     "Dato de la casa: la revista Game Effect número 53 ya está en línea y es gratis. Búsquenla en la descripción."
+    ],
+    "voz_cada_min": 30,
+    "qr": "qr-game-effect.svg",
+    "lumi_dice": "¡Léela gratis!",
+    "placa_fondo": "#0A0A0A",
+    "placa_acento": "#F5812B",
+    "placa_texto": "Edición 53 · gratis",
+    "portada": "portada-ge-53.jpg",
+    "portada_sello": "Nº53",
+    "voz_max": 3
+   },
+   "canales": {
+    "alexnier": {
+     "impresiones": 51,
+     "vistas": 248,
+     "dias": {
+      "2026-11-27": {
+       "impresiones": 18,
+       "vistas": 0
+      },
+      "2026-11-28": {
+       "impresiones": 18,
+       "vistas": 123,
+       "pico": 10
+      },
+      "2026-12-01": {
+       "impresiones": 15,
+       "vistas": 125,
+       "pico": 12
+      }
+     },
+     "pico": 12,
+     "ultima": "2026-12-01 23:00"
+    }
+   },
+   "archivada": "2026-12-09 18:56",
+   "origen": "recuperada"
+  }
+ }
+}
