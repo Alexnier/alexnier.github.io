@@ -2,57 +2,6 @@
  "_como_funciona": "Campañas para la fuente de OBS campanas/index.html (ver su comentario). Cada campaña: marca, mensaje y enlace (o imagen en campanas/arte/), color, inicio y fin (AAAA-MM-DD, hora del Pacífico), dias (lun..dom; vacío = todos), horas (\"18:00-23:59\"), cada_min (cada cuántos minutos sale), dura_seg (cuántos segundos se queda), canales ([\"*\"] = todos o [\"vick\", \"alexnier\"]), activa (false = pausada). Fuera de fechas no sale nada. Campos extra: titulo (línea grande; si no, marca), logo_claro/logo_oscuro (en arte/, según el estilo). voz (texto del comercial que Lumi dice cuando sale la tarjeta en el directo de Alexnier; bot integrations/apoyos.py) y voz_cada_min (como mucho cada cuántos minutos lo dice; 30). canales_youtube: {canal: id del canal de YouTube} para estimar vistas (gente viendo cuando salió la tarjeta). 28 nov 2026 (estilo lumi): qr (imagen del QR en arte/; se hace con: qrencode -t SVG --foreground=12061F -m 0 -o arte/qr-X.svg \"https://...\") y lumi_dice (lo que dice el globo de Lumi; por defecto «¡Chécalo!»; \"\" sin globo). Placa de la marca (estilo lumi): placa_fondo (color; usa logo_oscuro), placa_acento (franja y sombra), placa_texto (franja), portada (imagen del producto en arte/) y portada_sello (sello redondo). 28 nov 2026 (estilos ge y neutral rehechos): acento (estilo neutral: color del punto de «Patrocinado», el botón y la barra; por defecto placa_acento y, si no, blanco o negro según el fondo); color (estilo neutral: fondo de la tarjeta; si es oscuro usa logo_oscuro y letra blanca, si es claro logo_claro y letra negra); qr, portada, portada_sello, placa_fondo y placa_texto también salen en el estilo ge (y qr/portada en el neutral). Tema papel de Game Effect: &estilo=ge&tema=papel en la URL (usa logo_claro). 3 dic 2026: voz también puede ser una LISTA de textos (Lumi los turna) y voz_max = cuántas veces por día lo dice como mucho (3 por defecto; bot integrations/apoyos.py). 5 dic 2026: tipo = qué palabra sale en la etiqueta según el tema de la campaña (por defecto \"patrocinio\" = «Patrocinado»; \"colaboracion\" «Colaboración», \"indie\" «Apoyo indie», \"hecho_mx\" «Hecho en México», \"recomendado\" «Recomendado», \"estreno\" «Estreno», \"evento\" «Evento», \"casa\" «De la casa»; tabla TIPOS en index.html y en Lumi Studio campanas_studio.TIPOS; en el estilo lumi también cambian la cinta, su letrero japonés y las letras del fondo). etiqueta = texto libre que manda sobre el tipo (vacío = la del tipo). Se eligen en Lumi Studio → Campañas → «✏️ Qué dice».",
  "campanas": [
   {
-   "id": "game-effect",
-   "marca": "Game Effect",
-   "titulo": "La revista de videojuegos de México",
-   "mensaje": "Reseñas, avances y la edición 53 gratis en línea.",
-   "enlace": "gameeffect.com.mx",
-   "logo_claro": "game-effect-negro.svg",
-   "logo_oscuro": "game-effect-blanco.svg",
-   "color": "#0A0A0A",
-   "inicio": "2026-11-27",
-   "fin": "2026-12-03",
-   "dias": [],
-   "horas": "18:00-23:59",
-   "cada_min": 15,
-   "dura_seg": 25,
-   "canales": [
-    "alexnier"
-   ],
-   "activa": false,
-   "voz": [
-    "No se olviden de descargar la revista número 53 de Game Effect, la revista de videojuegos de México. Es gratis y el link está en la descripción.",
-    "¿Ya leyeron la Game Effect 53? Reseñas, avances y todo gratis; el link está en la descripción.",
-    "Dato de la casa: la revista Game Effect número 53 ya está en línea y es gratis. Búsquenla en la descripción."
-   ],
-   "voz_cada_min": 30,
-   "qr": "qr-game-effect.svg",
-   "lumi_dice": "¡Léela gratis!",
-   "placa_fondo": "#0A0A0A",
-   "placa_acento": "#F5812B",
-   "placa_texto": "Edición 53 · gratis",
-   "portada": "portada-ge-53.jpg",
-   "portada_sello": "Nº53",
-   "voz_max": 3
-  },
-  {
-   "id": "demo",
-   "marca": "Tu marca aquí",
-   "mensaje": "Ejemplo de campaña: así se ve un patrocinio en el directo.",
-   "enlace": "alexnier.github.io/patrocinios.html",
-   "color": "#3A1566",
-   "inicio": "2026-11-27",
-   "fin": "2026-12-04",
-   "dias": [],
-   "horas": "17:00-23:59",
-   "cada_min": 10,
-   "dura_seg": 20,
-   "canales": [
-    "*"
-   ],
-   "activa": false
-  },
-  {
    "marca": "The War in Chiapas",
    "logo_claro": "twic-logo-negro.png",
    "logo_oscuro": "twic-logo-blanco.png",
