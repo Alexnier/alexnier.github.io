@@ -48,9 +48,11 @@
     "mar",
     "mie",
     "jue",
-    "vie"
+    "vie",
+    "sab",
+    "dom"
    ],
-   "horas": "12:00-23:59",
+   "horas": "12:00-5:00",
    "cada_min": 20,
    "dura_seg": 20,
    "canales": [
