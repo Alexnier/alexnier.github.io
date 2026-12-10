@@ -1,5 +1,5 @@
 {
- "actualizado": 1796880684,
+ "actualizado": 1796882546,
  "meta_kofi": {
   "texto": "Apoyo al canal de este mes",
   "monto": 30,
@@ -48,6 +48,12 @@
    "insignia": ""
   },
   {
+   "nombre": "Vick_Aguirre",
+   "racha": 2,
+   "total": 12,
+   "insignia": ""
+  },
+  {
    "nombre": "FelipeFuentesM",
    "racha": 2,
    "total": 12,
@@ -69,23 +75,23 @@
  "top_mes": [
   {
    "nombre": "alcoholizamedia",
-   "pts": 568
+   "pts": 598
   },
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 526
+   "pts": 554
   },
   {
    "nombre": "Axes_1138",
-   "pts": 258
+   "pts": 271
   },
   {
    "nombre": "MorgilCharlotte",
-   "pts": 174
+   "pts": 180
   },
   {
    "nombre": "Vick_Aguirre",
-   "pts": 126
+   "pts": 138
   }
  ],
  "cumples": [],
@@ -94,11 +100,11 @@
   "opciones": [
    {
     "texto": "Dragon Quest VIII",
-    "votos": 3
+    "votos": 5
    },
    {
     "texto": "Alundra",
-    "votos": 2
+    "votos": 1
    }
   ],
   "ganador": null
