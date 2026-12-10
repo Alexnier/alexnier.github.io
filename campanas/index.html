@@ -32,7 +32,8 @@
      QUÉ HACE: lee campanas.json cada REVISAR_MIN minutos. Una campaña sale SOLO si hoy está entre "inicio" y "fin", es uno de
      sus "dias", la hora está dentro de "horas" (zona del Pacífico de México) y el canal está en "canales" ("*" = todos).
      Dentro de ese horario aparece cada "cada_min" minutos durante "dura_seg" segundos, sincronizado con el reloj (a todos
-     los streamers les sale al mismo tiempo). Fuera de campaña la fuente queda TRANSPARENTE y vacía (no enseña nada).
+     los streamers les sale al mismo tiempo). Si varias tocan a la vez, salen EN FILA en el orden de campanas.json (la 2.ª
+     se recorre los «dura_seg» de la 1.ª, etc.; 10 dic 2026). Fuera de campaña la fuente queda TRANSPARENTE y vacía (no enseña nada).
      VISTAS (27 nov 2026): cada vez que una tarjeta sale (no en ?prueba=1) avisa a VISTAS con la campaña y el canal; el bot de
      Lumi cuenta impresiones y, si el canal está en "canales_youtube", cuánta gente lo veía en ese momento (vistas estimadas).
      TIPO (5 dic 2026): "tipo" en cada campaña cambia la palabra de la etiqueta según el tema (tabla TIPOS más abajo):
@@ -290,12 +291,13 @@ function ahoraPac() {
            dia: DIAS[['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday)] };
 }
 const aMin = h => { const [a, b] = h.split(':').map(Number); return a * 60 + (b || 0); };
-function vigente(k, a) {
+function vigente(k, a, sinCanal) {
   if (k.activa === false) return false;
   if (k.inicio && a.fecha < k.inicio) return false;
   if (k.fin && a.fecha > k.fin) return false;
   if (k.dias && k.dias.length && !k.dias.map(d => d.toLowerCase().slice(0, 3).replace('mié', 'mie').replace('sáb', 'sab')).includes(a.dia)) return false;
   if (k.horas) { const [i, f] = k.horas.split('-').map(aMin); if (!(i <= f ? a.min >= i && a.min < f : a.min >= i || a.min < f)) return false; }
+  if (sinCanal) return true;
   const cs = (k.canales || ['*']).map(x => x.toLowerCase());
   return cs.includes('*') || (CANAL && cs.includes(CANAL));
 }
@@ -410,13 +412,22 @@ const luz = h => { const [r, g, b] = rgb(h); return (0.299 * r + 0.587 * g + 0.1
 const mezclar = (a, b, p) => '#' + rgb(a).map((x, i) => Math.round(x + (rgb(b)[i] - x) * p).toString(16).padStart(2, '0')).join('');
 function tick() {
   const a = ahoraPac(), activas = campanas.filter(k => vigente(k, a));
+  /* 10 dic 2026 (GDC casi no salía): si varias campañas tocan a la misma hora, van EN FILA, una tras otra: cada una se recorre
+     la suma de «dura_seg» de las vigentes que van antes en campanas.json (sin mirar el canal, para que el horario sea el mismo
+     para todos los streamers). Antes se elegía con el minuto par/impar y, como los turnos caen en minutos pares, siempre ganaba
+     la primera. Misma fila en el bot (integrations/apoyos.py, _fila) para la voz de Lumi. */
+  const fila = campanas.filter(k => vigente(k, a, true));
   let k = null;
   if (PRUEBA) k = (q.get('campana') && campanas.find(x => x.id === q.get('campana'))) || activas[0] || campanas[0] || null;   /* &campana=id: esa (vista previa de Lumi Studio) */
   else if (activas.length) {
     /* reloj compartido: todas las fuentes de todos los streamers prenden al mismo tiempo */
     const seg = Math.floor(Date.now() / 1000);
-    const cand = activas.filter(x => seg % ((x.cada_min || 15) * 60) < (x.dura_seg || 20));
-    k = cand.length ? cand[Math.floor(seg / 60) % cand.length] : null;
+    let desp = 0;
+    for (const x of fila) {
+      const p = (x.cada_min || 15) * 60, d = x.dura_seg || 20;
+      if (activas.includes(x) && ((seg - desp) % p + p) % p < d) { k = x; break; }
+      desp += d;
+    }
   }
   if (k && k !== mostrando) { pintar(k); requestAnimationFrame(() => c.classList.add('on'));
     if (!PRUEBA) try { fetch(VISTAS + '?c=' + encodeURIComponent(k.id || k.marca || '') + '&canal=' + encodeURIComponent(CANAL || 'anonimo'), { mode: 'no-cors' }); } catch (e) {} }
