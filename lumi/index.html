@@ -32,7 +32,9 @@
       !mascota/!alimentar (Ciber-Chocobo), !meta, !top, frases sin «!» («lumi haz una trivia», «lumi marca eso»…), la
       tarjeta «Lo nuevo de Lumi» y «Para mí y los mods» (los de ayudante.py/comunidad.py con permiso + la voz: oido_alex.py).
       27 nov 2026: + !juzga, !marcador («Lumi contra el chat»), «lumi juzga …» y !reacciona (integrations/segmentos.py del bot),
-      y «Lo nuevo» del 27 (plática en voz, opiniones fijas de data/opiniones.json). -->
+      y «Lo nuevo» del 27 (plática en voz, opiniones fijas de data/opiniones.json).
+      10 dic 2026 (plan de crecimiento): duelos hasta 10,000 y «todo», apuesta con monedas, !bote (rifa al final), bono doble
+      en tu primer directo, 300 al suscribirte, !canje juego 8000 y mecenas del mes (ayudante/comunidad/publico/apoyos del bot). -->
  <div class="conoce">
   <img class="lumi-gb" src="img/lumi-agenda.webp" alt="Lumi pensando con su agenda en la mano" loading="lazy">
   <div class="papel ficha">
@@ -77,9 +79,10 @@
     <li><code>!trivia</code><span>Preguntas del juego que estoy jugando</span></li>
     <li><code>!adivina</code><span>Pistas de uno de 126 juegos clásicos (no se repiten hasta que salgan todos); el primero que atine gana</span></li>
     <li><code>!bingo</code><span>Tu cartón del directo: Lumi lo va tachando sola</span></li>
-    <li><code>!apuesta</code><span>¿Cuántas veces muero antes del jefe? Una apuesta por jefe</span></li>
+    <li><code>!apuesta</code><span>¿Cuántas veces muero antes del jefe? Vota gratis con el número, o apuesta monedas: <b>2 500</b> (o <b>2 todo</b>); los que atinan se reparten el bote</span></li>
     <li><code>!muerte · !vencido</code><span>Cuenta mis muertes y jefes en pantalla (<b>!muertes</b> dice cuántas van)</span></li>
-    <li><code>!duelo @alguien 50</code><span>Reta a alguien por monedas (acepta con <b>!acepto</b> en 90 s)</span></li>
+    <li><code>!duelo @alguien 50</code><span>Reta a alguien por monedas, hasta <b>10,000</b> (o <b>!duelo @alguien todo</b>); acepta con <b>!acepto</b> en 90 s</span></li>
+    <li><code>!bote</code><span>Cuánto lleva el bote del directo: se rifa al final entre los que se quedan hasta el cierre</span></li>
     <li><code>!ppt piedra</code><span>Piedra, papel o tijera contra Lumi</span></li>
     <li><code>!voto 2</code><span>Vota el juego del próximo directo (cuando haya votación)</span></li>
     <li><code>!mascota · !alimentar</code><span>Cómo está el Ciber-Chocobo; denle de comer cuando tenga hambre</span></li>
@@ -97,7 +100,9 @@
     <li>Platicando en el chat: <b>5</b> por mensaje</li>
     <li>Atinándole a la trivia: <b>50</b> · adivinando el juego: <b>100</b> · completando el bingo: <b>200</b></li>
     <li>Cuando el chat llega a la meta del directo (<b>!meta</b>, cada 300 mensajes y luego cada 400): <b>100</b> para todos los que escribieron</li>
-    <li>En tu cumpleaños: <b>500</b> de regalo</li>
+    <li>En tu cumpleaños: <b>500</b> de regalo · al suscribirte en el directo: <b>300</b></li>
+    <li>En tu primer directo: <b>doble</b> por mensaje (10 en vez de 5)</li>
+    <li>Quedándote hasta el final: entras a la rifa del <b>bote del directo</b> (se llena con una parte de los duelos y las apuestas)</li>
    </ul>
    <h4>En qué se gastan (<b>!canjes</b>)</h4>
    <ul class="lista">
@@ -112,9 +117,10 @@
     <li><code>!canje saludo …</code> durante un mes Lumi te recibe con tu frase al llegar · <b>1500</b></li>
     <li><code>!canje final</code> tu nombre en la pantalla de «Gracias» como patrocinador del directo · <b>2000</b></li>
     <li><code>!canje dedicatoria …</code> tu mensaje en la tarjeta grande del centro y Lumi lo lee en voz · <b>3000</b></li>
-    <li>También se apuestan en duelos y en piedra, papel o tijera</li>
+    <li><code>!canje juego …</code> metes un juego a la votación del próximo directo · <b>8000</b></li>
+    <li>También se apuestan en duelos, en las apuestas del jefe y en piedra, papel o tijera</li>
    </ul>
-   <p class="premio-mes">🏆 Platicar y jugar también da <b>puntos del mes</b> (<b>!top</b>). Quien junte más en el mes es el campeón del chat y le mando un premio.</p>
+   <p class="premio-mes">🏆 Platicar y jugar también da <b>puntos del mes</b> (<b>!top</b>). Quien junte más en el mes es el campeón del chat y le mando un premio. Y quien más gaste en canjes en el mes es el <b>mecenas del mes</b>: Lumi lo anuncia y gana su sticker en la Habitación 404.</p>
   </div>
  </div>
  <!-- 26 nov 2026: lo nuevo y los comandos con permiso (Alex, mods y amigos). -->

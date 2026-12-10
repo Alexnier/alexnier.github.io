@@ -15,10 +15,11 @@
       vertical se cambia por el video al tocarla (no carga YouTube hasta entonces).
    6. DIARIO DE LUMI (#diario): diario.json (studio/pagina_extra.py, lo escribe Gemma con la voz de Lumi tras cada directo).
    7. SIMULADOR DEL CHAT (#sim): respuestas PREPARADAS (RESPUESTAS, aquí); no habla con el bot ni gasta nada.
-   8. MURO (#muro): MVP del último directo, campeón del mes y cumpleañeros (tablero.json) con su chibi.
+   8. MURO (#muro): MVP del último directo, campeón del mes, mecenas del mes (10 dic 2026: quien más monedas gastó en canjes
+      este mes, tablero.json → mecenas_mes) y cumpleañeros (tablero.json) con su chibi.
    9. CREDENCIAL Y STICKERS (dentro de «Busca tus datos», H404.ficha): la credencial es una imagen 1080×1350 hecha aquí mismo
       (canvas) para descargar o compartir; el ÁLBUM tiene STICKERS que se ganan con tus datos (directos, racha, mensajes,
-      monedas, lugar del mes) y los de temporada al entrar en esas fechas (se guardan en este teléfono: «alexnier-stickers»).
+      monedas, lugar del mes, «Mecenas del mes» desde el 10 dic 2026: fans.json → mecenas = meses ganados) y los de temporada al entrar en esas fechas (se guardan en este teléfono: «alexnier-stickers»).
   10. MÉTRICAS sin cookies: eventos que solo se suman por día (/canal/fan/stat; los lee el reporte semanal).
    Opciones (aquí): API, BIENVENIDA, WALLPAPER, STICKERS, RESPUESTAS. Quién manda: las monedas y rachas viven en el bot. */
 (() => {
@@ -174,6 +175,7 @@
     const c = [];
     if (tablero.mvp) c.push(`<div class="papel tarjeta404"><img src="img/stickers/v-guino-1.webp" alt=""><small>MVP del último directo</small><b>${e(tablero.mvp.nombre)}</b><span>${e(tablero.mvp.juego || '')}</span></div>`);
     if ((tablero.top_mes || [])[0]) c.push(`<div class="papel tarjeta404"><img src="img/stickers/gameboy-2.webp" alt=""><small>Va ganando ${e(tablero.mes || 'el mes')}</small><b>${e(tablero.top_mes[0].nombre)}</b><span>${tablero.top_mes[0].pts} puntos</span></div>`);
+    if (tablero.mecenas_mes) c.push(`<div class="papel tarjeta404"><img src="img/stickers/mecenas.webp" alt=""><small>Mecenas de ${e(tablero.mes || 'este mes')} (va ganando)</small><b>${e(tablero.mecenas_mes.nombre)}</b><span>${tablero.mecenas_mes.monedas} monedas en canjes</span></div>`);   /* 10 dic 2026 */
     if ((tablero.cumples || []).length) c.push(`<div class="papel tarjeta404"><img src="img/stickers/tema-cumple-de-lumi.webp" alt=""><small>Cumplen en ${e(tablero.mes || 'este mes')}</small><b>${tablero.cumples.map(x => e(x.nombre)).join(', ')}</b><span>Lumi los festeja en el directo</span></div>`);
     m.innerHTML = c.join('');
     votos();
@@ -197,6 +199,7 @@
     ['gameboy-2', '1,000 monedas', f => f.monedas >= 1000], ['saluda-control-2', '5,000 monedas', f => f.monedas >= 5000],
     ['sorprendida-2', '100 puntos en el mes', f => f.pts_mes >= 100], ['asoma-2', 'Top 3 del mes', f => f.puesto_mes && f.puesto_mes <= 3],
     ['tema-neon', 'Cumples este mes', f => f.cumple_mes],
+    ['mecenas', 'Mecenas del mes', f => f.mecenas >= 1],   /* 10 dic 2026: el que más gastó en canjes en un mes (bot: comunidad MECENAS DEL MES) */
     ['tema-navidad', 'Entra en diciembre', () => md === 12, 'navidad'], ['tema-halloween', 'Entra en octubre', () => md === 10, 'halloween'],
     ['tema-cumple-de-lumi', 'Entra el 7 de julio', () => md === 7 && dd === 7, 'cumple-lumi'], ['tema-cumple-de-alexnier', 'Entra el 26 de febrero', () => md === 2 && dd === 26, 'cumple-alex'],
   ];
