@@ -43,15 +43,6 @@
    "marca": "GDC X Game Effect",
    "inicio": "2026-12-09",
    "fin": "2026-12-11",
-   "dias": [
-    "lun",
-    "mar",
-    "mie",
-    "jue",
-    "vie",
-    "sab",
-    "dom"
-   ],
    "horas": "12:00-5:00",
    "cada_min": 20,
    "dura_seg": 20,
