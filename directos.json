@@ -1,11 +1,19 @@
 [
  {
+  "id": "cvI8AdtzX5I",
+  "titulo": "Phantom Blade Zero | El Grito DETRÁS Tuyo 🐺",
+  "juego": "Phantom Blade Zero",
+  "gancho": "El Grito DETRÁS Tuyo 🐺",
+  "fecha": "2026-12-10",
+  "vistas": 12
+ },
+ {
   "id": "bkWJSY_T9Do",
   "titulo": "Phantom Blade Zero | Tras La Danza QUEDA Tensión ⚔️",
   "juego": "Phantom Blade Zero",
   "gancho": "Tras La Danza QUEDA Tensión ⚔️",
   "fecha": "2026-12-09",
-  "vistas": 107
+  "vistas": 111
  },
  {
   "id": "jmvDDooJNWQ",
@@ -110,13 +118,5 @@
   "gancho": "Salimos al ESCENARIO 🎭",
   "fecha": "2026-11-19",
   "vistas": 80
- },
- {
-  "id": "fplGjdCNJgk",
-  "titulo": "FF VII Rebirth | Nibelheim: Aquí PASÓ Todo 🔥",
-  "juego": "FF VII Rebirth",
-  "gancho": "Nibelheim: Aquí PASÓ Todo 🔥",
-  "fecha": "2026-11-18",
-  "vistas": 84
  }
 ]
