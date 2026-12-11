@@ -1,5 +1,11 @@
 [
  {
+  "id": "thShxpGBVkw",
+  "titulo": "Jefe vencido: La danza final del Gran Maestro de la Danza del León",
+  "juego": "Phantom Blade Zero",
+  "fecha": "2026-12-10"
+ },
+ {
   "id": "gVuXduAKCew",
   "titulo": "Jefe vencido: Chang Hong, el Lancero del Trueno",
   "juego": "Phantom Blade Zero",
@@ -64,11 +70,5 @@
   "titulo": "Jefe vencido: WU LENGSHUANG, LA ESPADA FLEXIBLE · 22 muertes",
   "juego": "Phantom Blade Zero",
   "fecha": "2026-12-04"
- },
- {
-  "id": "TKTfFLCgzLQ",
-  "titulo": "Jefe vencido: Wan Jun, el Destrozacobre · 6 muertes",
-  "juego": "Phantom Blade Zero",
-  "fecha": "2026-12-03"
  }
 ]
