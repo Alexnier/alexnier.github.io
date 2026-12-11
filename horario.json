@@ -6,20 +6,9 @@
  },
  "semana": [
   {
-   "dia": "JUE",
-   "fecha": "10/12",
-   "hoy": true,
-   "tipo": "directo",
-   "texto": "Directo",
-   "hora": "18:00",
-   "hora_txt": "6:00 PM",
-   "cambiada": false,
-   "juego": "The Game Awards 2026"
-  },
-  {
    "dia": "VIE",
    "fecha": "11/12",
-   "hoy": false,
+   "hoy": true,
    "tipo": "directo",
    "texto": "Directo",
    "hora": "18:00",
@@ -68,6 +57,17 @@
   {
    "dia": "MIÉ",
    "fecha": "16/12",
+   "hoy": false,
+   "tipo": "directo",
+   "texto": "Directo",
+   "hora": "18:00",
+   "hora_txt": "6:00 PM",
+   "cambiada": false,
+   "juego": "Juego de la votación"
+  },
+  {
+   "dia": "JUE",
+   "fecha": "17/12",
    "hoy": false,
    "tipo": "directo",
    "texto": "Directo",
