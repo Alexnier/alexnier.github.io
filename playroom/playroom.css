@@ -1,0 +1,40 @@
+/* 11 dic 2026 · LUMI'S PLAYROOM: lo propio de playroom/index.html, sobre estilo.css (Canal 404: morado, cel con sombra dura,
+   cintas, trama). La «tele» es la pantalla del juego: fondo tinta con líneas de CRT; el juego se dibuja en un canvas 360×480. */
+.pr-yo{max-width:640px}
+.pr-menu{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.pr-carta{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px 22px 18px;text-align:left;cursor:pointer;font:inherit;
+ transition:transform .15s,box-shadow .15s}
+.pr-carta:hover,.pr-carta:focus-visible{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--morado);outline:none}
+.pr-carta b{font:400 2rem/1 var(--f-titulo);text-transform:uppercase}
+.pr-carta span{color:#3a1566;font-size:.92rem}
+.pr-carta i{font:700 .8rem var(--f-dato);font-style:normal;color:var(--morado);margin-top:auto}
+.pr-num{position:absolute;right:16px;top:12px;font:400 2.6rem/1 var(--f-titulo)!important;color:var(--lav-clara)!important;-webkit-text-stroke:2px var(--tinta)}
+.pr-tele{margin-top:26px;background:var(--tinta);border:4px solid var(--tinta);border-radius:18px;box-shadow:8px 8px 0 var(--marca);padding:14px;position:relative}
+.pr-barra{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pr-barra .boton{margin:0 0 0 auto}
+.pr-hud{font:700 1rem var(--f-dato);color:var(--lav-clara)}
+.pr-pantalla{position:relative;margin:0 auto;max-width:420px;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--noche);
+ box-shadow:inset 0 0 0 3px var(--morado)}
+.pr-pantalla::after{content:'';position:absolute;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.45))}
+.pr-pantalla canvas{display:block;width:100%;height:100%;touch-action:none}
+.pr-memo{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:10px;padding:14px}
+.pr-memo button{min-height:0;display:grid;place-items:center;border:3px solid var(--tinta);border-radius:10px;cursor:pointer;padding:6px;
+ background:linear-gradient(180deg,#B565F5,var(--marca));box-shadow:4px 4px 0 var(--tinta);transition:transform .2s}
+.pr-memo button::before{content:'?';font:400 2.2rem var(--f-titulo);color:#fff;-webkit-text-stroke:2px var(--tinta);paint-order:stroke fill}
+.pr-memo button.ver,.pr-memo button.ok{background:var(--papel)}
+.pr-memo button.ver::before,.pr-memo button.ok::before{content:none}
+.pr-memo button svg{display:none;width:100%;height:100%}
+.pr-memo button.ver svg,.pr-memo button.ok svg{display:block}
+.pr-memo button.ok{box-shadow:4px 4px 0 var(--morado);opacity:.75}
+.pr-memo button.mal{animation:pr-mal .3s}
+@keyframes pr-mal{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pr-fin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(86%,360px);padding:22px;text-align:center;z-index:3}
+.pr-fin h3{font:400 2.4rem/1 var(--f-titulo);text-transform:uppercase;margin-bottom:8px}
+.pr-fin p{color:#3a1566;margin-bottom:6px}
+.pr-sub{margin:-6px 0 16px;font-size:.9rem}
+.pr-recs{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.pr-recs .ficha ol{margin:6px 0 0 1.3em;font:700 1rem var(--f-dato);color:var(--tinta)}
+.pr-recs .ficha li{padding:3px 0}.pr-recs .ficha li span{float:right;color:var(--morado)}
+.pr-recs .ficha li.yo{color:var(--marca)}
+@media (max-width:760px){.pr-menu,.pr-recs{grid-template-columns:1fr}.pr-tele{padding:10px}}

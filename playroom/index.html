@@ -1,0 +1,60 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<title>Lumi's Playroom · ALEXNIER</title>
+<meta name="description" content="El cuarto de minijuegos de Lumi: juegos estilo Flash de los 90 que dan monedas de verdad para el chat de Alexnier.">
+<meta property="og:title" content="Lumi's Playroom · ALEXNIER"><meta property="og:description" content="El cuarto de minijuegos de Lumi: juegos estilo Flash de los 90 que dan monedas de verdad para el chat de Alexnier.">
+<meta property="og:image" content="https://alexnier.github.io/img/compartir.jpg"><meta name="theme-color" content="#0D0716">
+<link rel="icon" href="img/avatar.webp"><link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/app/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Alexnier">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="playroom/playroom.css?v=1"><script src="comun.js?v=7" defer></script>
+<!-- 11 dic 2026 · LUMI'S PLAYROOM (idea de Alex: «un lumi's playroom, con juegos de video juegos de ella como los viejos juegos flash
+     de la época»). Minijuegos ORIGINALES con el diseño del canal (Canal 404). Se juega con el nombre del chat (localStorage
+     «alexnier-fan», el mismo de la Habitación 404 y «Busca tus datos») y cada partida da monedas de verdad del directo, con tope
+     diario (lo decide el bot: integrations/canal_fans.py → JUEGOS y JUEGO_TOPE). Récords de la semana abajo. Lógica y opciones:
+     playroom/playroom.js (ver su encabezado). Estilo propio: playroom/playroom.css. -->
+</head><body data-pagina="playroom"><div class="envoltura"><div class="kana">あそびば</div>
+<header><a class="logo" href="./"><img src="img/logo.png" alt="ALEXNIER · アレクスニエル · Retro & Modern Gaming"></a>
+ <nav id="menu" aria-label="Secciones"><a href="./">Inicio</a><a href="./#directos">Directos</a><a href="./#resumenes">Resúmenes</a><a href="./#tienda">Tienda</a><a href="./#lumi">Lumi</a><a href="./#resenas">Reseñas</a><a href="./#comunidad">Comunidad</a></nav>
+ <span class="rec"><i class="punto"></i>REC <b>CH-404</b></span>
+</header>
+<div class="portada-sec"><span class="cinta osc"><i class="punto"></i>Cuarto de juegos</span>
+ <h1 class="titulo"><span data-t="LUMI'S">LUMI'S</span><span class="l2" data-t="PLAYROOM">PLAYROOM</span></h1>
+ <p>Los minijuegos que Lumi tenía en su compu del 98. Juega con tu nombre del chat y gana monedas de verdad para canjear en el directo.</p></div>
+
+<section id="pr-yo">
+ <div class="papel ficha pr-yo"><h3>Tu nombre del chat</h3>
+  <p class="nota404" id="pr-yo-n">Escríbelo como sale en el chat de YouTube. Sin nombre puedes jugar, pero no ganas monedas.</p>
+  <div class="fila-yo"><input type="search" id="pr-yo-q" list="pr-fan-l" placeholder="Tu nombre del chat" autocomplete="off"><datalist id="pr-fan-l"></datalist>
+   <button class="boton chico" type="button" id="pr-yo-b">Listo</button></div>
+  <p id="pr-yo-r"></p></div>
+</section>
+
+<section id="pr-juegos">
+ <h2><span class="cinta osc">Elige un juego <small>ゲーム</small></span></h2>
+ <div class="pr-menu">
+  <button class="papel pr-carta" type="button" data-juego="cartuchos"><span class="pr-num">01</span><b>Lluvia de cartuchos</b>
+   <span>Atrapa los cartuchos que caen del estante. Los dorados valen más. Si atrapas un bicho, pierdes una vida.</span><i>60 s · ◀ ▶ o desliza</i></button>
+  <button class="papel pr-carta" type="button" data-juego="memorama"><span class="pr-num">02</span><b>Memorama del 98</b>
+   <span>Encuentra las parejas de las cosas del cuarto de Lumi. Entre más rápido y con menos errores, más puntos.</span><i>6 parejas · toca las cartas</i></button>
+ </div>
+ <div class="pr-tele" id="pr-tele" hidden>
+  <div class="pr-barra"><span class="cinta mor" id="pr-titulo">Juego</span><span class="pr-hud" id="pr-hud"></span><button class="boton chico" type="button" id="pr-salir">✕ Salir</button></div>
+  <div class="pr-pantalla" id="pr-pantalla"></div>
+  <div class="pr-fin papel" id="pr-fin" hidden><h3 id="pr-fin-t"></h3><p id="pr-fin-p"></p>
+   <button class="boton" type="button" id="pr-otra">▶ Otra vez</button></div>
+ </div>
+</section>
+
+<section id="pr-records">
+ <h2><span class="cinta osc">Récords de la semana <small>ランキング</small></span></h2>
+ <p class="pr-sub" id="pr-rec-n">Se reinician cada lunes. Lumi los anuncia en el directo.</p>
+ <div class="pr-recs" id="pr-recs"></div>
+</section>
+
+<footer><span>© 2026 ALEXNIER · Retro &amp; Modern Gaming</span><span><button class="instalar" type="button" hidden>⬇ Instalar la app</button><a href="patrocinios.html">Patrocinios</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="https://linktr.ee/Alexnier">Contacto</a></span></footer>
+</div>
+<script src="playroom/playroom.js?v=1"></script>
+</body></html>
