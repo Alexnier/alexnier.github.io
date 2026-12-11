@@ -14,7 +14,7 @@
    "hora": "18:00",
    "hora_txt": "6:00 PM",
    "cambiada": false,
-   "juego": "Juego de la votación"
+   "juego": "Phantom Blade Zero"
   },
   {
    "dia": "SÁB",
@@ -25,7 +25,7 @@
    "hora": "18:00",
    "hora_txt": "6:00 PM",
    "cambiada": false,
-   "juego": "Juego de la votación"
+   "juego": "Dragon Quest VIII"
   },
   {
    "dia": "DOM",
@@ -52,7 +52,7 @@
    "hora": "18:00",
    "hora_txt": "6:00 PM",
    "cambiada": false,
-   "juego": "Juego de la votación"
+   "juego": "Dragon Quest VIII"
   },
   {
    "dia": "MIÉ",
@@ -63,7 +63,7 @@
    "hora": "18:00",
    "hora_txt": "6:00 PM",
    "cambiada": false,
-   "juego": "Juego de la votación"
+   "juego": "Dragon Quest VIII"
   },
   {
    "dia": "JUE",
@@ -74,13 +74,13 @@
    "hora": "18:00",
    "hora_txt": "6:00 PM",
    "cambiada": false,
-   "juego": "Juego de la votación"
+   "juego": "Dragon Quest VIII"
   }
  ],
  "proximo": {
   "fecha": "2026-12-11",
   "hora_txt": "6:00 PM",
-  "juego": "Juego de la votación",
+  "juego": "Phantom Blade Zero",
   "inicio": "2026-12-11T18:00:00-08:00"
  }
 }
