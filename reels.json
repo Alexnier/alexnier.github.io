@@ -1,5 +1,11 @@
 [
  {
+  "id": "qPL4JhpMOo0",
+  "titulo": "Combates intensos y exploración",
+  "juego": "Phantom Blade Zero",
+  "fecha": "2026-12-11"
+ },
+ {
   "id": "thShxpGBVkw",
   "titulo": "Jefe vencido: La danza final del Gran Maestro de la Danza del León",
   "juego": "Phantom Blade Zero",
@@ -64,11 +70,5 @@
   "titulo": "EVA-01 contra el Ángel en Tokio-3",
   "juego": "Neon Genesis Evangelion",
   "fecha": "2026-12-05"
- },
- {
-  "id": "SQ4T-ZxTT8s",
-  "titulo": "Jefe vencido: WU LENGSHUANG, LA ESPADA FLEXIBLE · 22 muertes",
-  "juego": "Phantom Blade Zero",
-  "fecha": "2026-12-04"
  }
 ]
