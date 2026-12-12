@@ -117,6 +117,78 @@
    "idioma": "ja",
    "archivo": "canciones/13-cancion.m4a",
    "seg": 210
+  },
+  {
+   "n": 14,
+   "titulo": "路地のビデオ・残像",
+   "genero": "Techno-kayō",
+   "anio": 1981,
+   "idioma": "ja",
+   "archivo": "canciones/14-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 15,
+   "titulo": "隅田川・宵の閃光",
+   "genero": "Techno-kayō",
+   "anio": 1982,
+   "idioma": "ja",
+   "archivo": "canciones/15-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 16,
+   "titulo": "白銀の残響",
+   "genero": "Techno-kayō",
+   "anio": 1983,
+   "idioma": "ja",
+   "archivo": "canciones/16-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 17,
+   "titulo": "巻き戻しの夢",
+   "genero": "Synthpop",
+   "anio": 1982,
+   "idioma": "ja",
+   "archivo": "canciones/17-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 18,
+   "titulo": "ママの魔法の箱",
+   "genero": "Synthpop",
+   "anio": 1983,
+   "idioma": "ja",
+   "archivo": "canciones/18-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 19,
+   "titulo": "桜色のステップ",
+   "genero": "Synthpop",
+   "anio": 1985,
+   "idioma": "ja",
+   "archivo": "canciones/19-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 20,
+   "titulo": "放課後のプリズム",
+   "genero": "Synthpop",
+   "anio": 1986,
+   "idioma": "ja",
+   "archivo": "canciones/20-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 21,
+   "titulo": "ふわふわ・ファンタジー",
+   "genero": "Italo disco",
+   "anio": 1983,
+   "idioma": "ja",
+   "archivo": "canciones/21-cancion.m4a",
+   "seg": 210
   }
  ]
 }
