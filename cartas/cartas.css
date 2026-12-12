@@ -1,0 +1,99 @@
+/* 12 dic 2026 · CARTAS DE LUMICHAN: lo propio de cartas/index.html, sobre estilo.css (Canal 404: morado, cel con sombra dura, cintas,
+   trama; más morado que rosa). Sobre, álbum, ventana de abrir sobres (voltear cartas) y brillo holográfico propio (rara+: se inclina
+   y brilla con el dedo o el mouse; épica y legendaria más fuerte). Sin piezas de Game Effect. */
+.ct-saldo{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font:700 .95rem var(--f-dato);color:var(--tinta)}
+.ct-saldo b{font:400 1.35rem var(--f-titulo);color:var(--morado)}
+/* tienda: sobre + compra */
+.ct-tienda{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:28px;align-items:center}
+.ct-compra .boton{margin:8px 8px 6px 0}.ct-compra .boton[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.ct-sobre-ver{display:grid;place-items:center;padding:10px}
+.ct-sobre{position:relative;width:min(240px,62vw);aspect-ratio:5/7.4;border:5px solid var(--tinta);border-radius:16px 16px 12px 12px;
+ background:radial-gradient(circle,rgba(255,255,255,.55) 30%,transparent 33%) 0 0/14px 14px,
+ linear-gradient(160deg,#C46BFF 0,#9B4DE0 38%,#6B2FB0 70%,#3a1566);box-shadow:9px 9px 0 var(--tinta);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;transform:rotate(-4deg);
+ animation:ct-flota 3.4s ease-in-out infinite;user-select:none}
+.ct-sobre::before{content:'';position:absolute;left:0;right:0;top:0;height:13%;background:repeating-linear-gradient(90deg,var(--tinta) 0 6px,#2b1250 6px 12px);
+ border-bottom:4px solid var(--tinta)}
+.ct-sobre::after{content:'';position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);
+ animation:ct-barre 3.2s ease-in-out infinite}
+.ct-sobre b{font:400 clamp(2rem,9vw,2.6rem)/1 var(--f-titulo);color:#fff;-webkit-text-stroke:.07em var(--tinta);paint-order:stroke fill;
+ text-shadow:.05em .05em 0 var(--tinta);letter-spacing:.02em}
+.ct-sobre span{font:900 1rem var(--f-jp);color:var(--lav-clara);-webkit-text-stroke:3px var(--tinta);paint-order:stroke fill}
+.ct-sobre i{font:700 .72rem var(--f-dato);font-style:normal;color:#fff;background:var(--tinta);padding:3px 8px;border-radius:4px;margin-top:8px}
+.ct-sobre em{position:absolute;bottom:12px;font:400 .95rem var(--f-titulo);font-style:normal;color:var(--tinta);background:var(--papel);
+ border:3px solid var(--tinta);padding:2px 10px;transform:rotate(-3deg)}
+@keyframes ct-flota{50%{transform:rotate(-2deg) translateY(-8px)}}
+@keyframes ct-barre{0%,40%{transform:translateX(-60%)}80%,100%{transform:translateX(60%)}}
+/* álbum */
+.ct-cuenta{font:700 1rem var(--f-dato);color:var(--lav-clara)}
+.ct-filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.ct-filtros button,.ct-filtros select{font:700 .85rem var(--f-dato);padding:7px 12px;border:3px solid var(--tinta);border-radius:8px;background:var(--papel);
+ color:var(--tinta);cursor:pointer;box-shadow:3px 3px 0 var(--morado)}
+.ct-filtros button.activo{background:var(--tinta);color:#fff;box-shadow:3px 3px 0 var(--marca)}
+.ct-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:16px}
+.ct-celda{position:relative;border:0;padding:0;background:none;cursor:pointer;aspect-ratio:745/1040;border-radius:9px;transition:transform .15s}
+.ct-celda:hover,.ct-celda:focus-visible{transform:translateY(-4px) rotate(-1deg);outline:none}
+.ct-celda img{width:100%;height:100%;display:block;border-radius:9px;filter:drop-shadow(5px 5px 0 var(--tinta))}
+.ct-celda.falta img{filter:grayscale(1) brightness(.35) contrast(.9);opacity:.55}
+.ct-celda.falta::after{content:attr(data-num);position:absolute;inset:0;display:grid;place-items:center;font:400 2rem var(--f-titulo);color:var(--lav-clara);
+ -webkit-text-stroke:2px var(--tinta);paint-order:stroke fill}
+.ct-n{position:absolute;right:-6px;top:-8px;min-width:30px;padding:2px 7px;font:400 1rem var(--f-titulo);color:#fff;background:var(--rec);
+ border:3px solid var(--tinta);border-radius:999px;box-shadow:2px 2px 0 var(--tinta)}
+.ct-chispas-info{margin-top:26px;max-width:640px}
+.ct-chispas-info table{border-collapse:collapse;margin-top:8px;font:700 .9rem var(--f-dato);color:var(--tinta)}
+.ct-chispas-info td,.ct-chispas-info th{padding:4px 14px 4px 0;text-align:left}
+/* brillo holográfico (propio): --mx/--my = dónde está el dedo (0–100), --rx/--ry = inclinación */
+.holo{position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .12s;will-change:transform}
+.holo::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:color-dodge;opacity:.55;
+ background:radial-gradient(circle at calc(var(--mx,50)*1%) calc(var(--my,50)*1%),rgba(255,255,255,.75),transparent 45%),
+ repeating-linear-gradient(115deg,#C46BFF 0,#7cf0ff 8%,#ff8ad8 16%,#E7C2FF 24%,#C46BFF 32%);background-size:100% 100%,300% 300%;
+ background-position:center,calc(var(--mx,50)*1%) calc(var(--my,50)*1%)}
+.holo.rara::after{opacity:.28}.holo.legendaria::after{opacity:.7}
+/* ventana de abrir sobres (display:none con [hidden]: si no, el display:flex/grid de abajo la deja encima de la página) */
+.ct-abrir[hidden],.ct-modal[hidden],.ct-abrir .boton[hidden],.ct-compra .boton[hidden]{display:none!important}
+.ct-abrir{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;
+ background:radial-gradient(ellipse at center,#3a1566 0,#12061F 70%);overflow:hidden}
+.ct-abrir::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.25;background:radial-gradient(circle,var(--marca) 34%,transparent 36%) 0 0/18px 18px}
+.ct-escena{position:relative;width:100%;max-width:980px;min-height:min(70vh,560px);display:grid;place-items:center}
+.ct-ayuda{position:relative;font:400 1.4rem var(--f-titulo);text-transform:uppercase;color:#fff;letter-spacing:.04em;text-shadow:3px 3px 0 var(--tinta)}
+.ct-escena .ct-sobre{width:min(260px,58vw);cursor:pointer;animation:ct-tiembla 1.6s ease-in-out infinite}
+.ct-escena .ct-sobre.rompe{animation:ct-rompe .7s ease-in forwards}
+.ct-escena .ct-sobre.rompe::before{animation:ct-tira .45s ease-out forwards}
+@keyframes ct-tiembla{0%,70%,100%{transform:rotate(-4deg)}75%{transform:rotate(-7deg)}80%{transform:rotate(-1deg)}85%{transform:rotate(-6deg)}90%{transform:rotate(-3deg)}}
+@keyframes ct-tira{to{transform:translate(120%,-160%) rotate(28deg)}}
+@keyframes ct-rompe{40%{transform:rotate(-4deg) scale(1.06)}100%{transform:rotate(-4deg) translateY(110vh)}}
+.ct-mano{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.ct-volt{width:min(170px,28vw);aspect-ratio:745/1040;perspective:1000px;cursor:pointer;opacity:0;transform:translateY(60px);
+ animation:ct-sube .45s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:calc(var(--i)*.12s)}
+@keyframes ct-sube{to{opacity:1;transform:none}}
+.ct-volt .cara{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+ box-shadow:6px 6px 0 var(--tinta)}
+.ct-volt .cara img{width:100%;height:100%;display:block}
+.ct-volt .giro{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.ct-volt .frente{transform:rotateY(180deg)}
+.ct-volt.vista .giro{transform:rotateY(180deg)}
+/* el brillo antes de voltear va en box-shadow de la cara (un filter en .giro aplana el 3D y la carta no se voltea) */
+.ct-volt.brilla-rara:not(.vista) .cara{box-shadow:0 0 16px 4px #C46BFF,6px 6px 0 var(--tinta)}
+.ct-volt.brilla-epica:not(.vista) .cara{box-shadow:0 0 26px 8px #ff8ad8,0 0 6px 2px #fff,6px 6px 0 var(--tinta)}
+.ct-volt.brilla-legendaria:not(.vista) .cara{box-shadow:0 0 36px 12px #fff,0 0 18px 6px #C46BFF,6px 6px 0 var(--tinta)}
+.ct-volt.brilla-rara:not(.vista),.ct-volt.brilla-epica:not(.vista),.ct-volt.brilla-legendaria:not(.vista){animation:ct-sube .45s cubic-bezier(.2,1.4,.4,1) forwards,ct-late 1s ease-in-out .6s infinite}
+.ct-volt.brilla-legendaria:not(.vista){animation-duration:.45s,.5s}
+@keyframes ct-late{0%,100%{transform:none}50%{transform:scale(1.05)}}
+.ct-sello{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%) rotate(-4deg);z-index:2;white-space:nowrap;opacity:0;transition:opacity .2s .45s;
+ font:400 .95rem var(--f-titulo);text-transform:uppercase;padding:2px 10px;border:3px solid var(--tinta);box-shadow:3px 3px 0 var(--tinta)}
+.ct-volt.vista .ct-sello{opacity:1}
+.ct-sello.nueva{background:var(--rec);color:#fff}.ct-sello.rep{background:var(--papel);color:var(--tinta)}
+.ct-flash{position:fixed;inset:0;background:#fff;pointer-events:none;animation:ct-flash .5s ease-out forwards;z-index:60}
+@keyframes ct-flash{from{opacity:.85}to{opacity:0}}
+/* carta en grande */
+.ct-modal{position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:16px;background:rgba(13,7,22,.88)}
+.ct-modal-in{position:relative;display:grid;grid-template-columns:minmax(0,340px) minmax(0,320px);gap:24px;align-items:center;max-height:100%;overflow:auto}
+.ct-grande{border-radius:14px}.ct-grande img{width:100%;display:block;border-radius:14px;filter:drop-shadow(7px 7px 0 var(--tinta))}
+.ct-info{background:var(--papel);color:var(--tinta);border:4px solid var(--tinta);border-radius:14px;box-shadow:7px 7px 0 var(--morado);padding:18px}
+.ct-info h3{font:400 1.8rem/1 var(--f-titulo);text-transform:uppercase}.ct-info p{font-size:.9rem;color:#3a1566;margin:8px 0}
+.ct-info .boton{margin:6px 6px 0 0}
+.ct-x{position:absolute;right:0;top:-6px;z-index:2;font:400 1.4rem var(--f-titulo);color:#fff;background:var(--tinta);border:3px solid var(--lavanda);
+ border-radius:8px;width:40px;height:40px;cursor:pointer}
+@media (max-width:720px){.ct-tienda{grid-template-columns:1fr}.ct-modal-in{grid-template-columns:1fr;justify-items:center}.ct-grande{width:min(300px,80vw)}
+ .ct-grid{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px}}
+@media (prefers-reduced-motion:reduce){.ct-sobre,.ct-sobre::after,.ct-volt,.ct-volt .giro{animation:none!important;transition:none!important}.ct-volt{opacity:1;transform:none}}

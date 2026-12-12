@@ -1,0 +1,72 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<title>Cartas de Lumichan · ALEXNIER</title>
+<meta name="description" content="Abre sobres de cartas de Lumichan con tus monedas del canal, completa tu álbum y fabrica las que te faltan.">
+<meta property="og:title" content="Cartas de Lumichan · ALEXNIER"><meta property="og:description" content="Abre sobres con tus monedas del canal y completa el álbum de Lumi: 80 cartas de su vida en 1998.">
+<meta property="og:image" content="https://alexnier.github.io/img/compartir.jpg"><meta name="theme-color" content="#0D0716">
+<link rel="icon" href="img/avatar.webp"><link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/app/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Alexnier">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="cartas/cartas.css?v=3"><script src="comun.js?v=7" defer></script>
+<script src="vincular.js?v=1"></script>
+<!-- 12 dic 2026 · CARTAS DE LUMICHAN (Alex: «que ya ellos tengan qué hacer con sus monedas… paquetes algo caros… que el abrir
+     sobres te salga animaciones, que te puedan salir repetidas, y el álbum»). Diseño del canal (Canal 404). Todo pide la cuenta
+     vinculada (vincular.js). Sobres de 1,000 monedas, mazo inicial gratis, álbum de 80, repetidas → chispas → fabricar.
+     Quién manda: el bot (integrations/cartas_fans.py: precios, probabilidades, colección); las imágenes y serie-1.json los copia
+     studio/cartas_web.py. Lógica y opciones: cartas/cartas.js (ver su encabezado). Estilo propio: cartas/cartas.css. -->
+</head><body data-pagina="cartas"><div class="envoltura"><div class="kana">カード</div>
+<header><a class="logo" href="./"><img src="img/logo.png" alt="ALEXNIER · アレクスニエル · Retro & Modern Gaming"></a>
+ <nav id="menu" aria-label="Secciones"><a href="./">Inicio</a><a href="./#directos">Directos</a><a href="./#resumenes">Resúmenes</a><a href="./#tienda">Tienda</a><a href="./#lumi">Lumi</a><a href="playroom/">Playroom</a><a href="./#comunidad">Comunidad</a></nav>
+ <span class="rec"><i class="punto"></i>REC <b>CH-404</b></span>
+</header>
+<div class="portada-sec"><span class="cinta osc"><i class="punto"></i>Lumichan Card Game · Serie 1</span>
+ <h1 class="titulo"><span data-t="CARTAS DE">CARTAS DE</span><span class="l2" data-t="LUMICHAN">LUMICHAN</span></h1>
+ <p>80 cartas de la vida de Lumi hasta 1998. Ábrelas con tus monedas del canal, completa tu álbum y fabrica las que te falten.</p></div>
+
+<section id="ct-yo">
+ <div class="papel ficha"><h3>Tu cuenta</h3><div id="vinc"></div>
+  <div class="ct-saldo" id="ct-saldo" hidden></div></div>
+</section>
+
+<section id="ct-sobres">
+ <h2><span class="cinta osc">Sobres <small>パック</small></span></h2>
+ <div class="ct-tienda">
+  <div class="ct-sobre-ver" aria-hidden="true"><div class="ct-sobre"><b>LUMICHAN</b><span>カードゲーム</span><i>SERIE 1 · 1998</i><em>5 CARTAS</em></div></div>
+  <div class="papel ficha ct-compra">
+   <h3>Sobre de 5 cartas</h3>
+   <p>3 comunes, 1 rara y 1 comodín que puede ser <b>rara (70 %)</b>, <b>épica (25 %)</b> o <b>legendaria (5 %)</b>. Pueden salir repetidas.</p>
+   <button class="boton" type="button" id="ct-abrir" disabled>Abrir sobre · <span id="ct-precio">1,000</span> monedas</button>
+   <button class="boton chico" type="button" id="ct-inicial" hidden>Recibir mi mazo inicial gratis (30 cartas)</button>
+   <p class="nota404" id="ct-msg">Vincula tu cuenta arriba para abrir sobres.</p>
+   <p class="nota404">Solo con monedas del canal: nunca con dinero real. Las monedas se ganan chateando en los directos y en el <a href="playroom/">Playroom</a>.</p>
+  </div>
+ </div>
+</section>
+
+<section id="ct-album">
+ <h2><span class="cinta osc">Tu álbum <small>アルバム</small></span> <span class="ct-cuenta" id="ct-cuenta"></span></h2>
+ <div class="ct-filtros" role="group" aria-label="Filtrar">
+  <button type="button" class="activo" data-f="todas">Todas</button><button type="button" data-f="tengo">Las tengo</button><button type="button" data-f="faltan">Me faltan</button>
+  <button type="button" data-f="rep">Repetidas</button>
+  <select id="ct-tipo" aria-label="Tipo"><option value="">Todos los tipos</option><option value="lumi">Lumi</option><option value="recuerdo">Recuerdo del 98</option>
+   <option value="amenaza">Amenaza de la red</option><option value="senal">Señal de la red</option><option value="aliado">Aliado</option></select>
+ </div>
+ <div class="ct-grid" id="ct-grid"></div>
+ <div class="papel ficha ct-chispas-info"><h3>Repetidas y chispas ✦</h3>
+  <p>Toca una carta repetida y <b>deshazla en chispas</b> (siempre te queda una). Con chispas <b>fabricas la carta que te falte</b>.</p>
+  <table><tr><th></th><th>Da</th><th>Cuesta</th></tr><tbody id="ct-tabla"></tbody></table></div>
+</section>
+<footer><span>© 2026 ALEXNIER · Retro &amp; Modern Gaming</span><span><button class="instalar" type="button" hidden>⬇ Instalar la app</button><a href="patrocinios.html">Patrocinios</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="https://linktr.ee/Alexnier">Contacto</a></span></footer>
+</div>
+
+<div class="ct-abrir" id="ct-show" hidden>
+ <div class="ct-escena" id="ct-escena"></div>
+ <p class="ct-ayuda" id="ct-ayuda">Toca el sobre para abrirlo</p>
+ <button class="boton" type="button" id="ct-listo" hidden>Guardar en mi álbum</button>
+</div>
+<div class="ct-modal" id="ct-modal" hidden><div class="ct-modal-in"><button class="ct-x" type="button" id="ct-x" aria-label="Cerrar">✕</button>
+ <div class="ct-grande" id="ct-grande"></div><div class="ct-info" id="ct-info"></div></div></div>
+<script src="cartas/cartas.js?v=2"></script>
+</body></html>
