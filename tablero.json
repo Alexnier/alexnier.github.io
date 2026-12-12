@@ -1,5 +1,5 @@
 {
- "actualizado": 1797030165,
+ "actualizado": 1797044723,
  "mecenas_mes": null,
  "meta_kofi": {
   "texto": "Apoyo al canal de este mes",
@@ -25,52 +25,10 @@
  "mes": "diciembre",
  "rachas": [
   {
-   "nombre": "MAURICIOFARFANREZA",
-   "racha": 16,
-   "total": 16,
-   "insignia": "Leyenda de la red"
-  },
-  {
-   "nombre": "Caadzy",
-   "racha": 9,
-   "total": 13,
-   "insignia": "Habitante de la 404"
-  },
-  {
-   "nombre": "alcoholizamedia",
-   "racha": 6,
-   "total": 15,
-   "insignia": "Habitante de la 404"
-  },
-  {
-   "nombre": "MorgilCharlotte",
-   "racha": 2,
-   "total": 14,
-   "insignia": ""
-  },
-  {
    "nombre": "FelipeFuentesM",
-   "racha": 2,
-   "total": 12,
-   "insignia": ""
-  },
-  {
-   "nombre": "Vick_Aguirre",
-   "racha": 2,
-   "total": 12,
-   "insignia": ""
-  },
-  {
-   "nombre": "pacorodriguez1983",
-   "racha": 2,
-   "total": 7,
-   "insignia": ""
-  },
-  {
-   "nombre": "PODCASTDELANIME",
-   "racha": 2,
-   "total": 4,
-   "insignia": ""
+   "racha": 3,
+   "total": 13,
+   "insignia": "Señal estable"
   }
  ],
  "top_mes": [
