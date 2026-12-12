@@ -168,5 +168,8 @@
 .rg-pasos li::marker{font:400 1.2rem var(--f-titulo);color:var(--marca)}
 .rg-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-bottom:10px}
 .rg-dl dt{font:400 1rem var(--f-titulo);text-transform:uppercase;color:var(--marca)}.rg-dl dd{margin:0}
+/* color por tipo (igual que el marco de las cartas, studio/html/carta.html → .t-<tipo>; allá manda) */
+.rg-tipos .t-lumi{border-top:10px solid #E63CC8}.rg-tipos .t-amenaza{border-top:10px solid #C8192F}.rg-tipos .t-aliado{border-top:10px solid #7B3BD0}
+.rg-tipos .t-recuerdo{border-top:10px solid #22A65E}.rg-tipos .t-senal{border-top:10px solid #1E8BE6}
 @media (max-width:900px){.rg{grid-template-columns:1fr}.rg-tipos{grid-template-columns:1fr 1fr}.rg-indice{position:static}}
 .rg-botones{display:flex;flex-wrap:wrap;gap:8px}.rg-botones .boton{margin:0}
