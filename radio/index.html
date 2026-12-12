@@ -1,0 +1,30 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<title>Radio Lumi 77–98 · ALEXNIER</title>
+<meta name="description" content="La estación de Lumi: 80 canciones de sus años (1977–1998), city pop, idol kayō, enka, eurobeat, Shibuya-kei y más, en japonés.">
+<meta property="og:title" content="Radio Lumi 77–98 · ALEXNIER"><meta property="og:description" content="La estación de Lumi: 80 canciones de sus años (1977–1998), city pop, idol kayō, enka, eurobeat, Shibuya-kei y más, en japonés.">
+<meta property="og:image" content="https://alexnier.github.io/img/compartir.jpg"><meta name="theme-color" content="#0D0716">
+<link rel="icon" href="img/avatar.webp"><link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/app/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Alexnier">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="radio/radio.css?v=2"><script src="comun.js?v=8" defer></script>
+<!-- 12 dic 2026 · RADIO LUMI 77–98 (idea de Alex: una radio con la música de los años de Lumi (12 dic 2026: Alex eligió «la radio de Lumi», voces distintas, no Lumi cantando), en la página y en sus
+     directos). Lógica y opciones: radio/radio.js (ver su encabezado); estilo: radio/radio.css; canciones y lista: radio/canciones/ y
+     radio/radio.json (los hace studio/radio_lumi.py). En OBS: fuente de navegador con https://alexnier.github.io/radio/?obs
+     (fondo transparente, letrero «AHORA SUENA», empieza sola en aleatorio; ?obs&vol=0.4 para el volumen). -->
+</head><body data-pagina="radio"><div class="envoltura"><div class="kana">ラジオ</div>
+<header><a class="logo" href="./"><img src="img/logo.png" alt="ALEXNIER · アレクスニエル · Retro & Modern Gaming"></a>
+ <nav id="menu" aria-label="Secciones"><a href="./">Inicio</a><a href="./#directos">Directos</a><a href="./#resumenes">Resúmenes</a><a href="./#tienda">Tienda</a><a href="./#lumi">Lumi</a><a href="./#resenas">Reseñas</a><a href="./#comunidad">Comunidad</a></nav>
+ <span class="rec"><i class="punto"></i>REC <b>CH-404</b></span>
+</header>
+<div class="portada-sec"><span class="cinta osc"><i class="punto"></i>FM 77–98 · en vivo</span>
+ <h1 class="titulo"><span data-t="RADIO">RADIO</span><span class="l2" data-t="LUMI">LUMI</span></h1>
+ <p>La estación que Lumi escuchaba en su cuarto: 80 canciones de sus años, de la música disco del 77 a las baladas de dorama del 98. Todas en japonés. Prende la radio y déjala sonar.</p></div>
+<section id="radio"><div data-radio id="radio-l"></div></section>
+<footer><span>© 2026 ALEXNIER · Retro &amp; Modern Gaming</span><span><button class="instalar" type="button" hidden>⬇ Instalar la app</button><a href="patrocinios.html">Patrocinios</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="https://linktr.ee/Alexnier">Contacto</a></span></footer>
+</div>
+<script>if (/[?&]obs\b/.test(location.search)) document.getElementById('radio-l').dataset.radio = 'obs';</script>
+<script src="radio/radio.js?v=2"></script>
+</body></html>

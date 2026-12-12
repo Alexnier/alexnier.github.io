@@ -17,7 +17,7 @@ self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Prom
   .then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
-  if (r.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/red/') || u.pathname.startsWith('/campanas/') || u.pathname.endsWith('.mp4')) return;   // 5 dic: los videos no se guardan en el teléfono
+  if (r.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/red/') || u.pathname.startsWith('/campanas/') || /\.(mp4|m4a)$/.test(u.pathname)) return;   // 5 dic: los videos no se guardan en el teléfono · 12 dic: tampoco las canciones de la radio (piden por pedazos)
   // 5 dic 2026: .css y .js también «primero internet» (con el viejo «lo guardado primero», un arreglo de estilo tardaba en llegar al iPhone)
   const fresco = r.mode === 'navigate' || /\.(json|html|css|js)$/.test(u.pathname) || u.pathname.endsWith('/');
   if (fresco) {

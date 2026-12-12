@@ -371,3 +371,4 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 .zj-abanico{right:7%;width:32%}
 @media (max-width:760px){.zj{padding-top:22px}.zj b{max-width:58%}.zj-t,.zj-chips,.zj-cartas .zj-t{max-width:100%}.zj-cartas b{max-width:58%}
  .zj-lumi{width:118px;top:10px;bottom:auto;right:6px}.zj-abanico{width:84px;top:22px;right:30px;transform:none}.zj-kana{font-size:4rem}}
+.zona-radio{grid-column:1/-1}

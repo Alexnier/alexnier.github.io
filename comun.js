@@ -123,3 +123,13 @@
   }));
   if (document.querySelector('[data-avisos]')) pintar();
 })();
+
+/* 6. RADIO LUMI de fondo (12 dic 2026; Alex: «la canción … como principal en la página, con la posibilidad de bajarle sonido y
+   pausarla»): en cada página que carga este archivo se carga también radio/radio.js (botón flotante abajo a la izquierda, música al
+   primer toque si no la pausaron; ver su encabezado). Si la página ya la carga (portada, radio/), no se repite. */
+(() => {
+  if (document.querySelector('script[src*="radio/radio.js"]')) return;
+  const base = new URL('.', document.currentScript.src).href;
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'radio/radio.css?v=2'; document.head.appendChild(css);
+  const js = document.createElement('script'); js.src = base + 'radio/radio.js?v=2'; js.defer = true; document.head.appendChild(js);
+})();
