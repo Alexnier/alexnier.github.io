@@ -338,3 +338,36 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 @keyframes toast404{from{transform:translate(-50%,30px);opacity:0}}
 @media (max-width:760px){.pasos3,.juega{grid-template-columns:1fr}.pasos3 li{grid-template-columns:80px 1fr;text-align:left;justify-items:start}.pasos3 img{height:80px;grid-row:1/3}.dice img{width:70px}}
 .nota404{font-size:.85rem;color:#3a1566;margin:4px 0 10px}
+/* 12 dic 2026 · PORTADA «Juega con Lumi»: cuadro grande de Playroom + Cartas (index.html #playroom). Canal 404: cel con sombra dura, cintas, kana. */
+.zona-juegos{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.zj{position:relative;display:flex;flex-direction:column;gap:10px;min-height:330px;padding:24px 24px 20px;overflow:hidden;text-decoration:none;color:var(--tinta);transition:transform .15s,box-shadow .15s}
+.zj:hover,.zj:focus-visible{transform:translate(-4px,-4px);box-shadow:12px 12px 0 var(--morado);outline:none}
+.zj-play{background:linear-gradient(160deg,#fff3fc 0 55%,var(--lav-clara))}
+.zj-cartas{background:linear-gradient(160deg,var(--tinta),#2E1650);color:#fff}
+.zj b{font:400 clamp(2.2rem,4vw,3.4rem)/.9 var(--f-titulo);text-transform:uppercase;position:relative;z-index:1;max-width:60%}
+.zj-play b{color:#fff;-webkit-text-stroke:.05em var(--tinta);paint-order:stroke fill;text-shadow:.07em .07em 0 var(--marca)}
+.zj-cartas b{color:var(--lav-clara);text-shadow:.07em .07em 0 var(--marca)}
+.zj .cinta{align-self:flex-start;position:relative;z-index:1}
+.zj-t{max-width:62%;font-size:.92rem;position:relative;z-index:1}
+.zj-cartas .zj-t{color:var(--lav-clara)}
+.zj .boton{align-self:flex-start;margin-top:auto;position:relative;z-index:1}
+.zj-kana{position:absolute;right:-6px;bottom:-14px;font:900 6rem/1 var(--f-jp);color:transparent;-webkit-text-stroke:2px rgba(155,77,224,.25);pointer-events:none}
+.zj-lumi{position:absolute;right:-10px;bottom:-6px;width:46%;max-width:240px;filter:drop-shadow(6px 6px 0 var(--marca));transition:transform .3s}
+.zj-play:hover .zj-lumi{transform:rotate(-4deg) translateY(-8px)}
+.zj-chips{display:flex;flex-wrap:wrap;gap:6px;max-width:62%;position:relative;z-index:1}
+.zj-chips i{font:700 .7rem var(--f-dato);font-style:normal;text-transform:uppercase;background:var(--tinta);color:var(--lav-clara);padding:2px 8px;border-radius:999px}
+.zj-abanico{position:absolute;right:8%;top:50%;width:40%;max-width:220px;aspect-ratio:5/7;transform:translateY(-50%)}
+.zj-abanico img{position:absolute;inset:0;width:100%;border-radius:8px;border:3px solid var(--tinta);box-shadow:5px 5px 0 var(--marca);transform-origin:50% 110%;transition:transform .35s}
+.zj-abanico img:nth-child(1){transform:rotate(-12deg) translateX(-14%)}
+.zj-abanico img:nth-child(2){transform:rotate(0deg) translateY(-4%);z-index:1}
+.zj-abanico img:nth-child(3){transform:rotate(12deg) translateX(14%)}
+.zj-cartas:hover .zj-abanico img:nth-child(1){transform:rotate(-22deg) translateX(-30%)}
+.zj-cartas:hover .zj-abanico img:nth-child(2){transform:translateY(-12%) scale(1.06)}
+.zj-cartas:hover .zj-abanico img:nth-child(3){transform:rotate(22deg) translateX(30%)}
+.zj-cartas::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(231,194,255,.18) 50%,transparent 65%);background-size:250% 100%;animation:zj-brillo 4s linear infinite}
+@keyframes zj-brillo{from{background-position:120% 0}to{background-position:-120% 0}}
+@media (max-width:760px){.zona-juegos{grid-template-columns:1fr}.zj{min-height:300px}.zj-t,.zj-chips{max-width:58%}.zj-lumi{width:44%}}
+.zj-cartas b,.zj-cartas .zj-t{max-width:50%}
+.zj-abanico{right:7%;width:32%}
+@media (max-width:760px){.zj{padding-top:22px}.zj b{max-width:58%}.zj-t,.zj-chips,.zj-cartas .zj-t{max-width:100%}.zj-cartas b{max-width:58%}
+ .zj-lumi{width:118px;top:10px;bottom:auto;right:6px}.zj-abanico{width:84px;top:22px;right:30px;transform:none}.zj-kana{font-size:4rem}}

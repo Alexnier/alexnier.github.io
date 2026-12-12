@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Alexnier">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=8"><script src="comun.js?v=7" defer></script>
+<link rel="stylesheet" href="estilo.css?v=10"><script src="comun.js?v=7" defer></script>
 <!-- 20 nov 2026 · sitio de ALEXNIER con el estilo «Canal 404». La sección «Lumichan» describe la app para la revisión de TikTok
      (no quitarla mientras se use la app de TikTok). El horario se calcula en el navegador desde la hora base (6:00 PM de Tijuana). -->
 <!-- 4 dic 2026 (noche) · UNA SOLA PÁGINA (opinión de diseño aceptada por Alex: la página reemplaza al Linktree y casi todos
@@ -58,8 +58,21 @@
   <div class="papel ficha" id="reto"><h3>Reto del día</h3><p class="nota404" id="reto-n">3 preguntas, las mismas para todos. 20 monedas por acierto y 40 extra si sacas las 3.</p><div id="reto-q"></div></div>
   <div class="papel ficha" id="regalo"><h3>🎁 Solo en la app</h3><div id="regalo-c"></div></div>
   <!-- 11 dic 2026 · LUMI'S PLAYROOM (playroom/): minijuegos de Lumi estilo Flash que dan monedas (tope diario en el bot) --> <!-- 12 dic: + enlace a las Cartas de Lumichan (cartas/) -->
-  <div class="papel ficha" id="playroom"><h3>Lumi's Playroom</h3><p class="nota404">Los minijuegos de la compu de Lumi del 98. Gana hasta 300 monedas al día (con tu cuenta vinculada) y pelea el récord de la semana; con 1,000 abres un sobre de cartas.</p>
-   <a class="boton" href="playroom/">▶ Entrar a jugar</a><a class="boton chico" href="cartas/">🃏 Cartas de Lumichan</a></div>
+  <!-- 12 dic 2026 (Alex: «que el cuadro de las cartas y el playroom fuera más vistoso»): dos mitades grandes, Playroom (Lumi con
+       su Game Boy y los 6 juegos) y Cartas (3 cartas en abanico que se abren al pasar el mouse). Estilo: estilo.css → «.zona-juegos». -->
+  <div class="zona-juegos" id="playroom">
+   <a class="papel zj zj-play" href="playroom/"><span class="zj-kana" aria-hidden="true">あそびば</span>
+    <img class="zj-lumi" src="img/chibi-gameboy-2.webp" alt="" loading="lazy">
+    <span class="cinta mor">Nuevo · 6 juegos</span><b>Lumi's<br>Playroom</b>
+    <span class="zj-t">Los minijuegos de la compu de Lumi del 98. Juegas hasta perder, peleas el récord de la semana y ganas hasta 300 monedas al día.</span>
+    <span class="zj-chips"><i>Paquete de datos</i><i>Pop-ups</i><i>Defiende el cuarto</i><i>Pinball</i><i>Cartuchos</i><i>Memorama</i></span>
+    <span class="boton">▶ Entrar a jugar</span></a>
+   <a class="papel zj zj-cartas" href="cartas/"><span class="zj-kana" aria-hidden="true">カード</span>
+    <span class="zj-abanico" aria-hidden="true"><img src="cartas/img/chica/rumi-backup.webp" alt="" loading="lazy"><img src="cartas/img/chica/lumi-no-pudo-irse.webp" alt="" loading="lazy"><img src="cartas/img/chica/la-otra-lumi.webp" alt="" loading="lazy"></span>
+    <span class="cinta osc">80 cartas · Serie 1</span><b>Cartas de<br>Lumichan</b>
+    <span class="zj-t">Abre sobres con tus monedas, llena el álbum, arma tu mazo, intercambia repetidas y reta a Lumi o a otros fans.</span>
+    <span class="boton">🃏 Abrir mis cartas</span></a>
+  </div>
  </div>
 </section>
  <h2><span class="cinta mor"><span id="dias-t">Martes a sábado</span> · <span id="hora-base">6:00 PM</span> Pacífico</span></h2>
