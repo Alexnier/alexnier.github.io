@@ -243,6 +243,150 @@
    "idioma": "ja",
    "archivo": "canciones/27-cancion.m4a",
    "seg": 210
+  },
+  {
+   "n": 28,
+   "titulo": "きらめく絆のメロディ",
+   "genero": "Opening de anime 80s",
+   "anio": 1989,
+   "idioma": "ja",
+   "archivo": "canciones/28-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 29,
+   "titulo": "笑顔の残像",
+   "genero": "Chiptune de Famicom",
+   "anio": 1984,
+   "idioma": "ja",
+   "archivo": "canciones/29-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 30,
+   "titulo": "放置された空腹",
+   "genero": "Chiptune de Famicom",
+   "anio": 1986,
+   "idioma": "ja",
+   "archivo": "canciones/30-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 31,
+   "titulo": "電子の回廊",
+   "genero": "Chiptune de Famicom",
+   "anio": 1987,
+   "idioma": "ja",
+   "archivo": "canciones/31-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 32,
+   "titulo": "接続の脈動",
+   "genero": "Chiptune de Famicom",
+   "anio": 1989,
+   "idioma": "ja",
+   "archivo": "canciones/32-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 33,
+   "titulo": "はじまりのページ",
+   "genero": "Balada kayō 80s",
+   "anio": 1985,
+   "idioma": "ja",
+   "archivo": "canciones/33-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 34,
+   "titulo": "午前三時の電話",
+   "genero": "Balada kayō 80s",
+   "anio": 1986,
+   "idioma": "ja",
+   "archivo": "canciones/34-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 35,
+   "titulo": "窓辺のワルツ、秘密の音",
+   "genero": "Balada kayō 80s",
+   "anio": 1988,
+   "idioma": "ja",
+   "archivo": "canciones/35-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 36,
+   "titulo": "銀の円盤と秘密のメロディ",
+   "genero": "Balada kayō 80s",
+   "anio": 1989,
+   "idioma": "ja",
+   "archivo": "canciones/36-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 37,
+   "titulo": "七月七日のファンファーレ",
+   "genero": "Eurobeat",
+   "anio": 1988,
+   "idioma": "ja",
+   "archivo": "canciones/37-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 38,
+   "titulo": "おばあちゃんの夏の魔法",
+   "genero": "Eurobeat",
+   "anio": 1991,
+   "idioma": "ja",
+   "archivo": "canciones/38-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 39,
+   "titulo": "真夜中のアルミ・メロディ",
+   "genero": "Eurobeat",
+   "anio": 1995,
+   "idioma": "ja",
+   "archivo": "canciones/39-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 40,
+   "titulo": "坂道の風と自転車",
+   "genero": "Eurobeat",
+   "anio": 1998,
+   "idioma": "ja",
+   "archivo": "canciones/40-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 41,
+   "titulo": "銀幕の虚像",
+   "genero": "RPG de Super Famicom",
+   "anio": 1991,
+   "idioma": "ja",
+   "archivo": "canciones/41-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 42,
+   "titulo": "闘技場の咆哮",
+   "genero": "RPG de Super Famicom",
+   "anio": 1993,
+   "idioma": "ja",
+   "archivo": "canciones/42-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 43,
+   "titulo": "水たまりの記憶",
+   "genero": "RPG de Super Famicom",
+   "anio": 1994,
+   "idioma": "ja",
+   "archivo": "canciones/43-cancion.m4a",
+   "seg": 210
   }
  ]
 }
