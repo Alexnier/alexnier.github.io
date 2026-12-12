@@ -531,6 +531,150 @@
    "idioma": "ja",
    "archivo": "canciones/59-cancion.m4a",
    "seg": 210
+  },
+  {
+   "n": 60,
+   "titulo": "水槽のきらめきと二人",
+   "genero": "J-pop dance 90s",
+   "anio": 1998,
+   "idioma": "ja",
+   "archivo": "canciones/60-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 61,
+   "titulo": "ページをめくる冒険",
+   "genero": "Opening de anime 90s",
+   "anio": 1993,
+   "idioma": "ja",
+   "archivo": "canciones/61-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 62,
+   "titulo": "鍵盤のきらめき、放課後の夢",
+   "genero": "Opening de anime 90s",
+   "anio": 1995,
+   "idioma": "ja",
+   "archivo": "canciones/62-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 63,
+   "titulo": "オレンジの影と夕暮れ",
+   "genero": "Opening de anime 90s",
+   "anio": 1996,
+   "idioma": "ja",
+   "archivo": "canciones/63-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 64,
+   "titulo": "とろける夏の記憶",
+   "genero": "Opening de anime 90s",
+   "anio": 1998,
+   "idioma": "ja",
+   "archivo": "canciones/64-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 65,
+   "titulo": "針の先、あの日への温度",
+   "genero": "Rock alternativo 90s",
+   "anio": 1994,
+   "idioma": "ja",
+   "archivo": "canciones/65-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 66,
+   "titulo": "ページを閉じた温度",
+   "genero": "Rock alternativo 90s",
+   "anio": 1995,
+   "idioma": "ja",
+   "archivo": "canciones/66-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 67,
+   "titulo": "屋上、秘密の風",
+   "genero": "Rock alternativo 90s",
+   "anio": 1996,
+   "idioma": "ja",
+   "archivo": "canciones/67-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 68,
+   "titulo": "屋根を叩くリズム",
+   "genero": "Rock alternativo 90s",
+   "anio": 1997,
+   "idioma": "ja",
+   "archivo": "canciones/68-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 69,
+   "titulo": "銀座、琥珀の瞬き",
+   "genero": "Acid jazz y trip-hop",
+   "anio": 1994,
+   "idioma": "ja",
+   "archivo": "canciones/69-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 70,
+   "titulo": "潮風の残像",
+   "genero": "Acid jazz y trip-hop",
+   "anio": 1995,
+   "idioma": "ja",
+   "archivo": "canciones/70-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 71,
+   "titulo": "遠い空のレコード",
+   "genero": "Acid jazz y trip-hop",
+   "anio": 1997,
+   "idioma": "ja",
+   "archivo": "canciones/71-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 72,
+   "titulo": "揺らぐ街のパレット",
+   "genero": "Acid jazz y trip-hop",
+   "anio": 1998,
+   "idioma": "ja",
+   "archivo": "canciones/72-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 73,
+   "titulo": "電子の銀河、あの日",
+   "genero": "Enka",
+   "anio": 1978,
+   "idioma": "ja",
+   "archivo": "canciones/73-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 74,
+   "titulo": "永遠に溶ける夏色",
+   "genero": "Enka",
+   "anio": 1984,
+   "idioma": "ja",
+   "archivo": "canciones/74-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 75,
+   "titulo": "真夜中のオアシス",
+   "genero": "Enka",
+   "anio": 1990,
+   "idioma": "ja",
+   "archivo": "canciones/75-cancion.m4a",
+   "seg": 210
   }
  ]
 }
