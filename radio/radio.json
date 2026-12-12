@@ -675,6 +675,51 @@
    "idioma": "ja",
    "archivo": "canciones/75-cancion.m4a",
    "seg": 210
+  },
+  {
+   "n": 76,
+   "titulo": "南の島の便り",
+   "genero": "Enka",
+   "anio": 1996,
+   "idioma": "ja",
+   "archivo": "canciones/76-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 77,
+   "titulo": "秒針のない夜",
+   "genero": "Balada de dorama 90s",
+   "anio": 1991,
+   "idioma": "ja",
+   "archivo": "canciones/77-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 78,
+   "titulo": "夏の雲のゆらぎ",
+   "genero": "Balada de dorama 90s",
+   "anio": 1993,
+   "idioma": "ja",
+   "archivo": "canciones/78-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 79,
+   "titulo": "ケーキの灯と、君の笑顔",
+   "genero": "Balada de dorama 90s",
+   "anio": 1996,
+   "idioma": "ja",
+   "archivo": "canciones/79-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 80,
+   "titulo": "夜明けまで、君とプレイ",
+   "genero": "Balada de dorama 90s",
+   "anio": 1998,
+   "idioma": "ja",
+   "archivo": "canciones/80-cancion.m4a",
+   "seg": 210
   }
  ]
 }
