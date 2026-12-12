@@ -216,6 +216,33 @@
    "idioma": "ja",
    "archivo": "canciones/24-cancion.m4a",
    "seg": 210
+  },
+  {
+   "n": 25,
+   "titulo": "秘密のコテージ・ナイト",
+   "genero": "Opening de anime 80s",
+   "anio": 1984,
+   "idioma": "ja",
+   "archivo": "canciones/25-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 26,
+   "titulo": "潮騒のサンセット・レコード",
+   "genero": "Opening de anime 80s",
+   "anio": 1986,
+   "idioma": "ja",
+   "archivo": "canciones/26-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 27,
+   "titulo": "真夜中の砂嵐と夢",
+   "genero": "Opening de anime 80s",
+   "anio": 1987,
+   "idioma": "ja",
+   "archivo": "canciones/27-cancion.m4a",
+   "seg": 210
   }
  ]
 }
