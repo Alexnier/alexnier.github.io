@@ -36,7 +36,7 @@
     pintar(`<p class="vinc-ok">✓ Vinculado como <b>${e(nombre)}</b>${r.monedas != null ? ` · ${Number(r.monedas).toLocaleString('es-MX')} monedas` : ''}
       <button class="enlace" type="button" id="vinc-x">cerrar sesión</button></p>
       <p class="nota404">Si alguien más vinculó tu cuenta, escribe <b>!desvincular</b> en el chat de un directo.</p>`);
-    $('vinc-x').onclick = async () => { await pedir('/vincular/salir', { token }).catch(() => {}); localStorage.removeItem('alexnier-token'); token = ''; nombre = ''; sinVincular(); avisar(); };
+    if ($('vinc-x')) $('vinc-x').onclick = async () => { await pedir('/vincular/salir', { token }).catch(() => {}); localStorage.removeItem('alexnier-token'); token = ''; nombre = ''; sinVincular(); avisar(); };
     avisar();
   }
 
@@ -46,7 +46,7 @@
       Nadie más podrá usar tu nombre.</p>
       <button class="boton chico" type="button" id="vinc-b">Vincular mi cuenta</button>
       ${c.twitch_client_id ? '<button class="boton chico vinc-tw" type="button" id="vinc-tw">Entrar con Twitch</button>' : ''}`);
-    $('vinc-b').onclick = codigo;
+    if ($('vinc-b')) $('vinc-b').onclick = codigo;   // páginas sin «Tu cuenta» (cartas/tutorial.html) solo usan el token
     if ($('vinc-tw')) $('vinc-tw').onclick = () => twitchIr(c.twitch_client_id);
   }
 

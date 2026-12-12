@@ -11,6 +11,8 @@
    4. ÁLBUM: las 80 en orden; las que faltan en gris con su número; ×n = copias. Filtros: todas, las tengo, me faltan, repetidas, tipo.
       Al tocar una: la carta en grande (holográfica desde rara: se inclina y brilla con el dedo o el mouse) con «Deshacer 1 repetida
       (+chispas)» y «Fabricar (−chispas)».
+   5. REGALO: si el bot dice «gratis» > 0 (ganaste la partida de práctica de cartas/tutorial.html), el botón dice «Abrir sobre
+      GRATIS» y ese sobre no cobra.
    Opciones (aquí): API, SERIE. */
 (() => {
   const API = 'https://lumichan.tail13f4d9.ts.net/canal/fan', SERIE = 'serie-1';
@@ -43,10 +45,12 @@
     const s = $('ct-saldo');
     if (yo) { s.hidden = false; s.innerHTML = `<span><b>${num(yo.monedas)}</b> monedas</span><span><b>${num(yo.chispas)}</b> chispas ✦</span><span><b>${tengo}</b>/${cat.length} cartas</span>`; }
     else s.hidden = true;
-    if (yo) $('ct-precio').textContent = num(yo.precio);
-    $('ct-abrir').disabled = !yo || yo.monedas < yo.precio;
+    const gratis = yo ? (yo.gratis || 0) : 0;   // sobres de regalo (tutorial): el siguiente sobre no cobra
+    $('ct-abrir').innerHTML = gratis ? `🎁 Abrir sobre GRATIS${gratis > 1 ? ' (' + gratis + ')' : ''}` : `Abrir sobre · <span id="ct-precio">${num(yo ? yo.precio : 1000)}</span> monedas`;
+    $('ct-abrir').disabled = !yo || (!gratis && yo.monedas < yo.precio);
     $('ct-inicial').hidden = !yo || yo.inicial;
     $('ct-msg').textContent = !yo ? 'Vincula tu cuenta arriba para abrir sobres.'
+      : gratis ? '¡Tienes un sobre de regalo! No te cuesta monedas.'
       : yo.monedas < yo.precio ? `Te faltan ${num(yo.precio - yo.monedas)} monedas para el siguiente sobre.` : `Llevas ${yo.sobres} ${yo.sobres === 1 ? 'sobre abierto' : 'sobres abiertos'}.`;
     if (yo) $('ct-tabla').innerHTML = Object.keys(RAREZA).map(r => `<tr><td>${RAREZA[r]}</td><td>+${yo.chispas_da[r]}</td><td>${yo.chispas_cuesta[r]}</td></tr>`).join('');
     album();

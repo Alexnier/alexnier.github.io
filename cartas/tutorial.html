@@ -1,0 +1,47 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<title>Aprende a jugar · Cartas de Lumichan · ALEXNIER</title>
+<meta name="description" content="Lumi te enseña a jugar su juego de cartas, paso a paso. Gana la partida de práctica y llévate un sobre gratis.">
+<meta property="og:title" content="Cartas de Lumichan · ALEXNIER"><meta property="og:description" content="Abre sobres con tus monedas del canal y completa el álbum de Lumi: 80 cartas de su vida en 1998.">
+<meta property="og:image" content="https://alexnier.github.io/img/compartir.jpg"><meta name="theme-color" content="#0D0716">
+<link rel="icon" href="img/avatar.webp"><link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/app/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Alexnier">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="cartas/cartas.css?v=3"><link rel="stylesheet" href="cartas/tutorial.css?v=2"><script src="comun.js?v=7" defer></script>
+<script src="vincular.js?v=2"></script>
+<!-- 12 dic 2026 · TUTORIAL de las Cartas de Lumichan (Alex: «un tutorial didáctico como … Hearthstone que te dice qué hace
+     cada cosa»). 4 lecciones guiadas + partida de práctica contra Lumi, en el navegador. Lógica y opciones: cartas/tutorial.js
+     (ver su encabezado); estilo: cartas/tutorial.css. Premio (1 sobre gratis, una vez): integrations/cartas_fans.py del bot. -->
+</head><body data-pagina="cartas"><div class="envoltura"><div class="kana">レッスン</div>
+<header><a class="logo" href="./"><img src="img/logo.png" alt="ALEXNIER · アレクスニエル · Retro & Modern Gaming"></a>
+ <nav id="menu" aria-label="Secciones"><a href="./">Inicio</a><a href="./#directos">Directos</a><a href="./#resumenes">Resúmenes</a><a href="./#tienda">Tienda</a><a href="./#lumi">Lumi</a><a href="playroom/">Playroom</a><a href="cartas/">Cartas</a></nav>
+ <span class="rec"><i class="punto"></i>REC <b>CH-404</b></span>
+</header>
+<section id="tu-menu">
+ <div class="portada-sec"><span class="cinta osc"><i class="punto"></i>Lumichan Card Game · Tutorial</span>
+  <h1 class="titulo"><span data-t="APRENDE A">APRENDE A</span><span class="l2" data-t="JUGAR">JUGAR</span></h1>
+  <p>Lumi te enseña su juego de cartas paso a paso. Gana la partida de práctica con tu cuenta vinculada y te regala un sobre.</p>
+  <a class="boton chico" href="cartas/">← Mis cartas</a></div>
+ <div class="tu-lista" id="tu-lista"></div>
+</section>
+<section id="tu-juego" hidden>
+ <div class="tu-barra"><h2><span class="cinta osc" id="tu-titulo">Lección</span></h2>
+  <button class="boton chico" type="button" id="tu-otra">↺ Otra vez</button><button class="boton chico" type="button" id="tu-salir">Lecciones</button></div>
+ <div class="tu-lumi"><img src="img/chibi-v-guino-1.webp" alt="Lumi"><p id="tu-dice" aria-live="polite"></p></div>
+ <div class="tu-mesa" id="tu-mesa">
+  <div class="tu-lado riv"><div class="tu-datos"><span class="tu-quien">Lumi</span><span class="tu-fichas" id="tu-fichas-riv" title="Fichas de Lumi"></span><span class="tu-info" id="tu-info-riv"></span></div>
+   <div class="tu-fila"><div class="tu-radio" id="tu-radio-riv"></div><div class="tu-pant" id="tu-pant-riv"></div></div></div>
+  <div class="tu-medio"><span id="tu-turno"></span><span class="tu-pilas" id="tu-pilas"></span><button class="boton" type="button" id="tu-fin">Terminar turno</button></div>
+  <div class="tu-lado yo"><div class="tu-fila"><div class="tu-radio" id="tu-radio-yo"></div><div class="tu-pant" id="tu-pant-yo"></div></div>
+   <div class="tu-datos"><span class="tu-quien">Tú</span><span class="tu-fichas" id="tu-fichas-yo" title="Tus fichas"></span><span class="tu-info" id="tu-info-yo"></span></div></div>
+  <div class="tu-mano" id="tu-mano" aria-label="Tu mano"></div>
+ </div>
+ <p class="nota404">Abajo de cada carta en la mesa: <b>poder</b> (izquierda) y <b>guardia</b> (derecha); en verde si subió, en rojo si bajó. 🛡 = Escudo. Las cartas de tu mano que puedes pagar brillan.</p>
+</section>
+<footer><span>© 2026 ALEXNIER · Retro &amp; Modern Gaming</span><span><button class="instalar" type="button" hidden>⬇ Instalar la app</button><a href="patrocinios.html">Patrocinios</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="https://linktr.ee/Alexnier">Contacto</a></span></footer>
+</div>
+<div class="ct-modal" id="tu-ventana" hidden><div class="papel ficha tu-v"><h3 id="tu-v-t"></h3><p id="tu-v-p"></p><div id="tu-v-b"></div></div></div>
+<script src="cartas/tutorial.js?v=2"></script>
+</body></html>

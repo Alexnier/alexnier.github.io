@@ -1,0 +1,66 @@
+/* 12 dic 2026 · TUTORIAL de las Cartas de Lumichan (cartas/tutorial.html), sobre estilo.css + cartas.css (Canal 404: morado, cel
+   con sombra dura, cintas, trama). La mesa: pantallas de Lumi arriba, las tuyas abajo, tu mano al final; .foco = dónde tocar
+   (pulso de la lección), .listo = personaje que puede atacar. */
+.tu-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin-top:28px}
+.tu-lec{position:relative;display:flex;flex-direction:column;gap:4px;padding:20px 20px 16px;text-align:left;cursor:pointer;font:inherit;transition:transform .15s,box-shadow .15s}
+.tu-lec:hover,.tu-lec:focus-visible{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--morado);outline:none}
+.tu-lec b{font:400 1.7rem/1 var(--f-titulo);text-transform:uppercase}
+.tu-lec small{font:900 .8rem var(--f-jp);color:var(--morado)}
+.tu-lec i{font:700 .8rem var(--f-dato);font-style:normal;color:var(--morado);margin-top:8px}
+.tu-lec.hecha i{color:#1d8a4c}
+.tu-num{position:absolute;right:14px;top:10px;font:400 2.4rem/1 var(--f-titulo);color:var(--lav-clara);-webkit-text-stroke:2px var(--tinta)}
+.tu-barra{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}.tu-barra h2{margin:0 auto 0 0}
+.tu-barra .boton{margin:0}
+/* Lumi explica */
+.tu-lumi{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.tu-lumi img{width:74px;flex:none;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(4px 4px 0 var(--tinta))}
+.tu-lumi p{position:relative;flex:1;min-height:3.2em;background:var(--papel);color:var(--tinta);border:4px solid var(--tinta);border-radius:14px;
+ box-shadow:6px 6px 0 var(--morado);padding:10px 14px;font:700 .9rem/1.45 var(--f-dato)}
+.tu-lumi p::before{content:'';position:absolute;left:-14px;top:50%;margin-top:-9px;border:9px solid transparent;border-right:10px solid var(--tinta);border-left:0}
+/* mesa */
+.tu-mesa{position:relative;background:var(--tinta);border:4px solid var(--tinta);border-radius:18px;box-shadow:8px 8px 0 var(--marca);padding:12px;overflow:hidden;
+ background-image:radial-gradient(circle,rgba(155,77,224,.22) 30%,transparent 33%);background-size:16px 16px}
+.tu-lado{display:flex;flex-direction:column;gap:8px}
+.tu-datos{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:700 .82rem var(--f-dato);color:var(--lav-clara)}
+.tu-quien{font:400 1.2rem var(--f-titulo);text-transform:uppercase;color:#fff;background:var(--morado);padding:1px 10px;border:3px solid #000;box-shadow:3px 3px 0 #000}
+.tu-fichas{font-size:1.25rem;letter-spacing:2px;color:var(--rec);text-shadow:2px 2px 0 #000}.tu-fichas i{font-style:normal;color:#4a2a6e}
+.tu-info{margin-left:auto}
+.tu-fila{display:flex;gap:10px;align-items:center}
+.tu-radio{flex:none;width:min(64px,13vw);aspect-ratio:745/1040;border:2px dashed var(--morado);border-radius:8px;display:grid;place-items:center;
+ font:700 .6rem var(--f-dato);color:var(--lavanda);text-transform:uppercase;overflow:hidden}
+.tu-radio img{width:100%;height:100%;object-fit:cover}
+.tu-pant{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,2vw,16px);max-width:380px;margin:0 auto}
+.tu-hueco,.tu-u{position:relative;aspect-ratio:745/1040;border-radius:10px;padding:0;cursor:pointer;font:inherit}
+.tu-hueco{background:linear-gradient(180deg,#1a0d2e,#0a0414);border:3px solid #3a1f5c;box-shadow:inset 0 0 18px rgba(155,77,224,.35);display:grid;place-items:center}
+.tu-hueco span{font:400 1.6rem var(--f-titulo);color:#3a1f5c}
+.tu-u{border:0;background:none;transition:transform .2s}
+.tu-u img{width:100%;height:100%;display:block;border-radius:10px;filter:drop-shadow(4px 4px 0 #000)}
+.tu-u.listo{animation:tu-listo 1.2s ease-in-out infinite}
+.tu-u.listo img{filter:drop-shadow(0 0 8px #7cf0b0) drop-shadow(4px 4px 0 #000)}
+@keyframes tu-listo{50%{transform:translateY(-4px)}}
+.tu-pod,.tu-gua{position:absolute;bottom:-8px;min-width:30px;padding:1px 6px;font:400 1.15rem/1.2 var(--f-titulo);color:#fff;border:3px solid #000;border-radius:999px;text-align:center}
+.tu-pod{left:-6px;background:var(--rec)}.tu-gua{right:-6px;background:var(--morado)}
+.tu-pod.mas,.tu-gua.mas{background:#1d8a4c}.tu-pod.menos,.tu-gua.menos{background:#5a5a5a;text-decoration:underline}
+.tu-esc{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:1.2rem;filter:drop-shadow(2px 2px 0 #000)}
+.tu-zz{position:absolute;top:34%;left:50%;transform:translateX(-50%) rotate(-6deg);font:700 .7rem var(--f-dato);color:#fff;background:#000c;padding:2px 6px;border-radius:4px}
+.ataca-arriba{transform:translateY(-38%) scale(1.06)!important;z-index:3}.ataca-abajo{transform:translateY(38%) scale(1.06)!important;z-index:3}
+.tu-medio{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0;padding:8px 0;border-top:2px dashed #3a1f5c;border-bottom:2px dashed #3a1f5c;
+ font:400 1.1rem var(--f-titulo);text-transform:uppercase;color:#fff}
+.tu-pilas{font:700 .95rem var(--f-dato);text-transform:none;color:#ffd84d}.tu-pilas b{font:400 1.4rem var(--f-titulo)}
+.tu-medio .boton{margin:0 0 0 auto}.tu-medio .boton[disabled]{opacity:.4;cursor:not-allowed}
+.tu-mano{display:flex;gap:8px;overflow-x:auto;padding:16px 4px 6px;margin-top:10px;border-top:2px dashed #3a1f5c;scrollbar-width:thin}
+.tu-m{flex:none;width:clamp(78px,20vw,112px);aspect-ratio:745/1040;padding:0;border:0;background:none;cursor:pointer;border-radius:8px;transition:transform .15s}
+.tu-m img{width:100%;height:100%;display:block;border-radius:8px;filter:brightness(.55) drop-shadow(3px 3px 0 #000)}
+.tu-m.ok img{filter:drop-shadow(0 0 6px #7cf0b0) drop-shadow(3px 3px 0 #000)}
+.tu-m.sel{transform:translateY(-12px) scale(1.05)}.tu-m.sel img{filter:drop-shadow(0 0 10px #ffd84d) drop-shadow(3px 3px 0 #000)}
+/* dónde tocar */
+.foco{outline:4px solid #ffd84d!important;outline-offset:3px;animation:tu-foco 1s ease-in-out infinite}
+.tu-hueco.foco{background:linear-gradient(180deg,#3a1f5c,#1a0d2e)}
+@keyframes tu-foco{50%{outline-color:transparent}}
+.tu-flota{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;max-width:90%;text-align:center;pointer-events:none;
+ font:400 clamp(1rem,3.4vw,1.5rem)/1.15 var(--f-titulo);text-transform:uppercase;color:#fff;background:var(--tinta);border:3px solid var(--lavanda);
+ padding:6px 14px;box-shadow:5px 5px 0 var(--marca);animation:tu-flota 1.5s ease-out forwards}
+.tu-flota.riv{top:22%}.tu-flota.yo{top:70%}
+@keyframes tu-flota{0%{opacity:0;transform:translate(-50%,-30%)}15%{opacity:1;transform:translate(-50%,-50%)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%)}}
+.tu-v{max-width:520px}.tu-v p{font-size:.95rem;line-height:1.55}.tu-v .boton{margin:14px 8px 0 0}
+@media (prefers-reduced-motion:reduce){.tu-u.listo,.foco,.tu-flota{animation:none!important}}
