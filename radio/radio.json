@@ -9,6 +9,114 @@
    "idioma": "ja",
    "archivo": "canciones/01-cancion.m4a",
    "seg": 210
+  },
+  {
+   "n": 2,
+   "titulo": "ネオンの魔法 (Neon no Mahou)",
+   "genero": "Disco",
+   "anio": 1978,
+   "idioma": "ja",
+   "archivo": "canciones/02-neon-no-mahou.m4a",
+   "seg": 210
+  },
+  {
+   "n": 3,
+   "titulo": "カセットの微熱",
+   "genero": "Disco",
+   "anio": 1978,
+   "idioma": "ja",
+   "archivo": "canciones/03-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 4,
+   "titulo": "琥珀色の雨",
+   "genero": "Disco",
+   "anio": 1979,
+   "idioma": "ja",
+   "archivo": "canciones/04-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 5,
+   "titulo": "月明かりの終電",
+   "genero": "City pop",
+   "anio": 1979,
+   "idioma": "ja",
+   "archivo": "canciones/05-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 6,
+   "titulo": "真夏のステップ",
+   "genero": "City pop",
+   "anio": 1981,
+   "idioma": "ja",
+   "archivo": "canciones/06-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 7,
+   "titulo": "放課後のリフレイン",
+   "genero": "City pop",
+   "anio": 1983,
+   "idioma": "ja",
+   "archivo": "canciones/07-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 8,
+   "titulo": "冬のゲーム・メロディ",
+   "genero": "City pop",
+   "anio": 1985,
+   "idioma": "ja",
+   "archivo": "canciones/08-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 9,
+   "titulo": "屋上の銀河、きらめく夢",
+   "genero": "Idol kayō",
+   "anio": 1981,
+   "idioma": "ja",
+   "archivo": "canciones/09-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 10,
+   "titulo": "秘密の青い便箋",
+   "genero": "Idol kayō",
+   "anio": 1983,
+   "idioma": "ja",
+   "archivo": "canciones/10-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 11,
+   "titulo": "キラリ・メロディ・ナイト",
+   "genero": "Idol kayō",
+   "anio": 1984,
+   "idioma": "ja",
+   "archivo": "canciones/11-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 12,
+   "titulo": "ハラジュク・レコード・ドリーム",
+   "genero": "Idol kayō",
+   "anio": 1986,
+   "idioma": "ja",
+   "archivo": "canciones/12-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 13,
+   "titulo": "電波の鼓動",
+   "genero": "Techno-kayō",
+   "anio": 1980,
+   "idioma": "ja",
+   "archivo": "canciones/13-cancion.m4a",
+   "seg": 210
   }
  ]
 }
