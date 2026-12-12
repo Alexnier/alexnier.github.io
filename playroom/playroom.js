@@ -1,14 +1,16 @@
 /* ALEXNIER · LUMI'S PLAYROOM (11 dic 2026). Minijuegos originales de Lumi estilo Flash de los 90, con el diseño del canal.
    Partes:
-   1. TU NOMBRE (#pr-yo): el mismo de la Habitación 404 (localStorage «alexnier-fan»); solo vale si existe en fans.json (escribió en
-      un directo). Sin nombre se puede jugar, pero no da monedas.
+   1. TU CUENTA (#pr-yo): 12 dic 2026, primero «Vincula tu cuenta» (vincular.js, #vinc): con la cuenta vinculada el premio va con
+      el token y el tope es de 300 monedas al día. Si no, el NOMBRE de siempre (el de la Habitación 404, localStorage «alexnier-fan»;
+      solo vale si existe en fans.json) con tope de 40, porque cualquiera puede escribir un nombre. Sin ninguno se juega sin monedas.
    2. JUEGOS: cada uno es una función (JUEGOS[clave]) que dibuja en #pr-pantalla y al terminar llama fin(puntos, segundos).
       · cartuchos «Lluvia de cartuchos»: canvas 360×480 (dibujado a ×3 para que se vea nítido), DURACION s, VIDAS vidas. Cartucho +10, dorado +40, bicho = −1 vida.
         La velocidad y los bichos suben con el tiempo. Teclado ◀ ▶ / A D, o desliza el dedo / mueve el mouse.
       · memorama «Memorama del 98»: 6 parejas (ICONOS) de cosas del cuarto de Lumi. Puntos = 600 − 4 × segundos − 20 × errores
         (mínimo 0); el tiempo corre desde la primera carta.
-   3. PREMIO: al terminar manda {nombre, juego, puntos, segundos} a API/juego; el bot decide cuántas monedas (puntos ÷ 25, tope
-      diario de 40 sumando los juegos: integrations/canal_fans.py → JUEGOS, JUEGO_TOPE; si cambias puntos aquí, cambia allá
+   3. PREMIO: al terminar manda {token | nombre, juego, puntos, segundos} a API/juego; el bot decide cuántas monedas (puntos ÷ 25,
+      tope diario de 300 vinculado o 40 solo con nombre, sumando los juegos: integrations/canal_fans.py → JUEGOS, JUEGO_TOPE,
+      JUEGO_TOPE_VINCULADO; si cambias puntos aquí, cambia allá
       "max", "pps" y "seg", o rechazará las partidas).
    4. RÉCORDS DE LA SEMANA (#pr-records): API/records (lunes a domingo, hora del Pacífico; los 5 mejores por juego).
    5. MÉTRICAS: eventos «playroom» (entrar) y «juego» (partida) en API/stat (solo se cuentan por día).
@@ -38,6 +40,7 @@
     r.innerHTML = `✓ Juegas como <b>${e(mio)}</b> · ${f.monedas.toLocaleString('es-MX')} monedas <button class="enlace" type="button" id="pr-yo-x">no soy yo</button>`;
     $('pr-yo-x').onclick = () => { localStorage.removeItem('alexnier-fan'); mio = ''; $('pr-yo-q').value = ''; r.textContent = ''; records(); };
     records();
+  if (window.Vincular) Vincular.cambio(() => records());
   }
   $('pr-yo-b').onclick = () => ligar($('pr-yo-q').value);
   $('pr-yo-q').addEventListener('keydown', ev => { if (ev.key === 'Enter') ligar(ev.target.value); });
@@ -50,10 +53,10 @@
       $('pr-recs').innerHTML = Object.entries(NOMBRES).map(([k, n]) => {
         const xs = (r.juegos || {})[k] || [];
         return `<div class="papel ficha"><h3>${e(n)}</h3>${xs.length ? '<ol>' + xs.map(x =>
-          `<li class="${x.nombre.toLowerCase() === mio.toLowerCase() ? 'yo' : ''}">${e(x.nombre)}<span>${x.pts.toLocaleString('es-MX')}</span></li>`).join('') + '</ol>'
+          `<li class="${x.nombre.toLowerCase() === (window.Vincular && Vincular.nombre() || mio).toLowerCase() ? 'yo' : ''}">${e(x.nombre)}<span>${x.pts.toLocaleString('es-MX')}</span></li>`).join('') + '</ol>'
           : '<p>Nadie ha jugado esta semana. El primer récord es tuyo.</p>'}</div>`;
       }).join('');
-      $('pr-rec-n').textContent = `Se reinician cada lunes · máximo ${r.tope || 40} monedas al día sumando los juegos · Lumi los anuncia en el directo.`;
+      $('pr-rec-n').textContent = `Se reinician cada lunes · máximo ${r.tope_vinculado || 300} monedas al día con tu cuenta vinculada (${r.tope || 40} solo con el nombre) · Lumi los anuncia en el directo.`;
     } catch (_) { $('pr-recs').innerHTML = '<p>Los récords no cargaron. Lumi debe estar dormida; intenta más tarde.</p>'; }
   }
   records();
@@ -72,10 +75,11 @@
     jugando = null;
     $('pr-fin').hidden = false; $('pr-fin-t').textContent = `${puntos.toLocaleString('es-MX')} puntos`;
     const p = $('pr-fin-p');
-    if (!mio) { p.textContent = 'Pon tu nombre del chat arriba para que tus partidas den monedas.'; return; }
+    const tok = window.Vincular ? Vincular.token() : '';
+    if (!mio && !tok) { p.textContent = 'Vincula tu cuenta arriba para que tus partidas den monedas.'; return; }
     p.textContent = 'Guardando…';
     try {
-      const r = await post('/juego', { nombre: mio, juego: actual, puntos, segundos: Math.round(segundos * 10) / 10 });
+      const r = await post('/juego', { ...(tok ? { token: tok } : { nombre: mio }), juego: actual, puntos, segundos: Math.round(segundos * 10) / 10 });
       p.textContent = r.monedas ? `+${r.monedas} monedas para el directo (llevas ${r.hoy} de ${r.tope} hoy). Tu récord de la semana: ${r.record}.`
         : r.hoy >= r.tope ? `Ya ganaste las ${r.tope} monedas de hoy. Tu récord de la semana: ${r.record}. Mañana hay más.`
         : `Necesitas más puntos para ganar monedas. Tu récord de la semana: ${r.record}.`;
