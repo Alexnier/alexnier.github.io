@@ -51,9 +51,13 @@
 .holo.rara::after{opacity:.28}.holo.legendaria::after{opacity:.7}
 /* ventana de abrir sobres (display:none con [hidden]: si no, el display:flex/grid de abajo la deja encima de la página) */
 .ct-abrir[hidden],.ct-modal[hidden],.ct-abrir .boton[hidden],.ct-compra .boton[hidden]{display:none!important}
-.ct-abrir{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;
- background:radial-gradient(ellipse at center,#3a1566 0,#12061F 70%);overflow:hidden}
-.ct-abrir::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.25;background:radial-gradient(circle,var(--marca) 34%,transparent 36%) 0 0/18px 18px}
+/* 12 dic 2026 (Vick, en el teléfono: con las 30 del mazo inicial no podía bajar): la ventana se desplaza (overflow-y:auto) y centra
+   con márgenes automáticos (si no cabe, empieza arriba en vez de cortar); el botón (Voltear todas / Guardar) se queda pegado abajo. */
+.ct-abrir{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:18px;padding:20px;
+ background:radial-gradient(ellipse at center,#3a1566 0,#12061F 70%);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.ct-abrir>.ct-escena{margin-top:auto}.ct-abrir::after{content:'';flex:0 0 0;margin-top:auto}.ct-abrir>.boton{position:sticky;bottom:12px;z-index:2;flex:0 0 auto}
+.ct-abrir>.ct-escena,.ct-abrir>.ct-ayuda{flex:0 0 auto}
+.ct-abrir::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.25;background:radial-gradient(circle,var(--marca) 34%,transparent 36%) 0 0/18px 18px}
 .ct-escena{position:relative;width:100%;max-width:980px;min-height:min(70vh,560px);display:grid;place-items:center}
 .ct-ayuda{position:relative;font:400 1.4rem var(--f-titulo);text-transform:uppercase;color:#fff;letter-spacing:.04em;text-shadow:3px 3px 0 var(--tinta)}
 .ct-escena .ct-sobre{width:min(260px,58vw);cursor:pointer;animation:ct-tiembla 1.6s ease-in-out infinite}
@@ -63,7 +67,7 @@
 @keyframes ct-tira{to{transform:translate(120%,-160%) rotate(28deg)}}
 @keyframes ct-rompe{40%{transform:rotate(-4deg) scale(1.06)}100%{transform:rotate(-4deg) translateY(110vh)}}
 .ct-mano{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-.ct-volt{width:min(170px,28vw);aspect-ratio:745/1040;perspective:1000px;cursor:pointer;opacity:0;transform:translateY(60px);
+.ct-volt{width:min(170px,26vw);aspect-ratio:745/1040;perspective:1000px;cursor:pointer;opacity:0;transform:translateY(60px);
  animation:ct-sube .45s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:calc(var(--i)*.12s)}
 @keyframes ct-sube{to{opacity:1;transform:none}}
 .ct-volt .cara{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
