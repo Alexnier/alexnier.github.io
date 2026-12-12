@@ -1,5 +1,11 @@
 [
  {
+  "id": "JopYHEQXKr4",
+  "titulo": "Jefe vencido: La Acólita Leiting",
+  "juego": "Phantom Blade Zero",
+  "fecha": "2026-12-11"
+ },
+ {
   "id": "qPL4JhpMOo0",
   "titulo": "Combates intensos y exploración",
   "juego": "Phantom Blade Zero",
@@ -64,11 +70,5 @@
   "titulo": "EVA-01 y EVA-02, cuerpo a cuerpo",
   "juego": "Neon Genesis Evangelion",
   "fecha": "2026-12-06"
- },
- {
-  "id": "aZeDOrp2zZk",
-  "titulo": "EVA-01 contra el Ángel en Tokio-3",
-  "juego": "Neon Genesis Evangelion",
-  "fecha": "2026-12-05"
  }
 ]
