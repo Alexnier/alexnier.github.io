@@ -189,6 +189,24 @@
    "idioma": "ja",
    "archivo": "canciones/21-cancion.m4a",
    "seg": 210
+  },
+  {
+   "n": 22,
+   "titulo": "新宿の光のダンス",
+   "genero": "Italo disco",
+   "anio": 1984,
+   "idioma": "ja",
+   "archivo": "canciones/22-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 23,
+   "titulo": "朝のスクール・ウェイ",
+   "genero": "Italo disco",
+   "anio": 1986,
+   "idioma": "ja",
+   "archivo": "canciones/23-cancion.m4a",
+   "seg": 210
   }
  ]
 }
