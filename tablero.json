@@ -1,5 +1,5 @@
 {
- "actualizado": 1797044723,
+ "actualizado": 1797046550,
  "mecenas_mes": null,
  "meta_kofi": {
   "texto": "Apoyo al canal de este mes",
@@ -17,32 +17,56 @@
  "canal": {
   "suscriptores": 597,
   "vistas": 115179,
-  "videos": 451,
+  "videos": 452,
   "mensajes_directo": 585,
   "horas_directo": 3.8,
-  "personas_mes": 36
+  "personas_mes": 34
  },
  "mes": "diciembre",
  "rachas": [
+  {
+   "nombre": "MAURICIOFARFANREZA",
+   "racha": 17,
+   "total": 17,
+   "insignia": "Leyenda de la red"
+  },
+  {
+   "nombre": "Caadzy",
+   "racha": 10,
+   "total": 14,
+   "insignia": "Leyenda de la red"
+  },
+  {
+   "nombre": "alcoholizamedia",
+   "racha": 7,
+   "total": 16,
+   "insignia": "Habitante de la 404"
+  },
   {
    "nombre": "FelipeFuentesM",
    "racha": 3,
    "total": 13,
    "insignia": "Señal estable"
+  },
+  {
+   "nombre": "Axes_1138",
+   "racha": 2,
+   "total": 8,
+   "insignia": ""
   }
  ],
  "top_mes": [
   {
    "nombre": "alcoholizamedia",
-   "pts": 668
+   "pts": 672
   },
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 630
+   "pts": 637
   },
   {
    "nombre": "Axes_1138",
-   "pts": 341
+   "pts": 349
   },
   {
    "nombre": "Vick_Aguirre",
