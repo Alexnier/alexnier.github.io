@@ -16,3 +16,11 @@
 .du-mano-ini{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.du-mano-ini img{width:clamp(70px,15vw,100px);border-radius:7px;filter:drop-shadow(3px 3px 0 var(--tinta))}
 .du-cambio .boton{margin:6px 8px 0 0}
 .du-nota{margin-top:10px;color:var(--lav-clara)}
+/* entre fans (12 dic 2026) */
+.du-modo{margin:4px 0 14px}
+.du-modo span:not(:empty){display:inline-block;min-width:20px;margin-left:4px;padding:0 6px;border-radius:999px;background:var(--rec);color:#fff;font-size:.85rem}
+.du-rivales{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto;margin-bottom:12px}
+.du-fila{display:flex;align-items:center;gap:10px;padding:6px 10px;border:3px solid var(--tinta);border-radius:10px;background:#fff;font:700 .85rem var(--f-dato);color:var(--tinta)}
+.du-fila b{flex:1}.du-fila .boton{margin:0}.du-fila i{font-style:normal;font-size:.75rem;color:#3a1566}
+.du-punto{width:10px;height:10px;border-radius:50%;background:#bbb;border:2px solid var(--tinta)}.du-punto.on{background:#3ddc84}
+.du-reloj{font:700 .9rem var(--f-dato);color:#ffd84d}

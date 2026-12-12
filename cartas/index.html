@@ -9,13 +9,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Alexnier">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="cartas/cartas.css?v=5"><script src="comun.js?v=7" defer></script>
+<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="cartas/cartas.css?v=6"><script src="comun.js?v=7" defer></script>
 <script src="vincular.js?v=2"></script>
 <!-- 12 dic 2026 · CARTAS DE LUMICHAN (Alex: «que ya ellos tengan qué hacer con sus monedas… paquetes algo caros… que el abrir
      sobres te salga animaciones, que te puedan salir repetidas, y el álbum»). Diseño del canal (Canal 404). Todo pide la cuenta
      vinculada (vincular.js). Sobres de 1,000 monedas, mazo inicial gratis, álbum de 80, repetidas → chispas → fabricar.
      Quién manda: el bot (integrations/cartas_fans.py: precios, probabilidades, colección); las imágenes y serie-1.json los copia
-     studio/cartas_web.py. Lógica y opciones: cartas/cartas.js (ver su encabezado); «Mi mazo»: cartas/mazo.js. Estilo propio: cartas/cartas.css. -->
+     studio/cartas_web.py. Lógica y opciones: cartas/cartas.js (ver su encabezado); «Mi mazo»: cartas/mazo.js; intercambios: cartas/cambio.js. Estilo propio: cartas/cartas.css. -->
 </head><body data-pagina="cartas"><div class="envoltura"><div class="kana">カード</div>
 <header><a class="logo" href="./"><img src="img/logo.png" alt="ALEXNIER · アレクスニエル · Retro & Modern Gaming"></a>
  <nav id="menu" aria-label="Secciones"><a href="./">Inicio</a><a href="./#directos">Directos</a><a href="./#resumenes">Resúmenes</a><a href="./#tienda">Tienda</a><a href="./#lumi">Lumi</a><a href="playroom/">Playroom</a><a href="./#comunidad">Comunidad</a></nav>
@@ -73,6 +73,25 @@
  </div>
 </section>
 
+<section id="ct-cambio">
+ <h2><span class="cinta osc">Intercambios <small>こうかん</small></span></h2>
+ <p class="nota404" id="cb-sin">Vincula tu cuenta para intercambiar tus cartas repetidas con otros fans.</p>
+ <div id="cb-todo" hidden>
+  <div class="cb-cols">
+   <div class="papel ficha"><h3>Te ofrecen</h3><div id="cb-recibidos"></div><h3 class="cb-h">Tus ofertas</h3><div id="cb-enviados"></div>
+    <h3 class="cb-h">Últimos</h3><div id="cb-recientes"></div></div>
+   <div class="papel ficha"><h3>Ofrecer un cambio</h3>
+    <p class="nota404" id="cb-reglas"></p>
+    <label class="mz-nombre">Con <select id="cb-fan"><option value="">Elige un fan…</option></select></label>
+    <p class="cb-paso"><b>Das</b> (tus repetidas) <span id="cb-doy-n"></span></p><div class="cb-elegir" id="cb-doy"></div>
+    <p class="cb-paso"><b>Pides</b> (sus repetidas) <span id="cb-pido-n"></span></p><div class="cb-elegir" id="cb-pido"><p class="nota404">Elige primero con quién.</p></div>
+    <button class="boton" type="button" id="cb-enviar" disabled>Enviar oferta</button>
+    <p class="nota404" id="cb-msg" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section id="ct-album">
  <h2><span class="cinta osc">Tu álbum <small>アルバム</small></span> <span class="ct-cuenta" id="ct-cuenta"></span></h2>
  <div class="ct-filtros" role="group" aria-label="Filtrar">
@@ -96,5 +115,5 @@
 </div>
 <div class="ct-modal" id="ct-modal" hidden><div class="ct-modal-in"><button class="ct-x" type="button" id="ct-x" aria-label="Cerrar">✕</button>
  <div class="ct-grande" id="ct-grande"></div><div class="ct-info" id="ct-info"></div></div></div>
-<script src="cartas/cartas.js?v=4"></script><script src="cartas/mazo.js?v=2"></script>
+<script src="cartas/cartas.js?v=4"></script><script src="cartas/mazo.js?v=2"></script><script src="cartas/cambio.js?v=1"></script>
 </body></html>

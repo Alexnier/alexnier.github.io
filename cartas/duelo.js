@@ -8,9 +8,13 @@
       → toca a quién (o la carta otra vez y el juego elige el mejor). Otros Recuerdos y Señales se usan al tocarlos otra vez.
       Atacar: toca a tu personaje que brilla; si todavía puedes jugar cartas, la primera vez te avisa que al atacar ya no podrás.
    4. TURNO DE LUMI: el bot manda sus jugadas (pasos) y se enseñan una por una (PASO_MS).
-   Opciones (aquí): API, PASO_MS (1000), OBJETIVO. */
+   5. ENTRE FANS (12 dic 2026, pestaña «Contra un fan»): lista de rivales con mazo válido (GET API/cartas/duelo/rivales; ● = anda
+      en la página), «Retar» con el mazo elegido, retos recibidos (Aceptar con tu mazo elegido / Rechazar) y enviados (Cancelar).
+      En el duelo, la página pregunta cada POLL_MS qué pasó (el registro "log" del bot, cada línea contada desde tu lado) y enseña el
+      reloj del turno (TURNO_SEG en el bot). Al cerrar el final se avisa al bot que ya lo viste. En el menú revisa retos cada MENU_MS.
+   Opciones (aquí): API, PASO_MS (1000), POLL_MS (3000), MENU_MS (10000), OBJETIVO. */
 (() => {
-  const API = 'https://lumichan.tail13f4d9.ts.net/canal/fan', PASO_MS = 1000;
+  const API = 'https://lumichan.tail13f4d9.ts.net/canal/fan', PASO_MS = 1000, POLL_MS = 3000, MENU_MS = 10000;
   // Recuerdos que se le dan a alguien: «yo» = a uno de tus personajes; «rival» = a uno de Lumi (igual que studio/cartas_sim.py _recuerdo)
   const OBJETIVO = { 'control-gris': 'yo', 'gyoza-keiko': 'yo', 'casete-city-pop': 'yo', 'arroz-ciruela': 'yo', 'cafe-en-lata': 'yo',
     'reloj-seiko': 'yo-nuevo', 'pc-koenji': 'rival', 'mascota-virtual': 'rival', 'vhs-yumi': 'rival' };
@@ -22,6 +26,7 @@
   const pedir = (ruta, datos) => fetch(API + ruta, datos ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) } : { cache: 'no-store' })
     .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok || j.error) throw new Error(j.error || 'No se pudo.'); return j; });
   let C = {}, D = null, sel = null, aviso = null, ocupado = false, nivel = 'normal', mazoN = null, record = null;
+  let modo = 'lumi', P = null, retos = { recibidos: [], enviados: [] }, ultimoN = 0, sondeo = 0, menuReloj = 0, enJuego = false;
   const FRASES_INI = ['¡A ver qué traes! No te la voy a dejar fácil.', '¿Listo? Mis Amenazas de la red no tienen piedad.', 'Uy, ese mazo se ve bien… ¡pero yo juego desde 1998!'];
   const FRASES_GANA = ['¡GAME OVER para ti! Otra vez será.', '¡Gané! Las Amenazas de la red siempre regresan.'];
   const FRASES_PIERDE = ['¡No puede ser! Me ganaste… revancha cuando quieras.', '¡GAME OVER para mí! Jugaste muy bien.'];
@@ -29,13 +34,15 @@
 
   /* ── 1. menú ── */
   async function menu() {
+    enJuego = false; clearInterval(sondeo);
     $('du-menu').hidden = false; $('tu-juego').hidden = true;
     const tok = Vincular.token();
     $('du-sin').hidden = !!tok; $('du-ok').hidden = !tok;
     if (!tok) return;
     try {
       const [yo, du] = await Promise.all([pedir('/cartas?token=' + encodeURIComponent(tok)), pedir('/cartas/duelo?token=' + encodeURIComponent(tok))]);
-      record = du.record; D = du.duelo;
+      record = du.record; D = du.duelo; P = du.pvp; retos = du.retos;
+      pintarPvp();
       const ms = yo.mazos || [];
       if (mazoN == null || !ms[mazoN] || !ms[mazoN].valido) { const v = ms.findIndex(m => m && m.valido); mazoN = v < 0 ? null : v; }
       $('du-mazos').innerHTML = ms.map((m, i) => !m ? '' : `<button type="button" data-n="${i}" class="${i === mazoN ? 'activo' : ''}" ${m.valido ? '' : 'disabled'}>
@@ -44,8 +51,8 @@
       $('du-va').disabled = mazoN == null;
       $('du-seguir').hidden = !(D && !D.fin);
       $('du-p1').textContent = record.monedas_premio; $('du-p2').textContent = record.monedas_premio * 2;
-      $('du-record').textContent = `Tu récord contra Lumi: ${record.v} ${record.v === 1 ? 'victoria' : 'victorias'} y ${record.d} ${record.d === 1 ? 'derrota' : 'derrotas'}. Premios hoy: ${record.premios} de ${record.premios_dia}.`;
-      $('du-msg').textContent = mazoN == null ? 'Necesitas un mazo de 30 cartas listo para jugar.' : '';
+      $('du-record').textContent = `Tu récord contra Lumi: ${record.v} ${record.v === 1 ? 'victoria' : 'victorias'} y ${record.d} ${record.d === 1 ? 'derrota' : 'derrotas'}. Premios hoy: ${record.premios} de ${record.premios_dia}. Contra fans: ${record.pv || 0} ganados y ${record.pd || 0} perdidos.`;
+      if (mazoN == null) $('du-msg').textContent = 'Necesitas un mazo de 30 cartas listo para jugar.';
     } catch (err) { $('du-msg').textContent = err.message; }
   }
   $('du-mazos').onclick = ev => { const b = ev.target.closest('[data-n]'); if (!b || b.disabled) return; mazoN = +b.dataset.n; $('du-mazos').querySelectorAll('button').forEach(x => x.classList.toggle('activo', x === b)); $('du-va').disabled = false; };
@@ -60,12 +67,72 @@
     } catch (err) { $('du-msg').textContent = err.message; }
     $('du-va').disabled = false;
   };
-  $('du-seguir').onclick = () => abrir('¡Seguimos donde nos quedamos!');
+  $('du-seguir').onclick = () => { modo = 'lumi'; abrir('¡Seguimos donde nos quedamos!'); };
+
+  /* ── 5. entre fans: menú ── */
+  async function pintarPvp() {
+    $('du-badge').textContent = retos.recibidos.length || '';
+    $('du-pvp-seguir').hidden = !P;
+    if (P) $('du-pvp-seguir').textContent = P.fin ? `Ver el final contra ${P.rival}` : `Continuar mi duelo contra ${P.rival}`;
+    $('du-recibidos').innerHTML = retos.recibidos.map(r => `<div class="du-fila"><b>${e(r.de_nombre)}</b><i>vence en ${r.min} min</i>
+      <button class="boton chico" type="button" data-aceptar="${r.id}">Aceptar con mi mazo</button><button class="boton chico" type="button" data-rechazar="${r.id}">No</button></div>`).join('')
+      || '<p class="nota404">Nadie te ha retado.</p>';
+    $('du-enviados').innerHTML = retos.enviados.map(r => `<div class="du-fila"><b>${e(r.a_nombre)}</b><i>esperando · ${r.min} min</i>
+      <button class="boton chico" type="button" data-rechazar="${r.id}">Cancelar</button></div>`).join('') || '<p class="nota404">—</p>';
+    if (modo !== 'pvp') return;
+    try {
+      const r = await pedir('/cartas/duelo/rivales?token=' + encodeURIComponent(Vincular.token()));
+      $('du-rivales').innerHTML = r.rivales.map(f => `<div class="du-fila"><span class="du-punto ${f.en_linea ? 'on' : ''}" title="${f.en_linea ? 'Anda en la página' : ''}"></span><b>${e(f.nombre)}</b>
+        <i>${f.jugando ? 'en un duelo' : ''}</i><button class="boton chico" type="button" data-retar="${e(f.fan)}" ${f.jugando || retos.enviados.some(x => x.a === f.fan) ? 'disabled' : ''}>Retar</button></div>`).join('')
+        || '<p class="nota404">Todavía no hay otros fans con un mazo listo. ¡Invita a alguien del chat!</p>';
+    } catch (err) { $('du-rivales').textContent = err.message; }
+  }
+  $('du-modo').onclick = ev => {
+    const b = ev.target.closest('[data-m]'); if (!b) return; modo = b.dataset.m;
+    $('du-modo').querySelectorAll('button').forEach(x => x.classList.toggle('activo', x === b));
+    $('du-lumi').hidden = modo !== 'lumi'; $('du-pvp').hidden = modo !== 'pvp'; pintarPvp();
+  };
+  $('du-pvp').onclick = async ev => {
+    const b = ev.target.closest('[data-retar],[data-aceptar],[data-rechazar]'); if (!b) return;
+    if ((b.dataset.retar || b.dataset.aceptar) && mazoN == null) { $('du-msg').textContent = 'Elige arriba un mazo listo para jugar.'; return; }
+    b.disabled = true;
+    try {
+      const r = b.dataset.retar ? await pedir('/cartas/duelo/retar', { token: Vincular.token(), a: b.dataset.retar, mazo: mazoN })
+        : b.dataset.aceptar ? await pedir('/cartas/duelo/aceptar', { token: Vincular.token(), id: b.dataset.aceptar, mazo: mazoN })
+        : await pedir('/cartas/duelo/rechazar', { token: Vincular.token(), id: b.dataset.rechazar });
+      retos = r.retos; P = r.pvp; record = r.record;
+      if (b.dataset.aceptar && P) return abrirPvp();
+      $('du-msg').textContent = b.dataset.retar ? '✓ Reto enviado. Cuando lo acepte, aquí te sale «Continuar mi duelo».' : '';
+    } catch (err) { $('du-msg').textContent = err.message; }
+    pintarPvp();
+  };
+  $('du-pvp-seguir').onclick = () => abrirPvp();
+  function abrirPvp() {
+    modo = 'pvp'; D = P; ultimoN = P.log && P.log.length ? P.log.at(-1).n : 0;
+    abrir(P.fin ? 'Este duelo ya terminó.' : `Duelo contra ${P.rival}. ¡Suerte!`);
+    clearInterval(sondeo); sondeo = setInterval(sondear, POLL_MS);
+    if (P.fin) terminado();
+  }
+  async function sondear() {
+    if (document.hidden || ocupado || modo !== 'pvp' || !enJuego) return;
+    try {
+      const r = await pedir('/cartas/duelo?token=' + encodeURIComponent(Vincular.token()));
+      if (!r.pvp) return;
+      const nuevos = (r.pvp.log || []).filter(x => x.n > ultimoN);
+      if (nuevos.length) { ultimoN = nuevos.at(-1).n; decir(nuevos.map(x => x.textos[r.pvp.lado]).filter(Boolean).join(' ')); }
+      const antes = D; D = r.pvp; if (!(sel != null && antes && antes.turno === 'yo' && D.turno === 'yo')) sel = null;
+      pintar(D);
+      if (D.fin && !(antes && antes.fin)) { clearInterval(sondeo); terminado(); }
+      else if (antes && antes.turno !== 'yo' && D.turno === 'yo' && !D.cambio) decir((nuevos.length ? nuevos.map(x => x.textos[r.pvp.lado]).filter(Boolean).join(' ') + ' ' : '') + '¡Tu turno!');
+    } catch (_) {}
+  }
+  setInterval(() => { if (!enJuego && !document.hidden && Vincular.token() && !$('du-ok').hidden) menu(); }, MENU_MS);
 
   /* ── 2–4. la mesa ── */
   function abrir(frase) {
-    $('du-menu').hidden = true; $('tu-juego').hidden = false; sel = null; aviso = null;
-    $('tu-titulo').textContent = `Duelo · ${D.nivel === 'dificil' ? 'Difícil' : 'Normal'}`;
+    $('du-menu').hidden = true; $('tu-juego').hidden = false; sel = null; aviso = null; enJuego = true;
+    $('tu-titulo').textContent = D.tipo === 'pvp' ? `Duelo · contra ${D.rival}` : `Duelo · ${D.nivel === 'dificil' ? 'Difícil' : 'Normal'}`;
+    document.querySelector('.tu-lado.riv .tu-quien').textContent = D.tipo === 'pvp' ? D.rival : 'Lumi';
     pintar(D); decir(frase);
     window.scrollTo({ top: $('tu-juego').offsetTop - 10, behavior: 'smooth' });
   }
@@ -85,7 +152,8 @@
     $('tu-info-riv').textContent = `Mano ${lu.nmano} · Mazo ${lu.mazo}`;
     $('tu-info-yo').textContent = `Mazo ${yo.mazo} · Papelera ${yo.pap}`;
     $('tu-pilas').innerHTML = mio ? `<b>${yo.pilas}</b> ${yo.pilas === 1 ? 'pila' : 'pilas'}` : '';
-    $('tu-turno').textContent = v.fin ? 'Fin' : v.cambio ? 'Antes de empezar' : mio ? `Tu turno ${yo.turnos}` : 'Turno de Lumi';
+    const rel = v.tiempo != null ? ` · ${Math.floor(v.tiempo / 60)}:${String(v.tiempo % 60).padStart(2, '0')}` : '';
+    $('tu-turno').textContent = v.fin ? 'Fin' : v.cambio ? 'Antes de empezar' : v.esperando ? `Esperando a ${v.rival}` : mio ? `Tu turno ${yo.turnos}${rel}` : `Turno de ${v.tipo === 'pvp' ? v.rival : 'Lumi'}${rel}`;
     $('du-fase').textContent = mio ? (v.fase === 'jugar' ? 'Jugar cartas' : 'Atacar') : '';
     $('tu-pant-riv').innerHTML = lu.pant.map((u, i) => unidadHTML('riv', u, i)).join('');
     $('tu-pant-yo').innerHTML = yo.pant.map((u, i) => unidadHTML('yo', u, i)).join('');
@@ -97,7 +165,7 @@
     // mano inicial
     $('du-cambio').hidden = !v.cambio;
     if (v.cambio) {
-      $('du-cambio-p').textContent = v.primero === 'yo' ? 'Empiezas tú (no robas en tu primer turno).' : 'Empieza Lumi: tú robaste 6 cartas y tendrás 1 pila extra en tu primer turno.';
+      $('du-cambio-p').textContent = v.primero === 'yo' ? 'Empiezas tú (no robas en tu primer turno).' : `Empieza ${v.tipo === 'pvp' ? v.rival : 'Lumi'}: tú robaste 6 cartas y tendrás 1 pila extra en tu primer turno.`;
       $('du-mano-ini').innerHTML = yo.mano.map(id => `<img src="${img(id)}" alt="${e(C[id].nombre)}" title="${e(C[id].nombre)}">`).join('');
     }
     focos(v);
@@ -117,8 +185,15 @@
     if (ocupado) return;
     ocupado = true; sel = null; aviso = null; $('tu-fin').disabled = true;
     try {
-      const r = await pedir('/cartas/duelo/jugar', { token: Vincular.token(), accion });
+      const r = await pedir('/cartas/duelo/jugar', { token: Vincular.token(), accion, pvp: modo === 'pvp' });
       record = r.record;
+      if (modo === 'pvp') {
+        D = r.pvp; ocupado = false;
+        const nuevos = (D.log || []).filter(x => x.n > ultimoN); if (nuevos.length) ultimoN = nuevos.at(-1).n;
+        pintar(D); decir(nuevos.map(x => x.textos[D.lado]).filter(Boolean).join(' ') || (D.esperando ? `Listo. Esperando a que ${D.rival} decida su mano.` : accion.t === 'fin' ? `Turno de ${D.rival}…` : ''));
+        if (D.fin) { clearInterval(sondeo); terminado(); }
+        return;
+      }
       const pasos = r.pasos || [];
       if (pasos.length && pasos[0].vista === null) { decir(pasos[0].texto || '…'); pasos.shift(); }
       for (const p of pasos) { if (p.vista) pintar(p.vista); decir(p.texto); await espera(PASO_MS); }
@@ -129,6 +204,13 @@
   }
   function terminado() {
     const gano = D.ganador === 'yo';
+    if (D.tipo === 'pvp') {
+      const t = gano ? `¡Le ganaste a ${D.rival}!` : D.ganador == null ? 'Empate.' : `${D.rival} ganó esta vez.`;
+      decir(t + (D.motivo ? ' ' + D.motivo : ''));
+      const cerrar = async () => { try { await pedir('/cartas/duelo/rendirse', { token: Vincular.token(), pvp: true }); } catch (_) {} P = null; };
+      return ventana(gano ? '¡Ganaste!' : D.ganador == null ? 'Empate' : 'GAME OVER', t + (D.motivo ? ' ' + D.motivo : '') + ' Cuenta para tu récord contra fans.',
+        [['Volver', async () => { await cerrar(); menu(); }], ['Mis cartas', async () => { await cerrar(); location.href = 'cartas/'; }]]);
+    }
     decir(D.ganador == null ? '¡Empate! Se nos acabó el tiempo.' : gano ? una(FRASES_PIERDE) : una(FRASES_GANA));
     const premio = gano ? (D.premio ? ` Ganaste ${D.premio} monedas del canal.` : ' Ya cobraste los premios de hoy, pero la victoria cuenta para tu récord.') : '';
     ventana(gano ? '¡GAME OVER para Lumi!' : D.ganador == null ? 'Empate' : 'GAME OVER', (gano ? '¡Le ganaste a Lumi!' : D.ganador == null ? 'Nadie ganó.' : 'Lumi ganó esta vez.') + premio,
@@ -144,7 +226,11 @@
   $('du-quedo').onclick = () => mandar({ t: 'mano', cambiar: false });
   $('du-cambiar').onclick = () => mandar({ t: 'mano', cambiar: true });
   $('tu-fin').onclick = () => mandar({ t: 'fin' });
-  $('du-rendir').onclick = async () => { if (!confirm('¿Rendirte? Cuenta como derrota.')) return; try { await pedir('/cartas/duelo/rendirse', { token: Vincular.token() }); } catch (_) {} D = null; menu(); };
+  $('du-rendir').onclick = async () => {
+    if (!confirm('¿Rendirte? Cuenta como derrota.')) return;
+    try { await pedir('/cartas/duelo/rendirse', { token: Vincular.token(), pvp: modo === 'pvp' }); } catch (_) {}
+    if (modo === 'pvp') { P = null; } D = null; menu();
+  };
   $('tu-mano').onclick = ev => {
     const b = ev.target.closest('.tu-m'); if (!b || !D || ocupado) return;
     const m = +b.dataset.m, id = D.yo.mano[m], c = C[id], mio = D.turno === 'yo' && !D.fin;

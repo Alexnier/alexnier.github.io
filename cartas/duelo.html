@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Alexnier">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="cartas/cartas.css?v=3"><link rel="stylesheet" href="cartas/tutorial.css?v=2"><link rel="stylesheet" href="cartas/duelo.css?v=1"><script src="comun.js?v=7" defer></script>
+<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="cartas/cartas.css?v=3"><link rel="stylesheet" href="cartas/tutorial.css?v=2"><link rel="stylesheet" href="cartas/duelo.css?v=2"><script src="comun.js?v=7" defer></script>
 <script src="vincular.js?v=2"></script>
 <!-- 12 dic 2026 · DUELO CONTRA LUMI (Alex: «dale»). Se juega en el bot (integrations/cartas_duelo.py, motor = studio/cartas_sim.py):
      la página solo manda qué quieres hacer. Pide la cuenta vinculada y un mazo válido de «Mi mazo». Lógica y opciones:
@@ -22,16 +22,26 @@
 <section id="du-menu">
  <div class="portada-sec"><span class="cinta osc"><i class="punto"></i>Lumichan Card Game · Duelo</span>
   <h1 class="titulo"><span data-t="DUELO CONTRA">DUELO CONTRA</span><span class="l2" data-t="LUMI">LUMI</span></h1>
-  <p>Elige uno de tus mazos y reta a Lumi. Ella juega con las Amenazas de la red. Si le ganas, te llevas monedas del canal.</p>
+  <p>Elige uno de tus mazos y reta a Lumi (juega con las Amenazas de la red; si le ganas, te llevas monedas del canal) o a otro fan del canal.</p>
   <a class="boton chico" href="cartas/">← Mis cartas y mazos</a> <a class="boton chico" href="cartas/tutorial.html">🎓 Aprende a jugar</a></div>
  <div class="papel ficha du-prep">
   <div id="du-sin" class="nota404">Vincula tu cuenta en <a href="cartas/">Mis cartas</a> y arma un mazo de 30 para jugar.</div>
   <div id="du-ok" hidden>
    <h3>Tu mazo</h3><div class="du-mazos" id="du-mazos"></div>
+   <div class="mz-tabs du-modo" id="du-modo" role="tablist"><button type="button" class="activo" data-m="lumi">Contra Lumi</button><button type="button" data-m="pvp">Contra un fan <span id="du-badge"></span></button></div>
+   <div id="du-lumi">
    <h3>Nivel</h3><div class="du-niveles" id="du-niveles">
     <button type="button" data-n="normal" class="activo"><b>Normal</b><span>Lumi hace la mejor jugada que ve. Premio: <i id="du-p1">25</i> monedas.</span></button>
     <button type="button" data-n="dificil"><b>Difícil</b><span>Lumi piensa varias jugadas adelante. Premio: <i id="du-p2">50</i> monedas.</span></button></div>
    <button class="boton" type="button" id="du-va">¡A jugar!</button> <button class="boton chico" type="button" id="du-seguir" hidden>Continuar mi duelo</button>
+   </div>
+   <div id="du-pvp" hidden>
+    <button class="boton" type="button" id="du-pvp-seguir" hidden>Continuar mi duelo</button>
+    <h3>Te retaron</h3><div id="du-recibidos"></div>
+    <h3>Retar a un fan</h3><p class="nota404">Sale primero quien anda en la página ahorita (●). El reto dura 30 minutos. Cada turno dura 2 minutos; sin premio en monedas, solo para tu récord.</p>
+    <div class="du-rivales" id="du-rivales"></div>
+    <h3>Tus retos</h3><div id="du-enviados"></div>
+   </div>
    <p class="nota404" id="du-msg"></p>
    <p class="nota404" id="du-record"></p>
   </div>
@@ -57,5 +67,5 @@
 <footer><span>© 2026 ALEXNIER · Retro &amp; Modern Gaming</span><span><button class="instalar" type="button" hidden>⬇ Instalar la app</button><a href="patrocinios.html">Patrocinios</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="https://linktr.ee/Alexnier">Contacto</a></span></footer>
 </div>
 <div class="ct-modal" id="tu-ventana" hidden><div class="papel ficha tu-v"><h3 id="tu-v-t"></h3><p id="tu-v-p"></p><div id="tu-v-b"></div></div></div>
-<script src="cartas/duelo.js?v=1"></script>
+<script src="cartas/duelo.js?v=2"></script>
 </body></html>

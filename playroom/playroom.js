@@ -6,6 +6,8 @@
    2. JUEGOS: cada uno es una función (JUEGOS[clave]) que dibuja en #pr-pantalla y al terminar llama fin(puntos, segundos).
       · cartuchos «Lluvia de cartuchos»: canvas 360×480 (dibujado a ×3 para que se vea nítido), DURACION s, VIDAS vidas. Cartucho +10, dorado +40, bicho = −1 vida.
         La velocidad y los bichos suben con el tiempo. Teclado ◀ ▶ / A D, o desliza el dedo / mueve el mouse.
+      · pinball «Pinball del cuarto» (12 dic 2026): mesa original con 3 bolas (PIN). Bumper 50, resortera 10, carril 100, disquete
+        200, L·U·M·I completo +1000 y el multiplicador sube (máx. ×4). Puntos/50 = monedas (la mesa no tiene tope de puntos).
       · memorama «Memorama del 98»: 6 parejas (ICONOS) de cosas del cuarto de Lumi. Puntos = 600 − 4 × segundos − 20 × errores
         (mínimo 0); el tiempo corre desde la primera carta.
    3. PREMIO: al terminar manda {token | nombre, juego, puntos, segundos} a API/juego; el bot decide cuántas monedas (puntos ÷ 25,
@@ -14,12 +16,13 @@
       "max", "pps" y "seg", o rechazará las partidas).
    4. RÉCORDS DE LA SEMANA (#pr-records): API/records (lunes a domingo, hora del Pacífico; los 5 mejores por juego).
    5. MÉTRICAS: eventos «playroom» (entrar) y «juego» (partida) en API/stat (solo se cuentan por día).
-   Opciones (aquí): API, DURACION, VIDAS, ICONOS. Quién manda en las monedas y récords: el bot. */
+   Opciones (aquí): API, DURACION, VIDAS, ICONOS, PIN. Quién manda en las monedas y récords: el bot. */
 (() => {
   const API = 'https://lumichan.tail13f4d9.ts.net/canal/fan', DURACION = 60, VIDAS = 3;
   const $ = id => document.getElementById(id);
   const e = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const NOMBRES = { cartuchos: 'Lluvia de cartuchos', memorama: 'Memorama del 98' };
+  const NOMBRES = { cartuchos: 'Lluvia de cartuchos', memorama: 'Memorama del 98', pinball: 'Pinball del cuarto' };
+  const PIN = { BOLAS: 3, LUMI: 1000, DISQUETE: 200 };   // pinball: bolas, bono L·U·M·I y disquete (el bot: JUEGOS["pinball"])
   let mio = localStorage.getItem('alexnier-fan') || '', fans = null, jugando = null, actual = '';
   const post = (ruta, datos) => fetch(API + ruta, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) })
     .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'No se pudo.'); return j; });
@@ -159,6 +162,172 @@
         requestAnimationFrame(paso);
       }
       function parar() { vivo = false; removeEventListener('keydown', kd); removeEventListener('keyup', ku); }
+      requestAnimationFrame(a => { ult = a; paso(a); });
+      return parar;
+    },
+
+    /* «Pinball del cuarto» (12 dic 2026; Alex: «más juegos como un pinball»). Mesa original del cuarto de Lumi: 3 bumpers (teles CRT),
+       2 resorteras, 4 carriles L·U·M·I arriba (los 4 encendidos = +PIN.LUMI puntos y el multiplicador sube hasta ×4), el disquete
+       de la izquierda (+PIN.DISQUETE). PIN.BOLAS bolas. Física propia: gravedad, choques contra segmentos y círculos en SUB pasos por
+       cuadro; las aletas giran sobre su eje y empujan la bola con su velocidad. Controles: ← / Z aleta izquierda, → / M derecha,
+       Espacio o ↓ lanza; en el celular, toca la mitad izquierda o derecha de la mesa (y cualquier lado para lanzar). */
+    pinball(caja, hud, terminar) {
+      const W = 360, H = 480, Z = 3, SUB = 8, cv = document.createElement('canvas'); cv.width = W * Z; cv.height = H * Z; caja.appendChild(cv);
+      const g = cv.getContext('2d'); g.scale(Z, Z);
+      const C = { noche: css('--noche') || '#0D0716', tinta: css('--tinta') || '#12061F', marca: css('--marca') || '#9B4DE0',
+        lav: css('--lavanda') || '#C46BFF', clara: css('--lav-clara') || '#E7C2FF', papel: css('--papel') || '#FFF3FC', rosa: css('--rec') || '#FF5A8A', oro: '#FFD27A' };
+      const GRAV = 620, R = 7, E = .45, VMAX = 1100;
+      // paredes: [x1, y1, x2, y2, rebote extra]
+      const paredes = [];
+      const P = (a, b, c, d, k = 0, tipo = '') => paredes.push({ a: [a, b], b: [c, d], k, tipo });
+      const arco = []; for (let i = 0; i <= 18; i++) { const t = Math.PI + Math.PI * i / 18; arco.push([180 + 170 * Math.cos(t), 190 + 170 * Math.sin(t)]); }
+      for (let i = 0; i < arco.length - 1; i++) P(...arco[i], ...arco[i + 1]);
+      P(10, 190, 10, 360); P(350, 190, 350, 478);            // costados
+      P(322, 160, 322, 478);                                  // carril del lanzador
+      P(10, 360, 108, 418); P(322, 360, 224, 418);            // embudo hacia las aletas
+      P(48, 300, 74, 362, 260, 'sling'); P(74, 362, 48, 340); // resorteras (la cara de adentro empuja)
+      P(284, 300, 258, 362, 260, 'sling'); P(258, 362, 284, 340);
+      P(12, 200, 12, 250, 120, 'disquete');                   // el disquete del costado
+      const bumpers = [{ x: 122, y: 165, r: 18 }, { x: 238, y: 165, r: 18 }, { x: 180, y: 232, r: 18 }];
+      const carriles = [{ x: 115, l: 'L' }, { x: 155, l: 'U' }, { x: 195, l: 'M' }, { x: 235, l: 'I' }].map(c => ({ ...c, y: 86, on: false }));
+      for (const c of [95, 135, 175, 215, 255]) P(c, 70, c, 100);   // guías entre carriles
+      const aletas = [{ px: 108, py: 418, lado: 1, ang: .5, w: 0, arriba: false }, { px: 224, py: 418, lado: -1, ang: .5, w: 0, arriba: false }];
+      const LARGO = 48, REPOSO = .5, ARRIBA = -.45, VEL_ARRIBA = 22, VEL_ABAJO = 12;
+      let bola = null, bolas = PIN.BOLAS, pts = 0, mult = 1, t = 0, vivo = true, ult = performance.now(), luz = {}, msg = '', msgT = 0, carga = 0, cargando = false;
+      const nueva = () => { bola = { x: 336, y: 455, vx: 0, vy: 0, lanz: true }; };
+      nueva();
+      const puntos = (n, nombre) => { pts += n * mult; if (nombre) { luz[nombre] = .25; } };
+      const aviso = t => { msg = t; msgT = 1.6; };
+      function punta(a) { const ang = a.lado === 1 ? a.ang : Math.PI - a.ang; return [a.px + LARGO * Math.cos(ang), a.py + LARGO * Math.sin(ang)]; }
+      function choqueSeg(ax, ay, bx, by, vsx, vsy, rad, extra) {
+        const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+        let u = ((bola.x - ax) * dx + (bola.y - ay) * dy) / L2; u = Math.max(0, Math.min(1, u));
+        const qx = ax + u * dx, qy = ay + u * dy, ex = bola.x - qx, ey = bola.y - qy, d = Math.hypot(ex, ey);
+        if (d >= R + rad || d === 0) return false;
+        const nx = ex / d, ny = ey / d; bola.x = qx + nx * (R + rad); bola.y = qy + ny * (R + rad);
+        const vs = typeof vsx === 'function' ? vsx(qx, qy) : [vsx, vsy];
+        const rx = bola.vx - vs[0], ry = bola.vy - vs[1], vn = rx * nx + ry * ny;
+        if (vn < 0) { bola.vx = rx - (1 + E) * vn * nx + vs[0] + nx * extra; bola.vy = ry - (1 + E) * vn * ny + vs[1] + ny * extra; return true; }
+        return false;
+      }
+      const kd = ev => {
+        const k = ev.key.toLowerCase();
+        if (k === 'arrowleft' || k === 'z') { aletas[0].arriba = true; ev.preventDefault(); }
+        if (k === 'arrowright' || k === 'm') { aletas[1].arriba = true; ev.preventDefault(); }
+        if (k === ' ' || k === 'arrowdown') { if (bola && bola.lanz) cargando = true; ev.preventDefault(); }
+      };
+      const ku = ev => {
+        const k = ev.key.toLowerCase();
+        if (k === 'arrowleft' || k === 'z') aletas[0].arriba = false;
+        if (k === 'arrowright' || k === 'm') aletas[1].arriba = false;
+        if ((k === ' ' || k === 'arrowdown') && cargando) lanzar();
+      };
+      const toques = new Map();
+      const pd = ev => {
+        ev.preventDefault(); cv.setPointerCapture && cv.setPointerCapture(ev.pointerId);
+        if (bola && bola.lanz) { cargando = true; toques.set(ev.pointerId, 'lanzar'); return; }
+        const r = cv.getBoundingClientRect(), lado = (ev.clientX - r.left) / r.width < .5 ? 0 : 1;
+        aletas[lado].arriba = true; toques.set(ev.pointerId, lado);
+      };
+      const pu = ev => {
+        const v = toques.get(ev.pointerId); toques.delete(ev.pointerId);
+        if (v === 'lanzar') { if (cargando) lanzar(); return; }
+        if (v != null && ![...toques.values()].includes(v)) aletas[v].arriba = false;
+      };
+      function lanzar() { cargando = false; if (!bola || !bola.lanz) return; bola.vy = -(560 + 260 * Math.min(1, carga)) ; bola.lanz = false; carga = 0; }
+      addEventListener('keydown', kd); addEventListener('keyup', ku);
+      cv.addEventListener('pointerdown', pd); cv.addEventListener('pointerup', pu); cv.addEventListener('pointercancel', pu);
+      cv.style.touchAction = 'none';
+
+      function fisica(dt) {
+        for (const a of aletas) {
+          const meta = a.arriba ? ARRIBA : REPOSO, antes = a.ang;
+          a.ang = meta < a.ang ? Math.max(meta, a.ang - VEL_ARRIBA * dt) : Math.min(meta, a.ang + VEL_ABAJO * dt);
+          a.w = (a.ang - antes) / dt;
+        }
+        if (!bola) return;
+        if (bola.lanz) { if (cargando) carga = Math.min(1, carga + dt * 1.2); bola.x = 336; bola.y = 455; return; }
+        bola.vy += GRAV * dt; bola.x += bola.vx * dt; bola.y += bola.vy * dt;
+        for (const p of paredes) if (choqueSeg(p.a[0], p.a[1], p.b[0], p.b[1], 0, 0, 0, p.k)) {
+          if (p.tipo === 'sling') puntos(10, 'sling');
+          if (p.tipo === 'disquete') { puntos(PIN.DISQUETE, 'disquete'); aviso('¡Disquete guardado!'); }
+        }
+        for (const b of bumpers) {
+          const dx = bola.x - b.x, dy = bola.y - b.y, d = Math.hypot(dx, dy);
+          if (d < R + b.r && d > 0) {
+            const nx = dx / d, ny = dy / d; bola.x = b.x + nx * (R + b.r); bola.y = b.y + ny * (R + b.r);
+            const vn = bola.vx * nx + bola.vy * ny;
+            if (vn < 0) { bola.vx -= 2 * vn * nx; bola.vy -= 2 * vn * ny; }
+            bola.vx += nx * 230; bola.vy += ny * 230; puntos(50); b.luz = .2;
+          }
+        }
+        for (const a of aletas) {
+          const [tx, ty] = punta(a), w = a.lado === 1 ? a.w : -a.w;
+          choqueSeg(a.px, a.py, tx, ty, (qx, qy) => [-w * (qy - a.py), w * (qx - a.px)], 0, 5, 0);
+        }
+        for (const c of carriles) if (!c.on && Math.abs(bola.x - c.x) < 14 && Math.abs(bola.y - c.y) < 12) {
+          c.on = true; puntos(100);
+          if (carriles.every(x => x.on)) { puntos(PIN.LUMI); mult = Math.min(4, mult + 1); carriles.forEach(x => { x.on = false; }); aviso(`¡L·U·M·I! ×${mult}`); }
+        }
+        const v = Math.hypot(bola.vx, bola.vy); if (v > VMAX) { bola.vx *= VMAX / v; bola.vy *= VMAX / v; }
+        if (bola.y > H + 20) {
+          bolas--; bola = null;
+          if (bolas > 0) { aviso(`Bola perdida… quedan ${bolas}`); setTimeout(() => { if (vivo) nueva(); }, 900); }
+        }
+      }
+      function dibujar() {
+        g.fillStyle = C.noche; g.fillRect(0, 0, W, H);
+        g.font = '900 56px "Zen Kaku Gothic New",sans-serif'; g.fillStyle = 'rgba(196,107,255,.08)'; g.fillText('ピンボール', 30, 330);
+        // carril del lanzador y resorte
+        g.fillStyle = '#1a0d2e'; g.fillRect(324, 160, 24, 318);
+        g.fillStyle = C.rosa; g.fillRect(328, 462 + carga * 10, 16, 16 - carga * 10);
+        g.lineCap = 'round';
+        for (const p of paredes) {
+          g.strokeStyle = p.tipo === 'sling' ? (luz.sling > 0 ? C.papel : C.rosa) : p.tipo === 'disquete' ? (luz.disquete > 0 ? C.papel : C.oro) : C.lav;
+          g.lineWidth = p.tipo ? 5 : 3; g.beginPath(); g.moveTo(...p.a); g.lineTo(...p.b); g.stroke();
+        }
+        for (const c of carriles) {
+          g.fillStyle = c.on ? C.oro : '#2b1250'; g.strokeStyle = C.tinta; g.lineWidth = 2;
+          g.beginPath(); g.arc(c.x, c.y, 10, 0, 7); g.fill(); g.stroke();
+          g.fillStyle = c.on ? C.tinta : C.clara; g.font = '700 12px "Space Mono",monospace'; g.textAlign = 'center'; g.fillText(c.l, c.x, c.y + 4);
+        }
+        for (const b of bumpers) {   // teles CRT
+          g.fillStyle = C.tinta; g.beginPath(); g.arc(b.x, b.y, b.r + 3, 0, 7); g.fill();
+          g.fillStyle = b.luz > 0 ? C.papel : C.marca; g.beginPath(); g.arc(b.x, b.y, b.r, 0, 7); g.fill();
+          g.fillStyle = b.luz > 0 ? C.marca : '#2b1250'; g.fillRect(b.x - 9, b.y - 7, 18, 14);
+          g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(b.x - 7, b.y - 5, 6, 3);
+        }
+        for (const a of aletas) {
+          const [tx, ty] = punta(a);
+          g.strokeStyle = C.tinta; g.lineWidth = 13; g.beginPath(); g.moveTo(a.px, a.py); g.lineTo(tx, ty); g.stroke();
+          g.strokeStyle = C.rosa; g.lineWidth = 9; g.beginPath(); g.moveTo(a.px, a.py); g.lineTo(tx, ty); g.stroke();
+        }
+        if (bola) {
+          g.fillStyle = C.tinta; g.beginPath(); g.arc(bola.x + 1.5, bola.y + 1.5, R, 0, 7); g.fill();
+          g.fillStyle = '#E6E2EE'; g.beginPath(); g.arc(bola.x, bola.y, R, 0, 7); g.fill();
+          g.fillStyle = '#fff'; g.beginPath(); g.arc(bola.x - 2, bola.y - 2, 2.2, 0, 7); g.fill();
+          if (bola.lanz) { g.fillStyle = C.clara; g.font = '700 10px "Space Mono",monospace'; g.textAlign = 'center'; g.fillText('LANZA', 336, 150); }
+        }
+        if (msgT > 0) {
+          g.globalAlpha = Math.min(1, msgT * 2); g.fillStyle = C.tinta; g.fillRect(60, 280, 240, 34);
+          g.strokeStyle = C.lav; g.lineWidth = 2; g.strokeRect(60, 280, 240, 34);
+          g.fillStyle = C.papel; g.font = '400 20px Anton,Impact,sans-serif'; g.textAlign = 'center'; g.fillText(msg.toUpperCase(), 180, 305); g.globalAlpha = 1;
+        }
+        g.textAlign = 'left';
+      }
+      function paso(ahora) {
+        if (!vivo) return;
+        const dt = Math.min(.033, (ahora - ult) / 1000); ult = ahora; t += dt; msgT = Math.max(0, msgT - dt);
+        for (const k in luz) luz[k] -= dt; for (const b of bumpers) b.luz = (b.luz || 0) - dt;
+        for (let i = 0; i < SUB; i++) fisica(dt / SUB);
+        dibujar();
+        hud(`${'●'.repeat(Math.max(0, bolas))}${'○'.repeat(PIN.BOLAS - Math.max(0, bolas))} · ${pts} pts · ×${mult}`);
+        if (bolas <= 0) { parar(); terminar(pts, t); return; }
+        requestAnimationFrame(paso);
+      }
+      function parar() {
+        vivo = false; removeEventListener('keydown', kd); removeEventListener('keyup', ku);
+      }
       requestAnimationFrame(a => { ult = a; paso(a); });
       return parar;
     },
