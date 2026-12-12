@@ -1,6 +1,9 @@
 {
- "actualizado": 1797050209,
- "mecenas_mes": null,
+ "actualizado": 1797052009,
+ "mecenas_mes": {
+  "nombre": "MAURICIOFARFANREZA",
+  "monedas": 600
+ },
  "meta_kofi": {
   "texto": "Apoyo al canal de este mes",
   "monto": 30,
@@ -58,11 +61,11 @@
  "top_mes": [
   {
    "nombre": "alcoholizamedia",
-   "pts": 701
+   "pts": 720
   },
   {
-   "nombre": "mauriciofarfanreza",
-   "pts": 660
+   "nombre": "MAURICIOFARFANREZA",
+   "pts": 662
   },
   {
    "nombre": "Axes_1138",
