@@ -387,6 +387,150 @@
    "idioma": "ja",
    "archivo": "canciones/43-cancion.m4a",
    "seg": 210
+  },
+  {
+   "n": 44,
+   "titulo": "遠い街の筆跡",
+   "genero": "RPG de Super Famicom",
+   "anio": 1996,
+   "idioma": "ja",
+   "archivo": "canciones/44-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 45,
+   "titulo": "琥珀色のステップ",
+   "genero": "New jack swing y R&B",
+   "anio": 1990,
+   "idioma": "ja",
+   "archivo": "canciones/45-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 46,
+   "titulo": "初詣の鼓動",
+   "genero": "New jack swing y R&B",
+   "anio": 1992,
+   "idioma": "ja",
+   "archivo": "canciones/46-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 47,
+   "titulo": "数式のグルーヴ",
+   "genero": "New jack swing y R&B",
+   "anio": 1993,
+   "idioma": "ja",
+   "archivo": "canciones/47-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 48,
+   "titulo": "キッチンの小さな魔法",
+   "genero": "New jack swing y R&B",
+   "anio": 1995,
+   "idioma": "ja",
+   "archivo": "canciones/48-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 49,
+   "titulo": "夢の迷宮地図",
+   "genero": "Eurodance",
+   "anio": 1992,
+   "idioma": "ja",
+   "archivo": "canciones/49-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 50,
+   "titulo": "夢のゲーム・マスター",
+   "genero": "Eurodance",
+   "anio": 1993,
+   "idioma": "ja",
+   "archivo": "canciones/50-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 51,
+   "titulo": "星の続きのセーブ",
+   "genero": "Eurodance",
+   "anio": 1995,
+   "idioma": "ja",
+   "archivo": "canciones/51-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 52,
+   "titulo": "カートリッジの魔法",
+   "genero": "Eurodance",
+   "anio": 1996,
+   "idioma": "ja",
+   "archivo": "canciones/52-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 53,
+   "titulo": "碧い夜のララバイ",
+   "genero": "Shibuya-kei",
+   "anio": 1993,
+   "idioma": "ja",
+   "archivo": "canciones/53-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 54,
+   "titulo": "水玉の雨のワルツ",
+   "genero": "Shibuya-kei",
+   "anio": 1994,
+   "idioma": "ja",
+   "archivo": "canciones/54-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 55,
+   "titulo": "秘密のルーム・ステップ",
+   "genero": "Shibuya-kei",
+   "anio": 1996,
+   "idioma": "ja",
+   "archivo": "canciones/55-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 56,
+   "titulo": "サンセット・レール・ダイアリー",
+   "genero": "Shibuya-kei",
+   "anio": 1997,
+   "idioma": "ja",
+   "archivo": "canciones/56-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 57,
+   "titulo": "ドットの魔法",
+   "genero": "J-pop dance 90s",
+   "anio": 1994,
+   "idioma": "ja",
+   "archivo": "canciones/57-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 58,
+   "titulo": "窓越しの街灯り",
+   "genero": "J-pop dance 90s",
+   "anio": 1995,
+   "idioma": "ja",
+   "archivo": "canciones/58-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 59,
+   "titulo": "春色のメロディ",
+   "genero": "J-pop dance 90s",
+   "anio": 1997,
+   "idioma": "ja",
+   "archivo": "canciones/59-cancion.m4a",
+   "seg": 210
   }
  ]
 }
