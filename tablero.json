@@ -1,7 +1,7 @@
 {
- "actualizado": 1797057469,
+ "actualizado": 1797059376,
  "mecenas_mes": {
-  "nombre": "alcoholizamedia",
+  "nombre": "MAURICIOFARFANREZA",
   "monedas": 1600
  },
  "meta_kofi": {
@@ -46,6 +46,12 @@
    "insignia": "Habitante de la 404"
   },
   {
+   "nombre": "Vick_Aguirre",
+   "racha": 3,
+   "total": 13,
+   "insignia": "Señal estable"
+  },
+  {
    "nombre": "FelipeFuentesM",
    "racha": 3,
    "total": 13,
@@ -73,19 +79,19 @@
  "top_mes": [
   {
    "nombre": "alcoholizamedia",
-   "pts": 760
+   "pts": 771
   },
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 700
+   "pts": 716
   },
   {
    "nombre": "Axes_1138",
-   "pts": 360
+   "pts": 370
   },
   {
    "nombre": "Vick_Aguirre",
-   "pts": 218
+   "pts": 235
   },
   {
    "nombre": "MorgilCharlotte",
