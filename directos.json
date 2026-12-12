@@ -1,11 +1,19 @@
 [
  {
+  "id": "_HhtS7j0sCQ",
+  "titulo": "Dragon Quest VIII | Un Reino en RUINAS 🕯️",
+  "juego": "Dragon Quest VIII",
+  "gancho": "Un Reino en RUINAS 🕯️",
+  "fecha": "2026-12-12",
+  "vistas": 0
+ },
+ {
   "id": "ZbjFk1z1ZR4",
   "titulo": "Phantom Blade Zero | Este Duelo Nos Pone Al LÍMITE 🔥",
   "juego": "Phantom Blade Zero",
   "gancho": "Este Duelo Nos Pone Al LÍMITE 🔥",
   "fecha": "2026-12-12",
-  "vistas": 3
+  "vistas": 143
  },
  {
   "id": "cvI8AdtzX5I",
@@ -21,7 +29,7 @@
   "juego": "Phantom Blade Zero",
   "gancho": "Tras La Danza QUEDA Tensión ⚔️",
   "fecha": "2026-12-09",
-  "vistas": 130
+  "vistas": 133
  },
  {
   "id": "jmvDDooJNWQ",
@@ -29,7 +37,7 @@
   "juego": "The Grinch",
   "gancho": "Whoville NUNCA Olvidará Esto 🎁",
   "fecha": "2026-12-06",
-  "vistas": 152
+  "vistas": 156
  },
  {
   "id": "5ANqxo8ycJc",
@@ -110,13 +118,5 @@
   "gancho": "Decidimos el DESTINO 🌌",
   "fecha": "2026-11-21",
   "vistas": 77
- },
- {
-  "id": "Xv3I3euft50",
-  "titulo": "Final Fantasy VII Rebirth | A un Paso del FINAL 🌌",
-  "juego": "Final Fantasy VII Rebirth",
-  "gancho": "A un Paso del FINAL 🌌",
-  "fecha": "2026-11-20",
-  "vistas": 145
  }
 ]
