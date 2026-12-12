@@ -1,0 +1,14 @@
+{
+ "nombre": "Radio Lumi 77–98",
+ "canciones": [
+  {
+   "n": 1,
+   "titulo": "黄金の夏、東京の風",
+   "genero": "Disco",
+   "anio": 1977,
+   "idioma": "ja",
+   "archivo": "canciones/01-cancion.m4a",
+   "seg": 210
+  }
+ ]
+}
