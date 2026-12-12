@@ -13,6 +13,7 @@
       (+chispas)» y «Fabricar (−chispas)».
    5. REGALO: si el bot dice «gratis» > 0 (ganaste la partida de práctica de cartas/tutorial.html), el botón dice «Abrir sobre
       GRATIS» y ese sobre no cobra.
+   6. window.Cartas: lo comparte con cartas/mazo.js (la pestaña «Mi mazo»): yo(), cat(), porId(id), cambio(fn), poner(estado), pedir, img.
    Opciones (aquí): API, SERIE. */
 (() => {
   const API = 'https://lumichan.tail13f4d9.ts.net/canal/fan', SERIE = 'serie-1';
@@ -54,7 +55,11 @@
       : yo.monedas < yo.precio ? `Te faltan ${num(yo.precio - yo.monedas)} monedas para el siguiente sobre.` : `Llevas ${yo.sobres} ${yo.sobres === 1 ? 'sobre abierto' : 'sobres abiertos'}.`;
     if (yo) $('ct-tabla').innerHTML = Object.keys(RAREZA).map(r => `<tr><td>${RAREZA[r]}</td><td>+${yo.chispas_da[r]}</td><td>${yo.chispas_cuesta[r]}</td></tr>`).join('');
     album();
+    oyentes.forEach(f => f());
   }
+  // para cartas/mazo.js («Mi mazo»): leer y cambiar el estado sin pedirlo otra vez
+  const oyentes = [];
+  window.Cartas = { yo: () => yo, cat: () => cat, porId: id => porId[id], cambio: f => oyentes.push(f), poner: r => { yo = r; pintarTodo(); }, pedir, img };
 
   /* ── 4. álbum ── */
   function album() {
