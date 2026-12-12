@@ -1,5 +1,11 @@
 [
  {
+  "id": "IlO2Q_Clzg4",
+  "titulo": "Escena inicial en la cima del Monte Crumpit",
+  "juego": "The Grinch",
+  "fecha": "2026-12-12"
+ },
+ {
   "id": "JopYHEQXKr4",
   "titulo": "Jefe vencido: La Acólita Leiting",
   "juego": "Phantom Blade Zero",
@@ -62,12 +68,6 @@
  {
   "id": "WrafP8sIr3c",
   "titulo": "EVA-02 contra los EVA de serie",
-  "juego": "Neon Genesis Evangelion",
-  "fecha": "2026-12-06"
- },
- {
-  "id": "vGfe2NHFcY4",
-  "titulo": "EVA-01 y EVA-02, cuerpo a cuerpo",
   "juego": "Neon Genesis Evangelion",
   "fecha": "2026-12-06"
  }
