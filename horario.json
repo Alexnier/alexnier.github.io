@@ -29,7 +29,7 @@
    "hoy": false,
    "tipo": "amigo",
    "texto": "Floppy MX",
-   "nota": "Canal amigo",
+   "nota": "CANAL AMIGO",
    "enlace": "https://www.youtube.com/@Floppy_geek"
   },
   {
@@ -47,12 +47,10 @@
    "dia": "MIÉ",
    "fecha": "16/12",
    "hoy": false,
-   "tipo": "directo",
-   "texto": "Directo",
-   "hora": "18:00",
-   "hora_txt": "6:00 PM",
-   "cambiada": false,
-   "juego": "Dragon Quest VIII"
+   "tipo": "amigo",
+   "texto": "Game Effect",
+   "nota": "Parasite Eve · 5:00 PM (7:00 PM CDMX)",
+   "enlace": "https://www.youtube.com/@GameEffectMX"
   },
   {
    "dia": "JUE",
