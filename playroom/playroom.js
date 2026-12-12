@@ -4,24 +4,31 @@
       el token y el tope es de 300 monedas al día. Si no, el NOMBRE de siempre (el de la Habitación 404, localStorage «alexnier-fan»;
       solo vale si existe en fans.json) con tope de 40, porque cualquiera puede escribir un nombre. Sin ninguno se juega sin monedas.
    2. JUEGOS: cada uno es una función (JUEGOS[clave]) que dibuja en #pr-pantalla y al terminar llama fin(puntos, segundos).
-      · cartuchos «Lluvia de cartuchos»: canvas 360×480 (dibujado a ×3 para que se vea nítido), DURACION s, VIDAS vidas. Cartucho +10, dorado +40, bicho = −1 vida.
-        La velocidad y los bichos suben con el tiempo. Teclado ◀ ▶ / A D, o desliza el dedo / mueve el mouse.
+      12 dic 2026 (Alex: «que no tengan límite de tiempo hasta que pierdas, para que luchen por el highscore»): ningún juego
+      termina por tiempo; todos se ponen más difíciles mientras aguantes.
+      · cartuchos «Lluvia de cartuchos»: canvas 360×480 (dibujado a ×3 para que se vea nítido), VIDAS vidas, sin fin. Cartucho +10,
+        dorado +40, bicho = −1 vida. La velocidad y los bichos suben con el tiempo (RAMPA s hasta la velocidad «normal» y después
+        siguen subiendo poco a poco). Teclado ◀ ▶ / A D, o desliza el dedo / mueve el mouse.
       · pinball «Pinball del cuarto» (12 dic 2026): mesa original con 3 bolas (PIN). Bumper 50, resortera 10, carril 100, disquete
         200, L·U·M·I completo +1000 y el multiplicador sube (máx. ×4). Puntos/50 = monedas (la mesa no tiene tope de puntos).
-      · memorama «Memorama del 98»: 6 parejas (ICONOS) de cosas del cuarto de Lumi. Puntos = 600 − 4 × segundos − 20 × errores
-        (mínimo 0); el tiempo corre desde la primera carta.
+      · memorama «Memorama del 98»: rondas sin fin de 6 parejas (ICONOS). Cada ronda tiene MEMO.SEG0 s (MEMO.MENOS menos en cada
+        ronda, mínimo MEMO.SEG_MIN); si se acaba el tiempo, pierdes. Pareja = MEMO.PAREJA × ronda; ronda limpia = MEMO.BONO × los
+        segundos que sobraron.
+      · paquete, popups y defensa: playroom/flash.js (12 dic 2026; ver su encabezado), se suman aquí desde window.PR_EXTRA.
    3. PREMIO: al terminar manda {token | nombre, juego, puntos, segundos} a API/juego; el bot decide cuántas monedas (puntos ÷ 25,
       tope diario de 300 vinculado o 40 solo con nombre, sumando los juegos: integrations/canal_fans.py → JUEGOS, JUEGO_TOPE,
       JUEGO_TOPE_VINCULADO; si cambias puntos aquí, cambia allá
       "max", "pps" y "seg", o rechazará las partidas).
    4. RÉCORDS DE LA SEMANA (#pr-records): API/records (lunes a domingo, hora del Pacífico; los 5 mejores por juego).
    5. MÉTRICAS: eventos «playroom» (entrar) y «juego» (partida) en API/stat (solo se cuentan por día).
-   Opciones (aquí): API, DURACION, VIDAS, ICONOS, PIN. Quién manda en las monedas y récords: el bot. */
+   Opciones (aquí): API, RAMPA, VIDAS, ICONOS, PIN, MEMO. Quién manda en las monedas y récords: el bot. */
 (() => {
-  const API = 'https://lumichan.tail13f4d9.ts.net/canal/fan', DURACION = 60, VIDAS = 3;
+  const API = 'https://lumichan.tail13f4d9.ts.net/canal/fan', RAMPA = 60, VIDAS = 3;
+  const MEMO = { SEG0: 40, MENOS: 3, SEG_MIN: 14, PAREJA: 20, BONO: 5 };
   const $ = id => document.getElementById(id);
   const e = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const NOMBRES = { cartuchos: 'Lluvia de cartuchos', memorama: 'Memorama del 98', pinball: 'Pinball del cuarto' };
+  const NOMBRES = { paquete: 'Paquete de datos', popups: 'Revienta los pop-ups', defensa: 'Defiende el cuarto',
+    cartuchos: 'Lluvia de cartuchos', memorama: 'Memorama del 98', pinball: 'Pinball del cuarto' };
   const PIN = { BOLAS: 3, LUMI: 1000, DISQUETE: 200 };   // pinball: bolas, bono L·U·M·I y disquete (el bot: JUEGOS["pinball"])
   let mio = localStorage.getItem('alexnier-fan') || '', fans = null, jugando = null, actual = '';
   const post = (ruta, datos) => fetch(API + ruta, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) })
@@ -59,6 +66,11 @@
           `<li class="${x.nombre.toLowerCase() === (window.Vincular && Vincular.nombre() || mio).toLowerCase() ? 'yo' : ''}">${e(x.nombre)}<span>${x.pts.toLocaleString('es-MX')}</span></li>`).join('') + '</ol>'
           : '<p>Nadie ha jugado esta semana. El primer récord es tuyo.</p>'}</div>`;
       }).join('');
+      // 12 dic 2026: marquesina con el líder de cada juego y el récord en cada tarjeta
+      const lideres = Object.entries(NOMBRES).map(([k, n]) => { const x = ((r.juegos || {})[k] || [])[0]; return x ? `★ ${n}: ${x.nombre} · ${x.pts.toLocaleString('es-MX')}` : `★ ${n}: ¡nadie todavía!`; });
+      $('pr-marq').innerHTML = [0, 1].map(() => `<span>${e(lideres.join('   '))}   </span>`).join('');
+      document.querySelectorAll('[data-rec]').forEach(el => { const x = ((r.juegos || {})[el.dataset.rec] || [])[0];
+        el.textContent = x ? `Récord: ${x.nombre} · ${x.pts.toLocaleString('es-MX')}` : 'Récord: ¡el primero es tuyo!'; });
       $('pr-rec-n').textContent = `Se reinician cada lunes · máximo ${r.tope_vinculado || 300} monedas al día con tu cuenta vinculada (${r.tope || 40} solo con el nombre) · Lumi los anuncia en el directo.`;
     } catch (_) { $('pr-recs').innerHTML = '<p>Los récords no cargaron. Lumi debe estar dormida; intenta más tarde.</p>'; }
   }
@@ -95,7 +107,8 @@
 
   /* ── juegos ── */
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const JUEGOS = {
+  const JUEGOS = window.PR_EXTRA ? { ...window.PR_EXTRA } : {};
+  Object.assign(JUEGOS, {
     cartuchos(caja, hud, terminar) {
       const W = 360, H = 480, Z = 3, cv = document.createElement('canvas'); cv.width = W * Z; cv.height = H * Z; caja.appendChild(cv);
       const g = cv.getContext('2d'); g.scale(Z, Z); g.imageSmoothingQuality = 'high'; const lumi = new Image(); lumi.src = 'img/chibi-gameboy-2.webp';
@@ -137,16 +150,16 @@
       function paso(ahora) {
         if (!vivo) return;
         const dt = Math.min(.05, (ahora - ult) / 1000); ult = ahora; t += dt; golpe = Math.max(0, golpe - dt);
-        const avance = Math.min(1, t / DURACION), vel = 130 + 150 * avance;
+        const avance = Math.min(1, t / RAMPA) + Math.max(0, t - RAMPA) / (RAMPA * 4), vel = 130 + 150 * avance;
         if (teclas.arrowleft || teclas.a) meta = x - 400 * dt;
         if (teclas.arrowright || teclas.d) meta = x + 400 * dt;
         meta = Math.max(26, Math.min(W - 26, meta)); x += (meta - x) * Math.min(1, dt * 14);
         prox -= dt;
         if (prox <= 0) {
-          const r = Math.random(), pb = .16 + .16 * avance;
+          const r = Math.random(), pb = Math.min(.5, .16 + .16 * avance);
           cosas.push({ x: 22 + Math.random() * (W - 44), y: -20, tipo: r < pb ? 'bicho' : r < pb + .07 ? 'oro' : 'cart',
             et: ETIQUETAS[Math.floor(Math.random() * ETIQUETAS.length)], v: vel * (.85 + Math.random() * .3) });
-          prox = .75 - .35 * avance;
+          prox = Math.max(.28, .75 - .35 * avance);
         }
         for (const c of cosas) c.y += c.v * dt;
         cosas = cosas.filter(c => {
@@ -157,8 +170,8 @@
           return c.y < H + 30;
         });
         dibujar();
-        hud(`${'♥'.repeat(Math.max(0, vidas))}${'♡'.repeat(VIDAS - Math.max(0, vidas))} · ${pts} pts · ${Math.max(0, Math.ceil(DURACION - t))} s`);
-        if (vidas <= 0 || t >= DURACION) { parar(); terminar(pts, t); return; }
+        hud(`${'♥'.repeat(Math.max(0, vidas))}${'♡'.repeat(VIDAS - Math.max(0, vidas))} · ${pts} pts · ${Math.floor(t)} s`);
+        if (vidas <= 0) { parar(); terminar(pts, t); return; }
         requestAnimationFrame(paso);
       }
       function parar() { vivo = false; removeEventListener('keydown', kd); removeEventListener('keyup', ku); }
@@ -333,36 +346,44 @@
     },
 
     memorama(caja, hud, terminar) {
-      const caras = [...ICONOS.keys(), ...ICONOS.keys()].sort(() => Math.random() - .5);
       const red = document.createElement('div'); red.className = 'pr-memo'; caja.appendChild(red);
-      let abiertas = [], ok = 0, errores = 0, ini = 0, vivo = true, reloj = 0;
-      const pinta = () => hud(`${ok}/6 parejas · ${errores} errores · ${ini ? Math.floor((performance.now() - ini) / 1000) : 0} s`);
-      caras.forEach(i => {
-        const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Carta');
-        b.innerHTML = ICONOS.get(i); b.dataset.i = i; red.appendChild(b);
-        b.onclick = () => {
-          if (!vivo || b.classList.contains('ver') || b.classList.contains('ok') || abiertas.length === 2) return;
-          if (!ini) { ini = performance.now(); reloj = setInterval(pinta, 250); }
-          b.classList.add('ver'); abiertas.push(b);
-          if (abiertas.length < 2) return;
-          const [a, c] = abiertas;
-          if (a.dataset.i === c.dataset.i) {
-            a.classList.replace('ver', 'ok'); c.classList.replace('ver', 'ok'); abiertas = []; ok++; pinta();
-            if (ok === 6) {
-              const seg = (performance.now() - ini) / 1000; parar();
-              terminar(Math.max(0, Math.round(600 - 4 * seg - 20 * errores)), seg);
+      const barra = document.createElement('div'); barra.className = 'pr-memo-t'; caja.appendChild(barra);
+      let ronda = 0, abiertas = [], ok = 0, pts = 0, vivo = true, reloj = 0, limite = 0, resta = 0, ini = performance.now(), corre = false;
+      const pinta = () => { hud(`Ronda ${ronda} · ${ok}/6 · ${pts.toLocaleString('es-MX')} pts · ${Math.ceil(resta)} s`); barra.style.setProperty('--p', Math.max(0, resta / limite)); };
+      function nueva() {
+        ronda++; ok = 0; abiertas = []; limite = Math.max(MEMO.SEG_MIN, MEMO.SEG0 - MEMO.MENOS * (ronda - 1)); resta = limite; corre = false;
+        red.innerHTML = '';
+        [...ICONOS.keys(), ...ICONOS.keys()].sort(() => Math.random() - .5).forEach(i => {
+          const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Carta');
+          b.innerHTML = ICONOS.get(i); b.dataset.i = i; red.appendChild(b);
+          b.onclick = () => {
+            if (!vivo || b.classList.contains('ver') || b.classList.contains('ok') || abiertas.length === 2) return;
+            corre = true; b.classList.add('ver'); abiertas.push(b);
+            if (abiertas.length < 2) return;
+            const [a, c] = abiertas;
+            if (a.dataset.i === c.dataset.i) {
+              a.classList.replace('ver', 'ok'); c.classList.replace('ver', 'ok'); abiertas = []; ok++; pts += MEMO.PAREJA * ronda; pinta();
+              if (ok === 6) { pts += Math.round(MEMO.BONO * resta); corre = false; setTimeout(() => vivo && nueva(), 600); }
+            } else {
+              a.classList.add('mal'); c.classList.add('mal');
+              setTimeout(() => { a.classList.remove('ver', 'mal'); c.classList.remove('ver', 'mal'); abiertas = []; }, 650);
             }
-          } else {
-            errores++; pinta(); a.classList.add('mal'); c.classList.add('mal');
-            setTimeout(() => { a.classList.remove('ver', 'mal'); c.classList.remove('ver', 'mal'); abiertas = []; }, 700);
-          }
-        };
-      });
-      pinta();
+          };
+        });
+        pinta();
+      }
+      let ult = performance.now();
+      reloj = setInterval(() => {
+        const ahora = performance.now(), dt = (ahora - ult) / 1000; ult = ahora;
+        if (!vivo || !corre) return;
+        resta -= dt; pinta();
+        if (resta <= 0) { parar(); terminar(pts, (ahora - ini) / 1000); }
+      }, 100);
+      nueva();
       function parar() { vivo = false; clearInterval(reloj); }
       return parar;
     }
-  };
+  });
 
   /* Cosas del cuarto de Lumi (1998): dibujos propios en SVG, con los colores del canal. */
   const s = c => `<svg viewBox="0 0 64 64" aria-hidden="true">${c}</svg>`;

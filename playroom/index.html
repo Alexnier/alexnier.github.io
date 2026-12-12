@@ -9,21 +9,26 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Alexnier">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="playroom/playroom.css?v=1"><script src="comun.js?v=7" defer></script><script src="vincular.js?v=2"></script>
+<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="playroom/playroom.css?v=2"><script src="comun.js?v=7" defer></script><script src="vincular.js?v=2"></script>
 <!-- 11 dic 2026 · LUMI'S PLAYROOM (idea de Alex: «un lumi's playroom, con juegos de video juegos de ella como los viejos juegos flash
      de la época»). Minijuegos ORIGINALES con el diseño del canal (Canal 404). Se juega con el nombre del chat (localStorage
      «alexnier-fan», el mismo de la Habitación 404 y «Busca tus datos») y cada partida da monedas de verdad del directo, con tope
      diario (lo decide el bot: integrations/canal_fans.py → JUEGOS y JUEGO_TOPE). 12 dic 2026: «Tu cuenta» arriba vincula el
      navegador con YouTube/Twitch (vincular.js; tope de 300 monedas vinculado, 40 solo con el nombre). Récords de la semana abajo. Lógica y opciones:
-     playroom/playroom.js (ver su encabezado). Estilo propio: playroom/playroom.css. -->
+     playroom/playroom.js (ver su encabezado); 12 dic 2026: tres juegos «de la época Flash» en playroom/flash.js y todos sin
+     límite de tiempo (hasta que pierdes). Portada con Lumi, marquesina con el líder de cada juego y «Récord» en cada tarjeta
+     (los llena records() de playroom.js). Estilo propio: playroom/playroom.css. -->
 </head><body data-pagina="playroom"><div class="envoltura"><div class="kana">あそびば</div>
 <header><a class="logo" href="./"><img src="img/logo.png" alt="ALEXNIER · アレクスニエル · Retro & Modern Gaming"></a>
  <nav id="menu" aria-label="Secciones"><a href="./">Inicio</a><a href="./#directos">Directos</a><a href="./#resumenes">Resúmenes</a><a href="./#tienda">Tienda</a><a href="./#lumi">Lumi</a><a href="./#resenas">Reseñas</a><a href="./#comunidad">Comunidad</a></nav>
  <span class="rec"><i class="punto"></i>REC <b>CH-404</b></span>
 </header>
-<div class="portada-sec"><span class="cinta osc"><i class="punto"></i>Cuarto de juegos</span>
+<div class="portada-sec pr-hero"><div class="pr-hero-t"><span class="cinta osc"><i class="punto"></i>Cuarto de juegos</span>
  <h1 class="titulo"><span data-t="LUMI'S">LUMI'S</span><span class="l2" data-t="PLAYROOM">PLAYROOM</span></h1>
- <p>Los minijuegos que Lumi tenía en su compu del 98. Juega con tu nombre del chat y gana monedas de verdad para canjear en el directo.</p></div>
+ <p>Los minijuegos que Lumi tenía en su compu del 98. Ninguno se acaba por tiempo: juegas hasta perder, peleas el récord de la semana y ganas monedas de verdad para canjear en el directo.</p>
+ <div class="pr-chips"><span>6 juegos</span><span>Sin límite de tiempo</span><span>Récords cada semana</span></div></div>
+ <img class="pr-hero-lumi" src="img/chibi-gameboy-2.webp" alt="Lumi jugando con su Game Boy" width="300" height="300"></div>
+<div class="pr-marquesina" aria-label="Récords de la semana"><div class="pr-marq-in" id="pr-marq"><span>★ RÉCORDS DE LA SEMANA ★ ¿Quién le gana a Lumi? ★</span></div></div>
 
 <section id="pr-yo">
  <div class="papel ficha pr-yo"><h3>Tu cuenta</h3>
@@ -37,12 +42,18 @@
 <section id="pr-juegos">
  <h2><span class="cinta osc">Elige un juego <small>ゲーム</small></span></h2>
  <div class="pr-menu">
-  <button class="papel pr-carta" type="button" data-juego="cartuchos"><span class="pr-num">01</span><b>Lluvia de cartuchos</b>
-   <span>Atrapa los cartuchos que caen del estante. Los dorados valen más. Si atrapas un bicho, pierdes una vida.</span><i>60 s · ◀ ▶ o desliza</i></button>
-  <button class="papel pr-carta" type="button" data-juego="memorama"><span class="pr-num">02</span><b>Memorama del 98</b>
-   <span>Encuentra las parejas de las cosas del cuarto de Lumi. Entre más rápido y con menos errores, más puntos.</span><i>6 parejas · toca las cartas</i></button>
-  <button class="papel pr-carta" type="button" data-juego="pinball"><span class="pr-num">03</span><b>Pinball del cuarto</b>
-   <span>Las teles del cuarto de Lumi son bumpers. Enciende L·U·M·I para multiplicar tus puntos y pega en el disquete.</span><i>3 bolas · ← → o toca cada lado</i></button>
+  <button class="papel pr-carta" type="button" data-juego="paquete"><span class="pr-portada pr-p-paquete" aria-hidden="true"></span><span class="pr-nuevo">Nuevo</span><span class="pr-num">01</span><b>Paquete de datos</b>
+   <span>Mantén presionado para subir y suelta para bajar. Lleva el paquete por la línea telefónica sin chocar con la estática.</span><i>Un botón · mantén presionado</i><em class="pr-mejor" data-rec="paquete">Récord: —</em></button>
+  <button class="papel pr-carta" type="button" data-juego="popups"><span class="pr-portada pr-p-popups" aria-hidden="true"></span><span class="pr-nuevo">Nuevo</span><span class="pr-num">02</span><b>Revienta los pop-ups</b>
+   <span>Cierra las ventanas en su ✕ antes de que se llene la memoria. La dorada del antivirus las revienta todas.</span><i>Toca la ✕ · combo hasta ×5</i><em class="pr-mejor" data-rec="popups">Récord: —</em></button>
+  <button class="papel pr-carta" type="button" data-juego="defensa"><span class="pr-portada pr-p-defensa" aria-hidden="true"></span><span class="pr-nuevo">Nuevo</span><span class="pr-num">03</span><b>Defiende el cuarto</b>
+   <span>Las Amenazas de la red vienen por la PC de Lumi. Jala, apunta y suelta para lanzarles disquetes.</span><i>Jala y suelta · oleadas sin fin</i><em class="pr-mejor" data-rec="defensa">Récord: —</em></button>
+  <button class="papel pr-carta" type="button" data-juego="cartuchos"><span class="pr-portada pr-p-cartuchos" aria-hidden="true"></span><span class="pr-num">04</span><b>Lluvia de cartuchos</b>
+   <span>Atrapa los cartuchos que caen del estante. Los dorados valen más. Si atrapas un bicho, pierdes una vida.</span><i>3 vidas · ◀ ▶ o desliza</i><em class="pr-mejor" data-rec="cartuchos">Récord: —</em></button>
+  <button class="papel pr-carta" type="button" data-juego="pinball"><span class="pr-portada pr-p-pinball" aria-hidden="true"></span><span class="pr-num">05</span><b>Pinball del cuarto</b>
+   <span>Las teles del cuarto de Lumi son bumpers. Enciende L·U·M·I para multiplicar tus puntos y pega en el disquete.</span><i>3 bolas · ← → o toca cada lado</i><em class="pr-mejor" data-rec="pinball">Récord: —</em></button>
+  <button class="papel pr-carta" type="button" data-juego="memorama"><span class="pr-portada pr-p-memorama" aria-hidden="true"></span><span class="pr-num">06</span><b>Memorama del 98</b>
+   <span>Encuentra las 6 parejas antes de que se acabe el reloj. Cada ronda da más puntos y menos tiempo.</span><i>Rondas sin fin · toca las cartas</i><em class="pr-mejor" data-rec="memorama">Récord: —</em></button>
  </div>
  <div class="pr-tele" id="pr-tele" hidden>
   <div class="pr-barra"><span class="cinta mor" id="pr-titulo">Juego</span><span class="pr-hud" id="pr-hud"></span><button class="boton chico" type="button" id="pr-salir">✕ Salir</button></div>
@@ -60,5 +71,5 @@
 
 <footer><span>© 2026 ALEXNIER · Retro &amp; Modern Gaming</span><span><button class="instalar" type="button" hidden>⬇ Instalar la app</button><a href="patrocinios.html">Patrocinios</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="https://linktr.ee/Alexnier">Contacto</a></span></footer>
 </div>
-<script src="playroom/playroom.js?v=3"></script>
+<script src="playroom/flash.js?v=3"></script><script src="playroom/playroom.js?v=4"></script>
 </body></html>
