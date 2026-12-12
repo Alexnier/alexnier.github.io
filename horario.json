@@ -6,20 +6,9 @@
  },
  "semana": [
   {
-   "dia": "VIE",
-   "fecha": "11/12",
-   "hoy": true,
-   "tipo": "directo",
-   "texto": "Directo",
-   "hora": "18:00",
-   "hora_txt": "6:00 PM",
-   "cambiada": false,
-   "juego": "Phantom Blade Zero"
-  },
-  {
    "dia": "SÁB",
    "fecha": "12/12",
-   "hoy": false,
+   "hoy": true,
    "tipo": "directo",
    "texto": "Directo",
    "hora": "18:00",
@@ -68,6 +57,17 @@
   {
    "dia": "JUE",
    "fecha": "17/12",
+   "hoy": false,
+   "tipo": "directo",
+   "texto": "Directo",
+   "hora": "18:00",
+   "hora_txt": "6:00 PM",
+   "cambiada": false,
+   "juego": "Dragon Quest VIII"
+  },
+  {
+   "dia": "VIE",
+   "fecha": "18/12",
    "hoy": false,
    "tipo": "directo",
    "texto": "Directo",
