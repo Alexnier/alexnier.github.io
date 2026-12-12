@@ -4,7 +4,7 @@
    1. CARTAS: el catálogo cartas/serie-1.json (lo copia studio/cartas_web.py). Quién manda en las reglas: studio/cartas/REGLAS.md.
       Aquí está programado SOLO lo de las cartas que usa el tutorial (HABIL: Turbo, Escudo, «al entrar, roba», Combo Lumi, etc.).
       Los duelos de verdad usarán el motor completo (studio/cartas_sim.py) en el bot.
-   2. MOTOR: 3 pantallas por lado, pilas = número de turno (máx. 5; quien va segundo +1 en su primer turno), robar 1 (quien
+   2. MOTOR (12 dic 2026: con fases como los duelos: primero se juegan cartas y luego se ataca; al atacar ya no se juega): 3 pantallas por lado, pilas = número de turno (máx. 5; quien va segundo +1 en su primer turno), robar 1 (quien
       empieza no roba en su 1.er turno; mazo vacío = −1 ficha), personajes que acaban de entrar no atacan (salvo Turbo), choque
       poder ≥ guardia (pueden caer los dos), ataque directo −1 ficha (−2 Amenaza épica/legendaria), mano máx. 7 al terminar.
    3. LECCIONES (LECCIONES): cada una pone la mesa, dice qué hacer (consejo), resalta dónde tocar (foco) y termina cuando el rival
@@ -94,7 +94,7 @@
   // juega la carta en la posición «m» de la mano; destino = número de pantalla (personaje) o uid (Recuerdo con blanco)
   function jugar(s, q, m, destino) {
     const p = s.P[q], id = p.mano[m], c = C[id], k = costo(s, q, id);
-    if (k > p.pilas) return false;
+    if (k > p.pilas || s.fase === 'atacar') return false;   // REGLAS.md «Tu turno»: primero se juega y luego se ataca
     if (PERSONAJE(c.tipo)) {
       if (destino == null || p.pant[destino]) return false;
       p.pilas -= k; p.mano.splice(m, 1);
@@ -118,7 +118,7 @@
   function atacar(s, q, i) {
     if (!puedeAtacar(s, q, i)) return null;
     const p = s.P[q], r = s.P[otro(q)], u = p.pant[i], f = r.pant[i];
-    u.ataco = true;
+    u.ataco = true; s.fase = 'atacar';
     if (!f) {
       const c = C[u.id], n = c.tipo === 'amenaza' && (c.rareza === 'epica' || c.rareza === 'legendaria') ? 2 : 1;
       r.fichas -= n; return { directo: n };
@@ -133,7 +133,7 @@
     return res;
   }
   function empezarTurno(s, q) {
-    const p = s.P[q]; s.turno = q; s.combo = 0; p.turnos++;
+    const p = s.P[q]; s.turno = q; s.combo = 0; s.fase = 'jugar'; p.turnos++;
     p.pilas = Math.min(p.turnos, MAX_PILAS) + (q !== s.primero && p.turnos === 1 ? 1 : 0);
     for (const u of p.pant) if (u) { u.nuevo = false; u.ataco = false; if (u.pausa) u.pausa--; }
     for (const qq of ['yo', 'riv']) for (const u of s.P[qq].pant) if (u) u.mod = { poder: 0, guardia: 0 };
@@ -164,9 +164,8 @@
         if (p.turnos === 1 && enMano(s, 'lumi-koenji') && sel == null) return 'Arriba a la izquierda tienes tus PILAS: en el turno 1 tienes 1. Toca la carta «Lumi en Koenji» de tu mano (cuesta 1 pila: el círculo rosa).';
         if (p.turnos === 1 && sel != null) return 'Ahora toca una de tus pantallas vacías (las de abajo) para ponerla ahí.';
         if (p.turnos === 1) return '¡Bien! Al entrar robó 1 carta (lo dice su habilidad). Los personajes que acaban de entrar no atacan hasta tu siguiente turno. Toca «Terminar turno».';
-        if (enPant(s, 'lumi-koenji') >= 0 && puedeAtacar(s, 'yo', enPant(s, 'lumi-koenji'))) return 'Tu turno 2: ahora tienes 2 pilas. Lumi en Koenji ya puede atacar y enfrente no hay nadie: tócala para atacar directo.';
-        if (enMano(s, 'lumi-shibuya')) return '¡Me quitaste una ficha! Ahora juega «Lumi cruza Shibuya»: tiene TURBO, así que puede atacar el mismo turno en que entra.';
-        if (enPant(s, 'lumi-shibuya') >= 0) return 'Tócala para atacar. Pista: ataca la pantalla que tiene enfrente, así que elige una pantalla sin nadie delante.';
+        if (enMano(s, 'lumi-shibuya') && s.fase === 'jugar') return 'Tu turno 2: ahora tienes 2 pilas. Tu turno siempre va así: PRIMERO juegas cartas y DESPUÉS atacas (cuando atacas ya no puedes jugar más). Juega «Lumi cruza Shibuya»: tiene TURBO, así que puede atacar el mismo turno en que entra.';
+        if (p.pant.some((x, i) => x && puedeAtacar(s, 'yo', i))) return '¡Ahora a atacar! Toca a tus personajes que brillan: cada uno ataca la pantalla de enfrente y, si no hay nadie, me quita una ficha.';
         return 'Toca «Terminar turno» cuando acabes.';
       },
       foco(s) {
@@ -174,9 +173,8 @@
         if (p.turnos === 1 && enMano(s, 'lumi-koenji') && sel == null) return ['mano:lumi-koenji'];
         if (sel != null && PERSONAJE(C[p.mano[sel]].tipo)) return [H(p.mano[sel]).turbo ? 'pant-libre' : 'pant-vacia'];
         if (p.turnos === 1) return ['fin'];
-        const i = enPant(s, 'lumi-koenji'); if (i >= 0 && puedeAtacar(s, 'yo', i)) return ['yo:' + i];
-        if (enMano(s, 'lumi-shibuya')) return ['mano:lumi-shibuya'];
-        const j = enPant(s, 'lumi-shibuya'); if (j >= 0 && puedeAtacar(s, 'yo', j)) return ['yo:' + j];
+        if (enMano(s, 'lumi-shibuya') && s.fase === 'jugar') return ['mano:lumi-shibuya'];
+        const j = p.pant.findIndex((x, i) => x && puedeAtacar(s, 'yo', i)); if (j >= 0) return ['yo:' + j];
         return ['fin'];
       },
     },
@@ -184,27 +182,26 @@
       titulo: 'Choques', kana: 'しょうとつ',
       intro: 'Ahora yo también pongo personajes: las Amenazas de la red, lo que me perseguía en el 98. Cuando atacas a un personaje CHOCAN: si tu PODER es igual o mayor que su GUARDIA, el mío cae. ¡Y al mismo tiempo al revés! Pueden caer los dos.',
       armar() {
-        const s = base(['lumi-shibuya', 'tienda-akihabara', 'gyoza-keiko'], [], [], ['mitocondria-rebelde', 'navegador-enemigo', 'pasos-pasillo'], 3, 2, 3);
+        const s = base(['tienda-akihabara', 'gyoza-keiko'], [], [], ['mitocondria-rebelde', 'navegador-enemigo', 'pasos-pasillo'], 3, 1, 3);
         s.P.yo.pant = [unidad('lumi-arcade', true), unidad('lumi-koenji', true), null];
         s.P.riv.pant = [unidad('navegador-enemigo', true), unidad('pasos-pasillo', true), null];
         s.sinMazoVacio = true; return s;
       },
       consejo(s) {
         const p = s.P.yo, a = enPant(s, 'lumi-arcade'), k = enPant(s, 'lumi-koenji');
-        if (p.turnos === s.t0 && a === 0 && puedeAtacar(s, 'yo', 0) && s.P.riv.pant[0]) return 'Mira los números de abajo de cada carta: PODER (izquierda) y GUARDIA (derecha). Lumi en el arcade tiene 3 de poder y +1 cuando ataca a un personaje: 4 ≥ 3 de guardia del Navegador. Pero él tiene 2 de poder y ella 2 de guardia… ¿Y si antes le das Gyoza de Keiko (+1 / +1)?';
+        if (p.turnos === s.t0 && enMano(s, 'gyoza-keiko') && a === 0 && s.P.riv.pant[0]) return 'Mira los números de abajo de cada carta: PODER (izquierda) y GUARDIA (derecha). Lumi en el arcade tiene 3 de poder y +1 cuando ataca a un personaje: 4 ≥ 3 de guardia del Navegador. Pero él tiene 2 de poder y ella 2 de guardia… ¿Y si antes le das Gyoza de Keiko (+1 / +1)?';
         if (sel != null && C[p.mano[sel]].tipo === 'recuerdo') return 'Toca a uno de TUS personajes para darle el Recuerdo.';
-        if (k >= 0 && puedeAtacar(s, 'yo', k) && s.P.riv.pant[k]) return 'Lumi en Koenji (2 de poder) contra Pasos en el pasillo (1 de guardia): lo vence. Pero él tiene 4 de poder… caen los dos. ¡A veces vale la pena cambiar uno por uno!';
-        if (s.P.riv.pant.some((x, i) => !x && !p.pant[i]) && (enMano(s, 'lumi-shibuya') || enMano(s, 'tienda-akihabara'))) return 'Hay pantallas sin nadie enfrente. Juega una carta con TURBO ahí y ataca directo.';
+        if (enMano(s, 'tienda-akihabara') && s.fase === 'jugar') return 'La pantalla 3 no tiene a nadie enfrente. Antes de atacar, juega «La tienda de Akihabara» ahí: tiene TURBO.';
+        if (k >= 0 && puedeAtacar(s, 'yo', k) && s.P.riv.pant[k]) return 'Ahora a atacar. Lumi en Koenji (2 de poder) contra Pasos en el pasillo (1 de guardia): lo vence. Pero él tiene 4 de poder… caen los dos. ¡A veces vale la pena cambiar uno por uno!';
         if (p.pant.some((x, i) => x && puedeAtacar(s, 'yo', i))) return 'Toca a tus personajes que brillan para atacar.';
         return 'Toca «Terminar turno». Ojo: en mi turno yo también ataco.';
       },
       foco(s) {
         const p = s.P.yo;
         if (sel != null) return C[p.mano[sel]].tipo === 'recuerdo' ? ['yo-ocupada'] : ['pant-libre'];
-        if (p.turnos === s.t0 && enMano(s, 'gyoza-keiko') && enPant(s, 'lumi-arcade') === 0 && puedeAtacar(s, 'yo', 0)) return ['mano:gyoza-keiko'];
+        if (s.fase === 'jugar' && enMano(s, 'gyoza-keiko') && enPant(s, 'lumi-arcade') === 0) return ['mano:gyoza-keiko'];
+        if (s.fase === 'jugar' && enMano(s, 'tienda-akihabara')) return ['mano:tienda-akihabara'];
         const i = p.pant.findIndex((x, j) => x && puedeAtacar(s, 'yo', j)); if (i >= 0) return ['yo:' + i];
-        if (enMano(s, 'lumi-shibuya')) return ['mano:lumi-shibuya'];
-        if (enMano(s, 'tienda-akihabara')) return ['mano:tienda-akihabara'];
         return ['fin'];
       },
     },
@@ -223,9 +220,9 @@
         if (enMano(s, 'fresas')) return 'Toca «Fresas del viernes»: cuesta 0 y te da 2 pilas extra este turno.';
         if (enMano(s, 'city-pop-en-bucle')) return 'Ahora pon «City pop en bucle» en tu Radio: tus personajes de energía 1 tienen +1 de poder mientras suene.';
         if (sel != null && C[p.mano[sel]].tipo === 'recuerdo') return 'Toca a uno de tus personajes.';
+        if (enMano(s, 'lumi-shibuya') && s.fase === 'jugar') return 'Antes de atacar: la pantalla 3 está libre y sin nadie enfrente. ¡Juega ahí a Lumi cruza Shibuya, con Turbo! (Con el city pop también tiene +1.)';
         const k = enPant(s, 'lumi-koenji');
-        if (k >= 0 && puedeAtacar(s, 'yo', k) && s.P.riv.pant[k]) return 'Con el city pop, Lumi en Koenji tiene 3 de poder: justo la guardia del Navegador. Tócala para atacar. (La Tormenta de las 11:42 tiene ESCUDO: la primera vez que iba a caer, no cae. Mejor no la ataques.)';
-        if (enMano(s, 'lumi-shibuya')) return 'Te queda la pantalla 3 libre y sin nadie enfrente: ¡Lumi cruza Shibuya con Turbo!';
+        if (k >= 0 && puedeAtacar(s, 'yo', k) && s.P.riv.pant[k]) return 'Ahora a atacar. Con el city pop, Lumi en Koenji tiene 3 de poder: justo la guardia del Navegador. (La Tormenta de las 11:42 tiene ESCUDO: la primera vez que iba a caer, no cae; mejor no la ataques.)';
         if (p.pant.some((x, i) => x && puedeAtacar(s, 'yo', i))) return 'Ataca directo con quien no tenga a nadie enfrente.';
         return 'Toca «Terminar turno».';
       },
@@ -234,8 +231,8 @@
         if (sel != null) return C[p.mano[sel]].tipo === 'recuerdo' ? ['yo-ocupada'] : PERSONAJE(C[p.mano[sel]].tipo) ? ['pant-libre'] : [];
         if (enMano(s, 'fresas')) return ['mano:fresas'];
         if (enMano(s, 'city-pop-en-bucle')) return ['mano:city-pop-en-bucle'];
+        if (enMano(s, 'lumi-shibuya') && s.fase === 'jugar') return ['mano:lumi-shibuya'];
         const k = enPant(s, 'lumi-koenji'); if (k >= 0 && puedeAtacar(s, 'yo', k)) return ['yo:' + k];
-        if (enMano(s, 'lumi-shibuya')) return ['mano:lumi-shibuya'];
         const j = p.pant.findIndex((x, i) => x && puedeAtacar(s, 'yo', i) && !s.P.riv.pant[i]); if (j >= 0) return ['yo:' + j];
         return ['fin'];
       },
@@ -362,7 +359,7 @@
     const radio = (q) => S.P[q].radio ? `<img src="${img(S.P[q].radio)}" alt="${e(C[S.P[q].radio].nombre)}" title="${e(C[S.P[q].radio].nombre + ': ' + C[S.P[q].radio].habilidad)}">` : '<span>Radio</span>';
     $('tu-radio-yo').innerHTML = radio('yo'); $('tu-radio-riv').innerHTML = radio('riv');
     $('tu-mano').innerHTML = yo.mano.map((id, m) => {
-      const ok = S.turno === 'yo' && C[id].energia <= yo.pilas;
+      const ok = S.turno === 'yo' && S.fase === 'jugar' && C[id].energia <= yo.pilas;
       return `<button type="button" class="tu-m ${ok ? 'ok' : ''} ${sel === m ? 'sel' : ''}" data-m="${m}" data-id="${id}" aria-label="${e(C[id].nombre)}, cuesta ${C[id].energia}"><img src="${img(id)}" alt=""></button>`;
     }).join('');
     $('tu-fin').disabled = S.turno !== 'yo' || ocupado;
@@ -414,6 +411,7 @@
     const b = ev.target.closest('.tu-m'); if (!b || S.turno !== 'yo' || ocupado) return;
     const m = +b.dataset.m, id = S.P.yo.mano[m], c = C[id];
     if (sel === m) { sel = null; pintar(); return; }
+    if (S.fase === 'atacar') { sel = null; pintar(); decir(detalle(id) + ' Ya atacaste: este turno ya no puedes jugar cartas (primero se juega y luego se ataca).'); return; }
     if (c.energia > S.P.yo.pilas) { sel = null; pintar(); decir(detalle(id) + ` No te alcanzan las pilas (tienes ${S.P.yo.pilas}).`); return; }
     if (PERSONAJE(c.tipo) || H(id).blanco) {
       if (H(id).blanco && !S.P.yo.pant.some(Boolean)) { decir(detalle(id) + ' Necesitas un personaje en tus pantallas.'); return; }
@@ -454,7 +452,7 @@
       let extra = '';
       if (n === LECCIONES.length - 1) extra = await premio();
       ventana('¡GAME OVER para Lumi!', (n < LECCIONES.length - 1 ? '¡Lo hiciste muy bien! Sigue con la siguiente lección.' : '¡Me ganaste! Ya sabes jugar Lumichan Card Game.') + extra,
-        n < LECCIONES.length - 1 ? [['Siguiente lección', () => empezar(n + 1)], ['Lecciones', () => $('tu-salir').click()]] : [['Ir a mis cartas', () => { location.href = 'cartas/'; }], ['Lecciones', () => $('tu-salir').click()]]);
+        n < LECCIONES.length - 1 ? [['Siguiente lección', () => empezar(n + 1)], ['Lecciones', () => $('tu-salir').click()]] : [['Retar a Lumi de verdad', () => { location.href = 'cartas/duelo.html'; }], ['Ir a mis cartas', () => { location.href = 'cartas/'; }]]);
     } else {
       ventana('GAME OVER', 'Esta vez gané yo. ¡Inténtalo otra vez!', [['Otra vez', () => empezar(n)], ['Lecciones', () => $('tu-salir').click()]]);
     }

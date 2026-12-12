@@ -1,0 +1,18 @@
+/* 12 dic 2026 · DUELO CONTRA LUMI (cartas/duelo.html): lo propio del menú (mazos, nivel) y de la mano inicial; la mesa usa
+   cartas/tutorial.css. Canal 404, sin piezas de otra marca. */
+.du-prep{max-width:760px;margin-top:26px}.du-prep h3{margin-top:6px}
+.du-mazos,.du-niveles{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px}
+.du-mazos button,.du-niveles button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:180px;max-width:320px;padding:10px 14px;text-align:left;
+ cursor:pointer;font:inherit;background:#fff;color:var(--tinta);border:3px solid var(--tinta);border-radius:10px;box-shadow:4px 4px 0 var(--morado)}
+.du-mazos b,.du-niveles b{font:400 1.25rem var(--f-titulo);text-transform:uppercase}
+.du-mazos span,.du-niveles span{font:700 .76rem/1.35 var(--f-dato);color:#3a1566}
+.du-mazos button.activo,.du-niveles button.activo{background:var(--tinta);color:#fff;box-shadow:4px 4px 0 var(--marca)}
+.du-mazos button.activo span,.du-niveles button.activo span{color:var(--lav-clara)}
+.du-mazos button[disabled]{opacity:.5;cursor:not-allowed}
+.du-niveles i{font-style:normal;color:var(--rec)}
+.du-fase{font:700 .8rem var(--f-dato);text-transform:none;color:var(--lav-clara);background:#2b1250;border:2px solid var(--morado);border-radius:6px;padding:2px 8px}
+.du-fase:empty{display:none}
+.du-cambio{margin-bottom:14px}
+.du-mano-ini{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.du-mano-ini img{width:clamp(70px,15vw,100px);border-radius:7px;filter:drop-shadow(3px 3px 0 var(--tinta))}
+.du-cambio .boton{margin:6px 8px 0 0}
+.du-nota{margin-top:10px;color:var(--lav-clara)}
