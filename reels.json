@@ -1,5 +1,11 @@
 [
  {
+  "id": "YRrmKam7t3o",
+  "titulo": "El Grinch se infiltra y revisa su diario",
+  "juego": "The Grinch",
+  "fecha": "2026-12-13"
+ },
+ {
   "id": "i2XzIhk1QqY",
   "titulo": "Explorando los tejados nevados de Villa Quién",
   "juego": "The Grinch",
@@ -63,12 +69,6 @@
   "id": "HNjxPAuvg7E",
   "titulo": "Duelo intenso contra Discípulo principal",
   "juego": "Phantom Blade Zero",
-  "fecha": "2026-12-07"
- },
- {
-  "id": "EsxtKC5n1G0",
-  "titulo": "El Dummy System toma el control del EVA-01",
-  "juego": "Neon Genesis Evangelion",
   "fecha": "2026-12-07"
  }
 ]
