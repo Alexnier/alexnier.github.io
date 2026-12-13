@@ -1,5 +1,5 @@
 {
- "actualizado": 1797134792,
+ "actualizado": 1797136208,
  "mecenas_mes": {
   "nombre": "MAURICIOFARFANREZA",
   "monedas": 1600
@@ -58,6 +58,12 @@
    "insignia": "Señal estable"
   },
   {
+   "nombre": "Rodriguez117",
+   "racha": 2,
+   "total": 11,
+   "insignia": ""
+  },
+  {
    "nombre": "Carlitros_Zavala",
    "racha": 2,
    "total": 3,
@@ -67,11 +73,11 @@
  "top_mes": [
   {
    "nombre": "alcoholizamedia",
-   "pts": 811
+   "pts": 827
   },
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 747
+   "pts": 757
   },
   {
    "nombre": "Axes_1138",
@@ -79,7 +85,7 @@
   },
   {
    "nombre": "Vick_Aguirre",
-   "pts": 238
+   "pts": 247
   },
   {
    "nombre": "MorgilCharlotte",
