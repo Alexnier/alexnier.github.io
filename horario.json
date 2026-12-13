@@ -11,9 +11,9 @@
    "hoy": true,
    "tipo": "directo",
    "texto": "Directo",
-   "hora": "18:00",
-   "hora_txt": "6:00 PM",
-   "cambiada": false,
+   "hora": "19:00",
+   "hora_txt": "7:00 PM",
+   "cambiada": true,
    "juego": "Dragon Quest VIII"
   },
   {
@@ -77,8 +77,8 @@
  ],
  "proximo": {
   "fecha": "2026-12-12",
-  "hora_txt": "6:00 PM",
+  "hora_txt": "7:00 PM",
   "juego": "Dragon Quest VIII",
-  "inicio": "2026-12-12T18:00:00-08:00"
+  "inicio": "2026-12-12T19:00:00-08:00"
  }
 }
