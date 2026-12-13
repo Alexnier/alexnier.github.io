@@ -13,7 +13,7 @@
 <script src="vincular.js?v=2"></script>
 <!-- 12 dic 2026 · CARTAS DE LUMICHAN (Alex: «que ya ellos tengan qué hacer con sus monedas… paquetes algo caros… que el abrir
      sobres te salga animaciones, que te puedan salir repetidas, y el álbum»). Diseño del canal (Canal 404). Todo pide la cuenta
-     vinculada (vincular.js). Sobres de 1,000 monedas, mazo inicial gratis, álbum de 80, repetidas → chispas → fabricar.
+     vinculada (vincular.js). Sobres de 1,000 monedas, mazo inicial gratis, sobre de suscriptor (12 dic 2026, #suscriptor; lo da integrations/cartas_fans.suscriptor), álbum de 80, repetidas → chispas → fabricar.
      Quién manda: el bot (integrations/cartas_fans.py: precios, probabilidades, colección); las imágenes y serie-1.json los copia
      studio/cartas_web.py. Lógica y opciones: cartas/cartas.js (ver su encabezado); «Mi mazo»: cartas/mazo.js; intercambios: cartas/cambio.js. Estilo propio: cartas/cartas.css. -->
 </head><body data-pagina="cartas"><div class="envoltura"><div class="kana">カード</div>
@@ -41,6 +41,13 @@
    <button class="boton" type="button" id="ct-abrir" disabled>Abrir sobre · <span id="ct-precio">1,000</span> monedas</button>
    <button class="boton chico" type="button" id="ct-inicial" hidden>Recibir mi mazo inicial gratis (30 cartas)</button>
    <p class="nota404" id="ct-msg">Vincula tu cuenta arriba para abrir sobres.</p>
+   <div class="ct-sub" id="suscriptor">
+    <h3>⭐ Sobre de suscriptor</h3>
+    <p>¿Estás suscrito al canal? Te regalamos <b>1 sobre</b> (una vez por cuenta). Para comprobarlo, vincula tu cuenta <b>comentando el código en YouTube</b> y deja tus suscripciones públicas (YouTube → Configuración → Privacidad).</p>
+    <a class="boton chico" href="https://www.youtube.com/@ALEXNIER?sub_confirmation=1" target="_blank" rel="noopener">Suscribirme</a>
+    <button class="boton chico" type="button" id="ct-sub" disabled>Ya me suscribí: dame mi sobre</button>
+    <p class="nota404" id="ct-sub-msg"></p>
+   </div>
    <p class="nota404">Solo con monedas del canal: nunca con dinero real. Las monedas se ganan chateando en los directos y en el <a href="playroom/">Playroom</a>.</p>
   </div>
  </div>

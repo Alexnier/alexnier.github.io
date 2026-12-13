@@ -13,6 +13,9 @@
       (+chispas)» y «Fabricar (−chispas)».
    5. REGALO: si el bot dice «gratis» > 0 (ganaste la partida de práctica de cartas/tutorial.html), el botón dice «Abrir sobre
       GRATIS» y ese sobre no cobra.
+   5b. SOBRE DE SUSCRIPTOR (12 dic 2026, #suscriptor): «Ya me suscribí: dame mi sobre» → API/cartas/suscriptor {token}. El bot
+      revisa en YouTube que su canal (el del comentario con que se vinculó) esté suscrito a Alexnier y suma 1 a «gratis» una vez.
+      Mensajes por «motivo» en SUB_MSG (privado, no_suscrito, sin_canal, espera, error, ya). Con «sub» = true el botón se oculta.
    6. window.Cartas: lo comparte con cartas/mazo.js (la pestaña «Mi mazo»): yo(), cat(), porId(id), cambio(fn), poner(estado), pedir, img.
    Opciones (aquí): API, SERIE. */
 (() => {
@@ -26,6 +29,14 @@
   const pedir = (ruta, datos) => fetch(API + ruta, datos ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) } : { cache: 'no-store' })
     .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok || j.error) throw new Error(j.error || 'No se pudo.'); return j; });
   let cat = [], porId = {}, yo = null, filtro = 'todas';
+  const SUB_MSG = {
+    dado: '¡Gracias por suscribirte! Ya tienes un sobre de regalo: ábrelo arriba.',
+    ya: 'Ya recibiste tu sobre de suscriptor. ¡Gracias!',
+    no_suscrito: 'YouTube dice que tu cuenta aún no está suscrita. Suscríbete y vuelve a intentarlo en un minuto.',
+    privado: 'Tus suscripciones son privadas y no podemos verlas. En YouTube → Configuración → Privacidad, apaga «Mantener todas mis suscripciones privadas» y vuelve a intentarlo.',
+    sin_canal: 'Para comprobarlo, vincula tu cuenta comentando el código en un video del canal (con !vincular del chat o Twitch no vemos tu canal).',
+    espera: 'Espera un minuto antes de volver a intentarlo.',
+    error: 'YouTube no respondió. Intenta otra vez en un rato.' };
 
   /* ── 1. catálogo ── */
   async function cargarCatalogo() {
@@ -50,6 +61,8 @@
     $('ct-abrir').innerHTML = gratis ? `🎁 Abrir sobre GRATIS${gratis > 1 ? ' (' + gratis + ')' : ''}` : `Abrir sobre · <span id="ct-precio">${num(yo ? yo.precio : 1000)}</span> monedas`;
     $('ct-abrir').disabled = !yo || (!gratis && yo.monedas < yo.precio);
     $('ct-inicial').hidden = !yo || yo.inicial;
+    $('ct-sub').hidden = !!(yo && yo.sub); $('ct-sub').disabled = !yo;
+    if (yo && yo.sub && !$('ct-sub-msg').textContent) $('ct-sub-msg').textContent = SUB_MSG.ya;
     $('ct-msg').textContent = !yo ? 'Vincula tu cuenta arriba para abrir sobres.'
       : gratis ? '¡Tienes un sobre de regalo! No te cuesta monedas.'
       : yo.monedas < yo.precio ? `Te faltan ${num(yo.precio - yo.monedas)} monedas para el siguiente sobre.` : `Llevas ${yo.sobres} ${yo.sobres === 1 ? 'sobre abierto' : 'sobres abiertos'}.`;
@@ -162,6 +175,11 @@
   function cerrarShow() { $('ct-show').hidden = true; document.body.style.overflow = ''; pintarTodo(); }
   $('ct-abrir').onclick = () => abrir('/cartas/sobre');
   $('ct-inicial').onclick = () => abrir('/cartas/inicial');
+  $('ct-sub').onclick = async () => {
+    $('ct-sub').disabled = true; $('ct-sub-msg').textContent = 'Preguntándole a YouTube…';
+    try { const r = await pedir('/cartas/suscriptor', { token: Vincular.token() }); $('ct-sub-msg').textContent = SUB_MSG[r.motivo] || ''; yo = r; pintarTodo(); }
+    catch (err) { $('ct-sub-msg').textContent = err.message; $('ct-sub').disabled = false; }
+  };
 
   (async () => {
     try { await cargarCatalogo(); } catch (_) { $('ct-grid').innerHTML = '<p>Las cartas no cargaron. Intenta otra vez.</p>'; return; }

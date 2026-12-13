@@ -5,6 +5,7 @@
 .ct-saldo b{font:400 1.35rem var(--f-titulo);color:var(--morado)}
 /* tienda: sobre + compra */
 .ct-tienda{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:28px;align-items:center}
+.ct-sub{margin:14px 0 4px;padding-top:12px;border-top:3px dashed currentColor}.ct-sub h3{margin:0 0 4px}.ct-sub p{margin:4px 0}
 .ct-compra .boton{margin:8px 8px 6px 0}.ct-compra .boton[disabled]{opacity:.45;cursor:not-allowed;transform:none}
 .ct-sobre-ver{display:grid;place-items:center;padding:10px}
 .ct-sobre{position:relative;width:min(240px,62vw);aspect-ratio:5/7.4;border:5px solid var(--tinta);border-radius:16px 16px 12px 12px;
@@ -50,7 +51,7 @@
  background-position:center,calc(var(--mx,50)*1%) calc(var(--my,50)*1%)}
 .holo.rara::after{opacity:.28}.holo.legendaria::after{opacity:.7}
 /* ventana de abrir sobres (display:none con [hidden]: si no, el display:flex/grid de abajo la deja encima de la página) */
-.ct-abrir[hidden],.ct-modal[hidden],.ct-abrir .boton[hidden],.ct-compra .boton[hidden]{display:none!important}
+.ct-abrir[hidden],.ct-modal[hidden],.ct-abrir .boton[hidden],.ct-compra .boton[hidden],.ct-sub .boton[hidden]{display:none!important}
 /* 12 dic 2026 (Vick, en el teléfono: con las 30 del mazo inicial no podía bajar): la ventana se desplaza (overflow-y:auto) y centra
    con márgenes automáticos (si no cabe, empieza arriba en vez de cortar); el botón (Voltear todas / Guardar) se queda pegado abajo. */
 .ct-abrir{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:18px;padding:20px;
