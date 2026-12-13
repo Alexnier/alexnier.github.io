@@ -1,5 +1,5 @@
 {
- "actualizado": 1797132608,
+ "actualizado": 1797134412,
  "mecenas_mes": {
   "nombre": "MAURICIOFARFANREZA",
   "monedas": 1600
@@ -19,11 +19,11 @@
  },
  "canal": {
   "suscriptores": 598,
-  "vistas": 115641,
-  "videos": 456,
+  "vistas": 115687,
+  "videos": 457,
   "mensajes_directo": 494,
   "horas_directo": 3.8,
-  "personas_mes": 37
+  "personas_mes": 35
  },
  "mes": "diciembre",
  "rachas": [
@@ -32,6 +32,18 @@
    "racha": 18,
    "total": 18,
    "insignia": "Leyenda de la red"
+  },
+  {
+   "nombre": "alcoholizamedia",
+   "racha": 8,
+   "total": 17,
+   "insignia": "Habitante de la 404"
+  },
+  {
+   "nombre": "Vick_Aguirre",
+   "racha": 4,
+   "total": 14,
+   "insignia": "Señal estable"
   },
   {
    "nombre": "FelipeFuentesM",
@@ -55,11 +67,11 @@
  "top_mes": [
   {
    "nombre": "alcoholizamedia",
-   "pts": 795
+   "pts": 801
   },
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 730
+   "pts": 742
   },
   {
    "nombre": "Axes_1138",
@@ -67,7 +79,7 @@
   },
   {
    "nombre": "Vick_Aguirre",
-   "pts": 235
+   "pts": 238
   },
   {
    "nombre": "MorgilCharlotte",
