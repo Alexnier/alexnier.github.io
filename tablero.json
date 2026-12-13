@@ -1,5 +1,5 @@
 {
- "actualizado": 1797145217,
+ "actualizado": 1797147064,
  "mecenas_mes": {
   "nombre": "MAURICIOFARFANREZA",
   "monedas": 2000
@@ -14,16 +14,16 @@
  "sugerencias": [],
  "mvp": {
   "nombre": "MAURICIOFARFANREZA",
-  "juego": "Phantom Blade Zero",
-  "fecha": "2026-12-11"
+  "juego": "Dragon Quest VIII",
+  "fecha": "2026-12-12"
  },
  "canal": {
-  "suscriptores": 598,
+  "suscriptores": 600,
   "vistas": 115687,
   "videos": 457,
-  "mensajes_directo": 494,
+  "mensajes_directo": 498,
   "horas_directo": 3.8,
-  "personas_mes": 35
+  "personas_mes": 37
  },
  "mes": "diciembre",
  "rachas": [
@@ -40,13 +40,13 @@
    "insignia": "Habitante de la 404"
   },
   {
-   "nombre": "Vick_Aguirre",
+   "nombre": "FelipeFuentesM",
    "racha": 4,
    "total": 14,
    "insignia": "Señal estable"
   },
   {
-   "nombre": "FelipeFuentesM",
+   "nombre": "Vick_Aguirre",
    "racha": 4,
    "total": 14,
    "insignia": "Señal estable"
@@ -79,11 +79,11 @@
  "top_mes": [
   {
    "nombre": "alcoholizamedia",
-   "pts": 903
+   "pts": 907
   },
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 812
+   "pts": 815
   },
   {
    "nombre": "Axes_1138",
