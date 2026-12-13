@@ -1,5 +1,5 @@
 {
- "actualizado": 1797129008,
+ "actualizado": 1797132608,
  "mecenas_mes": {
   "nombre": "MAURICIOFARFANREZA",
   "monedas": 1600
@@ -29,50 +29,26 @@
  "rachas": [
   {
    "nombre": "MAURICIOFARFANREZA",
-   "racha": 17,
-   "total": 17,
+   "racha": 18,
+   "total": 18,
    "insignia": "Leyenda de la red"
-  },
-  {
-   "nombre": "Caadzy",
-   "racha": 10,
-   "total": 14,
-   "insignia": "Leyenda de la red"
-  },
-  {
-   "nombre": "alcoholizamedia",
-   "racha": 7,
-   "total": 16,
-   "insignia": "Habitante de la 404"
-  },
-  {
-   "nombre": "Vick_Aguirre",
-   "racha": 3,
-   "total": 13,
-   "insignia": "Señal estable"
   },
   {
    "nombre": "FelipeFuentesM",
-   "racha": 3,
-   "total": 13,
+   "racha": 4,
+   "total": 14,
    "insignia": "Señal estable"
   },
   {
    "nombre": "pacorodriguez1983",
-   "racha": 3,
-   "total": 8,
+   "racha": 4,
+   "total": 9,
    "insignia": "Señal estable"
   },
   {
-   "nombre": "marckorojas7703",
+   "nombre": "Carlitros_Zavala",
    "racha": 2,
-   "total": 11,
-   "insignia": ""
-  },
-  {
-   "nombre": "Axes_1138",
-   "racha": 2,
-   "total": 8,
+   "total": 3,
    "insignia": ""
   }
  ],
@@ -83,7 +59,7 @@
   },
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 728
+   "pts": 730
   },
   {
    "nombre": "Axes_1138",
