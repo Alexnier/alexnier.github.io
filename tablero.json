@@ -1,8 +1,8 @@
 {
- "actualizado": 1797139817,
+ "actualizado": 1797141613,
  "mecenas_mes": {
   "nombre": "MAURICIOFARFANREZA",
-  "monedas": 1600
+  "monedas": 2000
  },
  "meta_kofi": {
   "texto": "Apoyo al canal de este mes",
@@ -58,6 +58,12 @@
    "insignia": "Señal estable"
   },
   {
+   "nombre": "Axes_1138",
+   "racha": 3,
+   "total": 9,
+   "insignia": "Señal estable"
+  },
+  {
    "nombre": "Rodriguez117",
    "racha": 2,
    "total": 11,
@@ -73,15 +79,15 @@
  "top_mes": [
   {
    "nombre": "alcoholizamedia",
-   "pts": 881
+   "pts": 884
   },
   {
    "nombre": "MAURICIOFARFANREZA",
-   "pts": 795
+   "pts": 812
   },
   {
    "nombre": "Axes_1138",
-   "pts": 390
+   "pts": 391
   },
   {
    "nombre": "Vick_Aguirre",
