@@ -1,5 +1,11 @@
 [
  {
+  "id": "2DofW7jlLBg",
+  "titulo": "El Grinch intenta superar las plataformas nevadas",
+  "juego": "The Grinch",
+  "fecha": "2026-12-13"
+ },
+ {
   "id": "YRrmKam7t3o",
   "titulo": "El Grinch se infiltra y revisa su diario",
   "juego": "The Grinch",
@@ -64,11 +70,5 @@
   "titulo": "Jefe vencido: Xie Qiudong, el Curandero Divino · 1 muerte",
   "juego": "Phantom Blade Zero",
   "fecha": "2026-12-08"
- },
- {
-  "id": "HNjxPAuvg7E",
-  "titulo": "Duelo intenso contra Discípulo principal",
-  "juego": "Phantom Blade Zero",
-  "fecha": "2026-12-07"
  }
 ]
