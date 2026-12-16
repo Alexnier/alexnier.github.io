@@ -1,5 +1,11 @@
 [
  {
+  "id": "3fPzQ6ANEu0",
+  "titulo": "Jefe vencido: Kui Yanyan, la Trastornada",
+  "juego": "Phantom Blade Zero",
+  "fecha": "2026-12-15"
+ },
+ {
   "id": "f3Yksf0eWRU",
   "titulo": "Jefe vencido: Carnicero de Hierro, el Saqueador Frenético",
   "juego": "Phantom Blade Zero",
@@ -64,11 +70,5 @@
   "titulo": "Jefe vencido: Chang Hong, el Lancero del Trueno",
   "juego": "Phantom Blade Zero",
   "fecha": "2026-12-10"
- },
- {
-  "id": "BXtNPCc8sq8",
-  "titulo": "Jefe vencido: Maestro Bi Yuan de la Secta Tianxuan · 1 muerte",
-  "juego": "Phantom Blade Zero",
-  "fecha": "2026-12-09"
  }
 ]
