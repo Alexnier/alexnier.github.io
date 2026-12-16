@@ -1,5 +1,11 @@
 [
  {
+  "id": "JuAgL0YI8wY",
+  "titulo": "Jefe vencido: Huangxing, el Verdugo Giratorio",
+  "juego": "Phantom Blade Zero",
+  "fecha": "2026-12-16"
+ },
+ {
   "id": "3fPzQ6ANEu0",
   "titulo": "Jefe vencido: Kui Yanyan, la Trastornada",
   "juego": "Phantom Blade Zero",
@@ -62,12 +68,6 @@
  {
   "id": "thShxpGBVkw",
   "titulo": "Jefe vencido: La danza final del Gran Maestro de la Danza del León",
-  "juego": "Phantom Blade Zero",
-  "fecha": "2026-12-10"
- },
- {
-  "id": "gVuXduAKCew",
-  "titulo": "Jefe vencido: Chang Hong, el Lancero del Trueno",
   "juego": "Phantom Blade Zero",
   "fecha": "2026-12-10"
  }
