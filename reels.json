@@ -1,5 +1,11 @@
 [
  {
+  "id": "UxnVYEBW40k",
+  "titulo": "Jefe vencido: La Marioneta Carronera",
+  "juego": "Phantom Blade Zero",
+  "fecha": "2026-12-16"
+ },
+ {
   "id": "JuAgL0YI8wY",
   "titulo": "Jefe vencido: Huangxing, el Verdugo Giratorio",
   "juego": "Phantom Blade Zero",
@@ -64,11 +70,5 @@
   "titulo": "Combates intensos y exploración",
   "juego": "Phantom Blade Zero",
   "fecha": "2026-12-11"
- },
- {
-  "id": "thShxpGBVkw",
-  "titulo": "Jefe vencido: La danza final del Gran Maestro de la Danza del León",
-  "juego": "Phantom Blade Zero",
-  "fecha": "2026-12-10"
  }
 ]
