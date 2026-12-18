@@ -1,0 +1,509 @@
+{
+ "nombre": "Lumi Lofi · ルミ ローファイ",
+ "canciones": [
+  {
+   "n": 1,
+   "titulo": "雨の夜、恋地",
+   "en": "Rainy Night, Koenji",
+   "estilo": "Lluvia en la ventana",
+   "archivo": "canciones/01-rainy-night-koenji.m4a",
+   "seg": 180,
+   "nota": "El olor a tinta y lluvia me da paz."
+  },
+  {
+   "n": 2,
+   "titulo": "深夜の終着駅",
+   "en": "Midnight's Last Station",
+   "estilo": "Jazz de medianoche",
+   "archivo": "canciones/02-midnight-s-last-station.m4a",
+   "seg": 180,
+   "nota": "Me gusta el eco de mis pasos en el andén vacío."
+  },
+  {
+   "n": 3,
+   "titulo": "布団の電子夢",
+   "en": "Futon Dreams",
+   "estilo": "Chiptune suave",
+   "archivo": "canciones/03-futon-dreams.m4a",
+   "seg": 180,
+   "nota": "Me gusta el brillo de la pantalla bajo la manta."
+  },
+  {
+   "n": 4,
+   "titulo": "琥珀の街",
+   "en": "Amber Town",
+   "estilo": "Pueblo de RPG",
+   "archivo": "canciones/04-amber-town.m4a",
+   "seg": 180,
+   "nota": "El sol baña mi rincón de madera."
+  },
+  {
+   "n": 5,
+   "titulo": "窓の向こうの光",
+   "en": "Light Beyond the Window",
+   "estilo": "City pop lento",
+   "archivo": "canciones/05-light-beyond-the-window.m4a",
+   "seg": 180,
+   "nota": "Me gusta el reflejo de las luces en el cristal."
+  },
+  {
+   "n": 6,
+   "titulo": "炬燵と雪の温もり",
+   "en": "Kotatsu and Snow Warmth",
+   "estilo": "Invierno",
+   "archivo": "canciones/06-kotatsu-and-snow-warmth.m4a",
+   "seg": 180,
+   "nota": "El té caliente me abriga esta tarde."
+  },
+  {
+   "n": 7,
+   "titulo": "真夜中の揺らぎ",
+   "en": "Midnight Sway",
+   "estilo": "Tren nocturno",
+   "archivo": "canciones/07-midnight-sway.m4a",
+   "seg": 180,
+   "nota": "El ritmo del tren me da calma."
+  },
+  {
+   "n": 8,
+   "titulo": "蝉時雨の午後",
+   "en": "Cicada Chorus Afternoon",
+   "estilo": "Verano y cigarras",
+   "archivo": "canciones/08-cicada-chorus-afternoon.m4a",
+   "seg": 180,
+   "nota": "El calor del asfalto me trae paz."
+  },
+  {
+   "n": 9,
+   "titulo": "卓灯のページ",
+   "en": "Lamp-lit Pages",
+   "estilo": "Piano para estudiar",
+   "archivo": "canciones/09-lamp-lit-pages.m4a",
+   "seg": 180,
+   "nota": "Me gusta el olor a papel y tinta fresca."
+  },
+  {
+   "n": 10,
+   "titulo": "下北の小さな喫茶",
+   "en": "A Little Café in Shimokitazawa",
+   "estilo": "Café",
+   "archivo": "canciones/10-a-little-cafe-in-shimokitazawa.m4a",
+   "seg": 180,
+   "nota": "Siento el calor de la taza en mis manos."
+  },
+  {
+   "n": 11,
+   "titulo": "閉店の余韻",
+   "en": "Lingering Echoes",
+   "estilo": "Arcade dormido",
+   "archivo": "canciones/11-lingering-echoes.m4a",
+   "seg": 180,
+   "nota": "Siento el eco de las monedas en el suelo."
+  },
+  {
+   "n": 12,
+   "titulo": "砂嵐の旋律",
+   "en": "Melody of Static",
+   "estilo": "Radio AM",
+   "archivo": "canciones/12-melody-of-static.m4a",
+   "seg": 180,
+   "nota": "Me gusta el calor de la radio vieja."
+  },
+  {
+   "n": 13,
+   "titulo": "高円寺の雨、机の灯",
+   "en": "Koenji Rain and Desk Light",
+   "estilo": "Lluvia en la ventana",
+   "archivo": "canciones/13-koenji-rain-and-desk-light.m4a",
+   "seg": 180,
+   "nota": "Me encanta el olor a tinta y lluvia."
+  },
+  {
+   "n": 14,
+   "titulo": "駅舎の残り灯",
+   "en": "Station's Lingering Light",
+   "estilo": "Jazz de medianoche",
+   "archivo": "canciones/14-station-s-lingering-light.m4a",
+   "seg": 180,
+   "nota": "Recuerdo el aroma a café en el andén."
+  },
+  {
+   "n": 15,
+   "titulo": "秘密のドット",
+   "en": "Secret Pixels",
+   "estilo": "Chiptune suave",
+   "archivo": "canciones/15-secret-pixels.m4a",
+   "seg": 180,
+   "nota": "El brillo de la pantalla era mi refugio."
+  },
+  {
+   "n": 16,
+   "titulo": "茜色の小道",
+   "en": "Sunset Path",
+   "estilo": "Pueblo de RPG",
+   "archivo": "canciones/16-sunset-path.m4a",
+   "seg": 180,
+   "nota": "Siento el calor de un té recién hecho."
+  },
+  {
+   "n": 17,
+   "titulo": "窓越しの街の夢",
+   "en": "City Dreams Beyond the Window",
+   "estilo": "City pop lento",
+   "archivo": "canciones/17-city-dreams-beyond-the-window.m4a",
+   "seg": 180,
+   "nota": "Las luces de la ciudad bailan en el cristal."
+  },
+  {
+   "n": 18,
+   "titulo": "雪と炬燵の湯気",
+   "en": "Snow and Kotatsu Steam",
+   "estilo": "Invierno",
+   "archivo": "canciones/18-snow-and-kotatsu-steam.m4a",
+   "seg": 180,
+   "nota": "Siento el calor del té mientras cae la nieve."
+  },
+  {
+   "n": 20,
+   "titulo": "夏の陽だまり",
+   "en": "Summer Sunspot",
+   "estilo": "Verano y cigarras",
+   "archivo": "canciones/20-summer-sunspot.m4a",
+   "seg": 180,
+   "nota": "El zumbido de las cigarras me acompaña."
+  },
+  {
+   "n": 21,
+   "titulo": "机の上の静寂",
+   "en": "Silence on the Desk",
+   "estilo": "Piano para estudiar",
+   "archivo": "canciones/21-silence-on-the-desk.m4a",
+   "seg": 180,
+   "nota": "Siento el calor de la lámpara en mis manos."
+  },
+  {
+   "n": 23,
+   "titulo": "電子のまどろみ",
+   "en": "Electronic Slumber",
+   "estilo": "Arcade dormido",
+   "archivo": "canciones/23-electronic-slumber.m4a",
+   "seg": 180,
+   "nota": "Amo el aroma del plástico y el neón."
+  },
+  {
+   "n": 24,
+   "titulo": "古い周波数の部屋",
+   "en": "Room of Old Frequencies",
+   "estilo": "Radio AM",
+   "archivo": "canciones/24-room-of-old-frequencies.m4a",
+   "seg": 180,
+   "nota": "Me encanta el ruido suave de la radio vieja."
+  },
+  {
+   "n": 26,
+   "titulo": "深夜の待合室",
+   "en": "Midnight Waiting Room",
+   "estilo": "Jazz de medianoche",
+   "archivo": "canciones/26-midnight-waiting-room.m4a",
+   "seg": 180,
+   "nota": "Recuerdo el aroma del café caliente."
+  },
+  {
+   "n": 27,
+   "titulo": "枕元のピクセル",
+   "en": "Bedside Pixels",
+   "estilo": "Chiptune suave",
+   "archivo": "canciones/27-bedside-pixels.m4a",
+   "seg": 180,
+   "nota": "Aún siento el clic de los botones."
+  },
+  {
+   "n": 28,
+   "titulo": "黄昏の街角",
+   "en": "Twilight Street Corner",
+   "estilo": "Pueblo de RPG",
+   "archivo": "canciones/28-twilight-street-corner.m4a",
+   "seg": 180,
+   "nota": "Escucho el cassette mientras cae el sol."
+  },
+  {
+   "n": 29,
+   "titulo": "遠い街の灯り",
+   "en": "Distant City Lights",
+   "estilo": "City pop lento",
+   "archivo": "canciones/29-distant-city-lights.m4a",
+   "seg": 180,
+   "nota": "El suave balanceo del tren me da mucha paz."
+  },
+  {
+   "n": 31,
+   "titulo": "終電の微光",
+   "en": "Last Train Glow",
+   "estilo": "Tren nocturno",
+   "archivo": "canciones/31-last-train-glow.m4a",
+   "seg": 180,
+   "nota": "Siento el suave balanceo del vagón."
+  },
+  {
+   "n": 32,
+   "titulo": "蝉の遠い響き",
+   "en": "Distant Cicada Echoes",
+   "estilo": "Verano y cigarras",
+   "archivo": "canciones/32-distant-cicada-echoes.m4a",
+   "seg": 180,
+   "nota": "Siento el calor del asfalto y el zumbido de las alas."
+  },
+  {
+   "n": 33,
+   "titulo": "夜更けの鉛筆",
+   "en": "Late Night Pencil",
+   "estilo": "Piano para estudiar",
+   "archivo": "canciones/33-late-night-pencil.m4a",
+   "seg": 180,
+   "nota": "Me gusta el suave roce del papel."
+  },
+  {
+   "n": 34,
+   "titulo": "下北の昼下がり",
+   "en": "Shimokita Afternoon",
+   "estilo": "Café",
+   "archivo": "canciones/34-shimokita-afternoon.m4a",
+   "seg": 180,
+   "nota": "Me gusta el aroma del café y el papel viejo."
+  },
+  {
+   "n": 35,
+   "titulo": "眠れる筐体",
+   "en": "The Sleeping Cabinet",
+   "estilo": "Arcade dormido",
+   "archivo": "canciones/35-the-sleeping-cabinet.m4a",
+   "seg": 180,
+   "nota": "El eco de los bits me arrulla al dormir."
+  },
+  {
+   "n": 38,
+   "titulo": "宵の駅の吐息",
+   "en": "Night Station's Sigh",
+   "estilo": "Jazz de medianoche",
+   "archivo": "canciones/38-night-station-s-sigh.m4a",
+   "seg": 180,
+   "nota": "El calor del café en mis manos me calma."
+  },
+  {
+   "n": 39,
+   "titulo": "布団の淡い光",
+   "en": "Futon Glow",
+   "estilo": "Chiptune suave",
+   "archivo": "canciones/39-futon-glow.m4a",
+   "seg": 180,
+   "nota": "Me encantaba el clic de las pilas en la noche."
+  },
+  {
+   "n": 40,
+   "titulo": "里の黄昏",
+   "en": "Village at Dusk",
+   "estilo": "Pueblo de RPG",
+   "archivo": "canciones/40-village-at-dusk.m4a",
+   "seg": 180,
+   "nota": "Siento el calor del sol en mi cara."
+  },
+  {
+   "n": 43,
+   "titulo": "深夜の軌跡",
+   "en": "Midnight Traces",
+   "estilo": "Tren nocturno",
+   "archivo": "canciones/43-midnight-traces.m4a",
+   "seg": 180,
+   "nota": "El suave balanceo del tren me calma."
+  },
+  {
+   "n": 44,
+   "titulo": "蝉の微熱",
+   "en": "Cicada's Lingering Heat",
+   "estilo": "Verano y cigarras",
+   "archivo": "canciones/44-cicada-s-lingering-heat.m4a",
+   "seg": 180,
+   "nota": "Siento el sol suave en mi piel de verano."
+  },
+  {
+   "n": 45,
+   "titulo": "夜明け前のページ",
+   "en": "Pages Before Dawn",
+   "estilo": "Piano para estudiar",
+   "archivo": "canciones/45-pages-before-dawn.m4a",
+   "seg": 180,
+   "nota": "El suave calor de la lámpara me calma."
+  },
+  {
+   "n": 46,
+   "titulo": "坂の間の珈琲",
+   "en": "Coffee on the Slope",
+   "estilo": "Café",
+   "archivo": "canciones/46-coffee-on-the-slope.m4a",
+   "seg": 180,
+   "nota": "Me encanta el aroma del café en las tardes."
+  },
+  {
+   "n": 47,
+   "titulo": "最後のコイン",
+   "en": "The Last Coin",
+   "estilo": "Arcade dormido",
+   "archivo": "canciones/47-the-last-coin.m4a",
+   "seg": 180,
+   "nota": "Siento el zumbido suave de las máquinas."
+  },
+  {
+   "n": 50,
+   "titulo": "夜の余白",
+   "en": "Night's Margin",
+   "estilo": "Jazz de medianoche",
+   "archivo": "canciones/50-night-s-margin.m4a",
+   "seg": 180,
+   "nota": "Me gusta el olor a papel viejo."
+  },
+  {
+   "n": 53,
+   "titulo": "揺れる街の灯",
+   "en": "Swaying City Lights",
+   "estilo": "City pop lento",
+   "archivo": "canciones/53-swaying-city-lights.m4a",
+   "seg": 180,
+   "nota": "Amo el suave balanceo del tren."
+  },
+  {
+   "n": 54,
+   "titulo": "雪の炬燵の静けさ",
+   "en": "Quietness of Snowy Kotatsu",
+   "estilo": "Invierno",
+   "archivo": "canciones/54-quietness-of-snowy-kotatsu.m4a",
+   "seg": 180,
+   "nota": "Siento el calor del té en mis manos."
+  },
+  {
+   "n": 58,
+   "titulo": "下北の片隅",
+   "en": "A Corner of Shimokita",
+   "estilo": "Café",
+   "archivo": "canciones/58-a-corner-of-shimokita.m4a",
+   "seg": 180,
+   "nota": "Me gusta el olor a café tostado."
+  },
+  {
+   "n": 61,
+   "titulo": "雨音とノートの頁",
+   "en": "Rain and Notebook Pages",
+   "estilo": "Lluvia en la ventana",
+   "archivo": "canciones/61-rain-and-notebook-pages.m4a",
+   "seg": 180,
+   "nota": "Siento el aroma de la tinta bajo la lluvia."
+  },
+  {
+   "n": 62,
+   "titulo": "宵の駅舎の夢",
+   "en": "Evening Station Dream",
+   "estilo": "Jazz de medianoche",
+   "archivo": "canciones/62-evening-station-dream.m4a",
+   "seg": 180,
+   "nota": "El aroma de un café en la estación."
+  },
+  {
+   "n": 63,
+   "titulo": "夢心地のドット",
+   "en": "Dreamy Pixels",
+   "estilo": "Chiptune suave",
+   "archivo": "canciones/63-dreamy-pixels.m4a",
+   "seg": 180,
+   "nota": "Me encantaba el brillo del juego en la cama."
+  },
+  {
+   "n": 64,
+   "titulo": "坂の夕暮れ",
+   "en": "Dusk on the Slope",
+   "estilo": "Pueblo de RPG",
+   "archivo": "canciones/64-dusk-on-the-slope.m4a",
+   "seg": 180,
+   "nota": "Amo el olor a pan caliente al caer la tarde."
+  },
+  {
+   "n": 65,
+   "titulo": "揺れる街影",
+   "en": "Swaying City Shadows",
+   "estilo": "City pop lento",
+   "archivo": "canciones/65-swaying-city-shadows.m4a",
+   "seg": 180,
+   "nota": "El suave traqueteo me arrullaba por la noche."
+  },
+  {
+   "n": 69,
+   "titulo": "卓上の明かり",
+   "en": "Light on the Table",
+   "estilo": "Piano para estudiar",
+   "archivo": "canciones/69-light-on-the-table.m4a",
+   "seg": 180,
+   "nota": "El calor de la lámpara me acompaña."
+  },
+  {
+   "n": 72,
+   "titulo": "1998の周波数",
+   "en": "1998 Frequency",
+   "estilo": "Radio AM",
+   "archivo": "canciones/72-1998-frequency.m4a",
+   "seg": 180,
+   "nota": "Siento el calor de la radio en mis manos."
+  },
+  {
+   "n": 75,
+   "titulo": "枕元の冒険",
+   "en": "Pillowside Adventure",
+   "estilo": "Chiptune suave",
+   "archivo": "canciones/75-pillowside-adventure.m4a",
+   "seg": 180,
+   "nota": "Me sentía tan segura con mi GameBoy."
+  },
+  {
+   "n": 76,
+   "titulo": "街の夕映え",
+   "en": "Town's Sunset Glow",
+   "estilo": "Pueblo de RPG",
+   "archivo": "canciones/76-town-s-sunset-glow.m4a",
+   "seg": 180,
+   "nota": "Recuerdo el sol pintando las calles de oro."
+  },
+  {
+   "n": 77,
+   "titulo": "揺れる窓の風景",
+   "en": "Scenery Through a Swaying Window",
+   "estilo": "City pop lento",
+   "archivo": "canciones/77-scenery-through-a-swaying-window.m4a",
+   "seg": 180,
+   "nota": "Siento la brisa fresca del tren en mi piel."
+  },
+  {
+   "n": 79,
+   "titulo": "街を渡る終電",
+   "en": "The Last Train Crossing",
+   "estilo": "Tren nocturno",
+   "archivo": "canciones/79-the-last-train-crossing.m4a",
+   "seg": 180,
+   "nota": "Siento el suave balanceo del vagón en la noche."
+  },
+  {
+   "n": 84,
+   "titulo": "部屋の古いさざめき",
+   "en": "Old Room Murmurs",
+   "estilo": "Radio AM",
+   "archivo": "canciones/84-old-room-murmurs.m4a",
+   "seg": 180,
+   "nota": "Siento el calor del cassette en mis manos."
+  },
+  {
+   "n": 90,
+   "titulo": "雪の日の炬燵",
+   "en": "Kotatsu in the Snow",
+   "estilo": "Invierno",
+   "archivo": "canciones/90-kotatsu-in-the-snow.m4a",
+   "seg": 180,
+   "nota": "Me refugio en el calor del kotatsu."
+  }
+ ]
+}
