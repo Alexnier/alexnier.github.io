@@ -14,7 +14,7 @@
    "hora": "18:00",
    "hora_txt": "6:00 PM",
    "cambiada": false,
-   "juego": "Dragon Quest Viii"
+   "juego": "Dragon Quest VIII"
   },
   {
    "dia": "SÁB",
@@ -78,7 +78,7 @@
  "proximo": {
   "fecha": "2026-12-18",
   "hora_txt": "6:00 PM",
-  "juego": "Dragon Quest Viii",
+  "juego": "Dragon Quest VIII",
   "inicio": "2026-12-18T18:00:00-08:00"
  }
 }
