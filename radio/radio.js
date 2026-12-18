@@ -1,8 +1,9 @@
 /* ALEXNIER · RADIO LUMI 77–98 (12 dic 2026; Alex: «80 canciones de todos los años de Lumi, un reproductor como una radio en la página
    y ese mismo radio en mis directos»; y luego: «pensaba que iban a salir en la página principal… como canción principal en la página
    con la posibilidad de bajarle sonido y pausarla»). Las canciones las hace studio/radio_lumi.py (ACE-Step + letras de Gemma, todas
-   en japonés) y escribe radio/radio.json: {nombre, canciones: [{n, titulo, genero, anio, idioma, archivo, seg}]}. Quién manda: ese
-   archivo. Mientras se graban, se publican de a poco (las que ya están).
+   en japonés) y escribe radio/radio.json: {nombre, canciones: [{n, titulo, en, genero, anio, idioma, archivo, seg}]}. Quién manda: ese
+   archivo. 18 dic 2026 (Alex: «que tengan entre comillas su nombre en inglés para que la gente las identifique»): «en» = el título en
+   inglés; en todas las vistas la canción sale como `título “English title”` (nom()). Mientras se graban, se publican de a poco (las que ya están).
    UNA sola radio por página (un solo <audio>); cada forma es una vista de la misma radio. Formas (atributo data-radio):
      · "" (página radio/): radio completa con dial de años, controles, volumen y la lista con filtro por género.
      · "mini" (portada): barra grande con ▶, canción actual y «Abrir la radio».
@@ -22,6 +23,7 @@
   const RAIZ = new URL('.', document.currentScript.src).href;   // …/radio/
   const VOL = .6, VOL_FONDO = .3, FONDO = true, LETRERO_SEG = 12, GUARDA = 'alexnier-radio', GUARDA_VOL = 'alexnier-radio-vol';
   const e = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const nom = c => c.en ? `${c.titulo} “${c.en}”` : c.titulo;   // 18 dic 2026: título + nombre en inglés entre comillas
   const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const q = new URLSearchParams(location.search);
   const leer = () => { try { return JSON.parse(localStorage.getItem(GUARDA)) || {}; } catch (_) { return {}; } };
@@ -39,7 +41,7 @@
     if (desde) au.addEventListener('loadedmetadata', () => { au.currentTime = Math.min(desde, (au.duration || desde + 1) - 1); }, { once: true });
     if (!R.obs) guardar({ n, t: desde });
     if (tocar) R.tocar(); pintar();
-    if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: c.titulo, artist: `Radio Lumi · ${c.genero} ${c.anio}`, album: 'Radio Lumi 77–98' });
+    if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: nom(c), artist: `Radio Lumi · ${c.genero} ${c.anio}`, album: 'Radio Lumi 77–98' });
   };
   R.tocar = () => { if (!R.actual) return R.poner(orden[0]); if (!R.obs) guardar({ pausada: false }); au.play().catch(() => {}); };
   R.pausar = () => { au.pause(); if (!R.obs) guardar({ pausada: true }); };
@@ -62,17 +64,17 @@
     raiz.innerHTML = `<div class="ro"><small>AHORA SUENA · ラジオ</small><b></b><i></i></div>`;
     let quita = 0, ya = null;
     R.vistas.push(() => { if (!R.actual || ya === R.actual) return; ya = R.actual;
-      raiz.querySelector('b').textContent = R.actual.titulo; raiz.querySelector('i').textContent = `Radio Lumi · ${R.actual.genero} · ${R.actual.anio}`;
+      raiz.querySelector('b').textContent = nom(R.actual); raiz.querySelector('i').textContent = `Radio Lumi · ${R.actual.genero} · ${R.actual.anio}`;
       const ro = raiz.querySelector('.ro'); ro.classList.add('ve'); clearTimeout(quita); quita = setTimeout(() => ro.classList.remove('ve'), LETRERO_SEG * 1000); });
     R.poner(orden[0]);
   }
   function vistaMini(raiz) {
     raiz.innerHTML = `<div class="rm papel"><button class="rm-play" type="button" aria-label="Tocar o pausar">▶</button><span class="rm-ond" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span class="rm-t"><small>RADIO LUMI 77–98 · ラジオ</small><b>La estación de Lumi: 80 canciones de sus años</b><i>Toca ▶ para escucharla</i></span>
+      <span class="rm-t"><small>RADIO LUMI 77–98 · ラジオ</small><b>La estación de Lumi: ${R.lista.length} canciones de sus años</b><i>Toca ▶ para escucharla</i></span>
       <button class="boton chico rm-sig" type="button" aria-label="Siguiente">⏭</button><a class="boton chico" href="radio/">Abrir la radio</a></div>`;
     raiz.querySelector('.rm-play').onclick = R.alternar; raiz.querySelector('.rm-sig').onclick = R.sig;
     R.vistas.push(() => { raiz.querySelector('.rm-play').textContent = au.paused ? '▶' : '❚❚'; raiz.querySelector('.rm').classList.toggle('suena', !au.paused);
-      if (R.actual) { raiz.querySelector('b').textContent = R.actual.titulo; raiz.querySelector('.rm-t i').textContent = `${R.actual.genero} · ${R.actual.anio}`; } });
+      if (R.actual) { raiz.querySelector('b').textContent = nom(R.actual); raiz.querySelector('.rm-t i').textContent = `${R.actual.genero} · ${R.actual.anio}`; } });
   }
   function vistaFlota() {
     const d = document.createElement('div'); d.className = 'rf' + (leer().chica ? ' chica' : ''); d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Radio Lumi');
@@ -89,7 +91,7 @@
     d.querySelector('.rf-min').onclick = () => { d.classList.add('chica'); guardar({ chica: true }); };
     vol.oninput = () => R.volumen(+vol.value);
     R.vistas.push(() => { d.querySelector('.rf-play').textContent = au.paused ? '▶' : '❚❚'; d.classList.toggle('suena', !au.paused); vol.value = au.volume;
-      if (R.actual) d.querySelector('.rf-t b').textContent = `${R.actual.titulo} · ${R.actual.anio}`; });
+      if (R.actual) d.querySelector('.rf-t b').textContent = `${nom(R.actual)} · ${R.actual.anio}`; });
   }
   function vistaCompleta(raiz) {
     raiz.innerHTML = `<div class="rc">
@@ -105,13 +107,13 @@
     R.vistas.push(() => {
       $('rc-play').textContent = au.paused ? '▶' : '❚❚'; $('rc-vol').value = au.volume;
       if (!R.actual) return;
-      $('rc-tit').textContent = R.actual.titulo; $('rc-gen').textContent = `${R.actual.genero} · RADIO LUMI`; $('rc-anio').textContent = R.actual.anio;
+      $('rc-tit').textContent = nom(R.actual); $('rc-gen').textContent = `${R.actual.genero} · RADIO LUMI`; $('rc-anio').textContent = R.actual.anio;
       raiz.querySelector('.rc-aguja').style.left = `${(R.actual.anio - 1977) / 21 * 100}%`;
       raiz.querySelectorAll('[data-n]').forEach(li => li.classList.toggle('ahora', +li.dataset.n === R.actual.n));
       raiz.querySelector('.rc-equipo').classList.toggle('suena', !au.paused);
     });
     const pintarLista = () => { $('rc-lista').innerHTML = R.lista.filter(c => !R.filtro || c.genero === R.filtro).sort((a, b) => a.anio - b.anio || a.n - b.n)
-      .map(c => `<li data-n="${c.n}"><button type="button"><em>${c.anio}</em><b>${e(c.titulo)}</b><span>${e(c.genero)}</span><i>${mmss(c.seg)}</i></button></li>`).join(''); pintar(); };
+      .map(c => `<li data-n="${c.n}"><button type="button"><em>${c.anio}</em><b>${e(nom(c))}</b><span>${e(c.genero)}</span><i>${mmss(c.seg)}</i></button></li>`).join(''); pintar(); };
     $('rc-lista').onclick = ev => { const li = ev.target.closest('[data-n]'); if (li) R.elegir(+li.dataset.n); };
     $('rc-play').onclick = R.alternar; $('rc-sig').onclick = R.sig; $('rc-ant').onclick = R.ant;
     raiz.querySelector('.rc-gens').onclick = ev => { const b = ev.target.closest('[data-g]'); if (!b) return; R.filtro = b.dataset.g;
