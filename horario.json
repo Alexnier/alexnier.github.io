@@ -1,5 +1,5 @@
 {
- "titulo": "Martes a sábado",
+ "titulo": "Martes, Jueves, Viernes, Sábado",
  "base": {
   "h": 18,
   "m": 0
@@ -69,12 +69,10 @@
    "dia": "MIÉ",
    "fecha": "23/12",
    "hoy": false,
-   "tipo": "directo",
-   "texto": "Directo",
-   "hora": "18:00",
-   "hora_txt": "6:00 PM",
-   "cambiada": false,
-   "juego": "Dragon Quest VIII"
+   "tipo": "amigo",
+   "texto": "Game Effect",
+   "nota": "Parasite Eve · 5:00 PM (7:00 PM CDMX)",
+   "enlace": "https://www.youtube.com/@GameEffectMX"
   }
  ],
  "proximo": {
