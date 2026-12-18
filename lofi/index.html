@@ -1,0 +1,41 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<title>Lumi Lofi · ルミ ローファイ · ALEXNIER</title>
+<meta name="description" content="Música lofi para estudiar, trabajar o jugar con Lumi: una noche de lluvia en su cuarto de Koenji, Tokio, 1998.">
+<meta property="og:title" content="Lumi Lofi · ルミ ローファイ"><meta property="og:description" content="Música lofi para estudiar, trabajar o jugar con Lumi: una noche de lluvia en su cuarto de Koenji, Tokio, 1998.">
+<meta property="og:image" content="https://alexnier.github.io/lofi/escena.webp"><meta name="theme-color" content="#0D0716">
+<link rel="icon" href="img/avatar.webp"><link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="lofi/lofi.css?v=1">
+<!-- 18 dic 2026 · LUMI LOFI (Alex: «un lofi Lumi para que la gente pueda entrar a escuchar música»). Una noche de lluvia en el cuarto
+     de Lumi en Koenji (1998) con música lofi sin voz. Las canciones las hace studio/lofi_lumi.py y escribe lofi/lofi.json (manda).
+     Esta página NO carga comun.js: aquí no suena la radio flotante del sitio (sería otra música encima). Lógica: lofi/lofi.js
+     (ver su encabezado); estilo: lofi/lofi.css. Estilo «Canal 404» del canal (nada de Game Effect). -->
+</head><body class="lofi">
+<div class="lf-escena" id="lf-escena" aria-hidden="true">
+ <img class="lf-foto" src="lofi/escena.webp" alt="">
+ <div class="lf-noche"></div><div class="lf-monitor"></div><div class="lf-lampara"></div>
+ <canvas class="lf-lluvia" id="lf-lluvia"></canvas>
+ <div class="lf-grano"></div><div class="lf-lineas"></div>
+</div>
+<a class="lf-volver" href="./">← ALEXNIER</a>
+<div class="lf-reloj" id="lf-reloj" title="La hora en Tokio"><span class="lf-rec"></span>TOKYO <b id="lf-hora">--:--</b></div>
+<main class="lf-tarjeta" id="lf-tarjeta">
+ <span class="cinta osc lf-cinta">Lumi Lofi <small>ルミ ローファイ</small></span>
+ <p class="lf-ahora" id="lf-ahora">Toca ▶ para empezar</p>
+ <p class="lf-estilo" id="lf-estilo">Música para estudiar, trabajar o jugar · sin voz</p>
+ <div class="lf-barra"><i id="lf-avance"></i></div>
+ <div class="lf-botones">
+  <button type="button" id="lf-play" class="lf-grande" aria-label="Reproducir">▶</button>
+  <button type="button" id="lf-sig" aria-label="Siguiente">⏭</button>
+  <button type="button" id="lf-llueve" class="activo" aria-label="Sonido de lluvia" title="Sonido de lluvia">🌧</button>
+  <input type="range" id="lf-vol" min="0" max="1" step="0.01" value="0.7" aria-label="Volumen">
+  <button type="button" id="lf-lista-b" aria-label="Lista de canciones" title="Lista">☰</button>
+ </div>
+ <p class="lf-nota">Lumi también está en los directos de Alex · <a href="./">alexnier.github.io</a></p>
+</main>
+<aside class="lf-lista" id="lf-lista" hidden><div class="lf-lista-cab"><b>Canciones</b><button type="button" id="lf-lista-x" aria-label="Cerrar">✕</button></div><ol id="lf-ol"></ol></aside>
+<script src="lofi/lofi.js?v=1"></script>
+</body></html>

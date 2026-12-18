@@ -1,0 +1,59 @@
+/* 18 dic 2026 · LUMI LOFI (lofi/index.html). Estilo «Canal 404» del canal (variables de estilo.css): morado, Anton / Space Mono /
+   Zen Kaku, tarjeta de papel con sombra dura, cinta. La escena: la foto (lofi/escena.webp) llevada a la noche con capas (.lf-noche),
+   la luz del monitor que parpadea (.lf-monitor), lluvia en canvas, grano y líneas de TV. Nada de Game Effect. */
+html,body.lofi{height:100%;margin:0;overflow:hidden;background:var(--noche);color:#fff}
+.lf-escena{position:fixed;inset:0;overflow:hidden}
+.lf-foto{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;object-position:30% 40%;filter:brightness(.62) saturate(.85) contrast(1.05);
+ animation:lf-respira 18s ease-in-out infinite alternate}
+@keyframes lf-respira{from{transform:scale(1)}to{transform:scale(1.035) translateX(-.6%)}}
+.lf-noche{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,10,70,.55),rgba(13,7,22,.35) 45%,rgba(13,7,22,.8)),
+ radial-gradient(ellipse 60% 50% at 70% 35%,transparent,rgba(13,7,22,.45));mix-blend-mode:multiply}
+.lf-monitor{position:absolute;left:0;top:18%;width:42%;height:60%;background:radial-gradient(ellipse at 30% 45%,rgba(170,220,255,.45),transparent 65%);
+ mix-blend-mode:screen;animation:lf-parpadeo 4.2s steps(1) infinite}
+@keyframes lf-parpadeo{0%,100%{opacity:.9}37%{opacity:.75}38%{opacity:.95}71%{opacity:.82}}
+.lf-lampara{position:absolute;right:8%;top:0;width:40%;height:70%;background:radial-gradient(ellipse at 60% 20%,rgba(255,94,196,.22),transparent 60%);mix-blend-mode:screen}
+.lf-lluvia{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lf-grano{position:absolute;inset:-50%;opacity:.08;pointer-events:none;animation:lf-grano 1s steps(4) infinite;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+@keyframes lf-grano{0%{transform:translate(0,0)}25%{transform:translate(-5%,3%)}50%{transform:translate(4%,-4%)}75%{transform:translate(-2%,5%)}}
+.lf-lineas{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);opacity:.5}
+.lf-volver{position:fixed;left:18px;top:16px;z-index:5;font:700 .85rem var(--f-dato);color:var(--lav-clara);text-decoration:none;letter-spacing:.06em;
+ background:rgba(18,6,31,.6);padding:6px 10px;border-radius:6px}
+.lf-reloj{position:fixed;right:18px;top:16px;z-index:5;font:700 1rem var(--f-dato);letter-spacing:.12em;color:#fff;background:rgba(18,6,31,.6);
+ padding:6px 12px;border-radius:6px;display:flex;align-items:center;gap:8px}
+.lf-reloj b{font-size:1.2rem;color:var(--lav-clara)}
+.lf-rec{width:10px;height:10px;border-radius:50%;background:var(--rec);box-shadow:0 0 8px var(--rec);animation:lf-rec 1.2s steps(1) infinite}
+@keyframes lf-rec{50%{opacity:.25}}
+.lf-tarjeta{position:fixed;left:clamp(12px,3vw,40px);bottom:clamp(12px,4vh,44px);z-index:5;width:min(440px,calc(100vw - 24px));box-sizing:border-box;
+ padding:26px 22px 16px;background:var(--papel);color:var(--tinta);border:4px solid var(--tinta);border-radius:12px;box-shadow:8px 8px 0 var(--marca);
+ transition:opacity .6s}
+.lf-cinta{position:absolute;top:-18px;left:16px;transform:rotate(-2deg)}
+.lf-ahora{margin:6px 0 2px;font:400 clamp(1.3rem,3.4vw,1.75rem)/1.05 var(--f-titulo);text-transform:uppercase}
+.lf-ahora .jp{font-family:var(--f-jp);font-weight:900;text-transform:none}
+.lf-estilo{margin:4px 0 10px;font:700 .78rem/1.3 var(--f-dato);color:#4A1C7C}
+.lf-barra{height:6px;background:#e6d3f5;border:2px solid var(--tinta);border-radius:4px;overflow:hidden}
+.lf-barra i{display:block;height:100%;width:0;background:var(--marca)}
+.lf-botones{display:flex;align-items:center;gap:8px;margin-top:12px}
+.lf-botones button{width:42px;height:42px;flex:none;border:3px solid var(--tinta);border-radius:50%;background:#fff;color:var(--tinta);font-size:1.05rem;cursor:pointer;
+ box-shadow:3px 3px 0 var(--morado)}
+.lf-botones .lf-grande{width:54px;height:54px;font-size:1.4rem;background:var(--tinta);color:#fff;box-shadow:4px 4px 0 var(--rec)}
+.lf-botones button.activo{background:var(--lav-clara)}
+.lf-botones input{flex:1;min-width:60px;accent-color:var(--marca)}
+.lf-nota{margin:12px 0 0;font:700 .7rem var(--f-dato);color:#4A1C7C}.lf-nota a{color:var(--morado)}
+.lf-lista{position:fixed;right:clamp(12px,3vw,40px);bottom:clamp(12px,4vh,44px);top:70px;z-index:6;width:min(380px,calc(100vw - 24px));box-sizing:border-box;
+ display:flex;flex-direction:column;background:var(--papel);color:var(--tinta);border:4px solid var(--tinta);border-radius:12px;box-shadow:8px 8px 0 var(--marca)}
+.lf-lista[hidden]{display:none}
+.lf-lista-cab{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:3px solid var(--tinta);font:400 1.3rem var(--f-titulo);text-transform:uppercase}
+.lf-lista-cab button{border:0;background:none;font-size:1.2rem;cursor:pointer;color:var(--tinta)}
+.lf-lista ol{margin:0;padding:6px 8px 10px 36px;overflow:auto;font:700 .8rem/1.3 var(--f-dato)}
+.lf-lista li{padding:6px 4px;cursor:pointer;border-bottom:1px dashed #d9c2ee}
+.lf-lista li small{display:block;font-weight:400;color:#6a3d99}
+.lf-lista li.suena{color:var(--marca)}
+body.lf-quieto .lf-tarjeta,body.lf-quieto .lf-volver,body.lf-quieto .lf-reloj{opacity:.12}
+body.lf-quieto .lf-tarjeta:hover{opacity:1}
+/* ?obs (fuente de navegador en OBS / el directo 24/7): sin botones, solo el letrero */
+body.lf-obs .lf-volver,body.lf-obs .lf-botones,body.lf-obs .lf-nota,body.lf-obs .lf-lista{display:none!important}
+body.lf-obs .lf-tarjeta{opacity:1!important}
+@media (max-width:560px){.lf-reloj{font-size:.8rem}.lf-tarjeta{padding-top:24px}.lf-foto{object-position:68% 30%}}
+@media (max-aspect-ratio:3/4){.lf-foto{object-position:68% 30%}}
+@media (prefers-reduced-motion:reduce){.lf-foto,.lf-grano,.lf-monitor{animation:none}}
