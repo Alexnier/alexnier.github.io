@@ -1920,6 +1920,76 @@
    "idioma": "ja",
    "archivo": "canciones/193-cancion.m4a",
    "seg": 210
+  },
+  {
+   "n": 194,
+   "titulo": "ビー玉の小宇宙",
+   "en": "Microcosmos of Marbles",
+   "genero": "Arcade FM",
+   "anio": 1989,
+   "idioma": "ja",
+   "archivo": "canciones/194-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 195,
+   "titulo": "雲上の初旅",
+   "en": "First Journey Above the Clouds",
+   "genero": "Arcade FM",
+   "anio": 1990,
+   "idioma": "ja",
+   "archivo": "canciones/195-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 196,
+   "titulo": "夜の周波数のささやき",
+   "en": "Whispers of the Night Frequency",
+   "genero": "Arcade FM",
+   "anio": 1992,
+   "idioma": "ja",
+   "archivo": "canciones/196-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 197,
+   "titulo": "オレンジ色のぬくもり",
+   "en": "Orange Warmth",
+   "genero": "Navidad J-pop",
+   "anio": 1985,
+   "idioma": "ja",
+   "archivo": "canciones/197-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 198,
+   "titulo": "水彩のぬくもり",
+   "en": "Watercolor Warmth",
+   "genero": "Navidad J-pop",
+   "anio": 1988,
+   "idioma": "ja",
+   "archivo": "canciones/198-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 199,
+   "titulo": "庭の雪だるまのワルツ",
+   "en": "Garden Snowman Waltz",
+   "genero": "Navidad J-pop",
+   "anio": 1992,
+   "idioma": "ja",
+   "archivo": "canciones/199-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 200,
+   "titulo": "銀色の手をつないで",
+   "en": "Holding Hands in Silver",
+   "genero": "Navidad J-pop",
+   "anio": 1995,
+   "idioma": "ja",
+   "archivo": "canciones/200-cancion.m4a",
+   "seg": 210
   }
  ]
 }
