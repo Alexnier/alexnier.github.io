@@ -8,11 +8,13 @@
 <link rel="apple-touch-icon" href="img/app/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="lofi/lofi.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="lofi/lofi.css?v=4">
 <!-- 18 dic 2026 · LUMI LOFI (Alex: «un lofi Lumi para que la gente pueda entrar a escuchar música»). Una noche de lluvia en el cuarto
      de Lumi en Koenji (1998) con música lofi sin voz. Las canciones las hace studio/lofi_lumi.py y escribe lofi/lofi.json (manda).
      Esta página NO carga comun.js: aquí no suena la radio flotante del sitio (sería otra música encima). Lógica: lofi/lofi.js
-     (ver su encabezado); estilo: lofi/lofi.css. Estilo «Canal 404» del canal (nada de Game Effect). -->
+     (ver su encabezado); estilo: lofi/lofi.css. Estilo «Canal 404» del canal (nada de Game Effect).
+     18 dic 2026 · botón «Míralo en vivo 24/7 en YouTube» (.lf-envivo): oculto hasta que lofi/directos.json traiga «lofi» (el enlace del
+     directo público del canal de Rumi; lo escribe `python3 studio/lofi_directo.py --enlaces`). -->
 </head><body class="lofi">
 <div class="lf-escena" id="lf-escena" aria-hidden="true">
  <img class="lf-foto" src="lofi/escena.webp" alt="">
@@ -35,8 +37,9 @@
   <input type="range" id="lf-vol" min="0" max="1" step="0.01" value="0.7" aria-label="Volumen">
   <button type="button" id="lf-lista-b" aria-label="Lista de canciones" title="Lista">☰</button>
  </div>
+ <a class="lf-envivo" id="lf-envivo" href="https://www.youtube.com/@rumikisaragi/live" target="_blank" rel="noopener" hidden><span class="lf-rec"></span>Míralo en vivo 24/7 en YouTube</a>
  <p class="lf-nota">¿Te gusta la música? <a href="https://ko-fi.com/alexnier" target="_blank" rel="noopener">☕ Invítale un café a Lumi en Ko-fi</a><br>Lumi también está en los directos de Alex · <a href="./">alexnier.github.io</a></p>
 </main>
 <aside class="lf-lista" id="lf-lista" hidden><div class="lf-lista-cab"><b>Canciones</b><button type="button" id="lf-lista-x" aria-label="Cerrar">✕</button></div><ol id="lf-ol"></ol></aside>
-<script src="lofi/lofi.js?v=2"></script>
+<script src="lofi/lofi.js?v=3"></script>
 </body></html>

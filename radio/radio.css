@@ -61,3 +61,4 @@ html.radio-obs #radio{position:fixed;left:40px;bottom:40px;margin:0;padding:0}
 .rf.chica{padding:4px;border-left-width:3px}.rf.chica>:not(.rf-play){display:none}
 @media (max-width:600px){.rf-vol{display:none}.rf{max-width:calc(100vw - 90px)}}
 @media print{.rf{display:none}}
+#rd-envivo[hidden]{display:none}   /* 18 dic 2026: el botón del directo 24/7 en YouTube queda oculto hasta que exista (radio/index.html) */

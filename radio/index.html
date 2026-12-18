@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Alexnier">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="radio/radio.css?v=2"><script src="comun.js?v=8" defer></script>
+<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="radio/radio.css?v=3"><script src="comun.js?v=8" defer></script>
 <!-- 12 dic 2026 · RADIO LUMI 77–98 (idea de Alex: una radio con la música de los años de Lumi (12 dic 2026: Alex eligió «la radio de Lumi», voces distintas, no Lumi cantando), en la página y en sus
      directos). Lógica y opciones: radio/radio.js (ver su encabezado); estilo: radio/radio.css; canciones y lista: radio/canciones/ y
      radio/radio.json (los hace studio/radio_lumi.py). En OBS: fuente de navegador con https://alexnier.github.io/radio/?obs
@@ -21,10 +21,15 @@
 </header>
 <div class="portada-sec"><span class="cinta osc"><i class="punto"></i>FM 77–98 · en vivo</span>
  <h1 class="titulo"><span data-t="RADIO">RADIO</span><span class="l2" data-t="LUMI">LUMI</span></h1>
- <p>La estación que Lumi escuchaba en su cuarto: 200 canciones de sus años, de la música disco del 77 a las baladas de dorama del 98. Todas en japonés. Prende la radio y déjala sonar.</p></div>
+ <p>La estación que Lumi escuchaba en su cuarto: 200 canciones de sus años, de la música disco del 77 a las baladas de dorama del 98. Todas en japonés. Prende la radio y déjala sonar.</p>
+ <a class="boton" id="rd-envivo" href="https://www.youtube.com/@rumikisaragi/live" target="_blank" rel="noopener" hidden>● Escúchala en vivo 24/7 en YouTube</a></div>
 <section id="radio"><div data-radio id="radio-l"></div></section>
 <footer><span>© 2026 ALEXNIER · Retro &amp; Modern Gaming</span><span><button class="instalar" type="button" hidden>⬇ Instalar la app</button><a href="patrocinios.html">Patrocinios</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="https://linktr.ee/Alexnier">Contacto</a></span></footer>
 </div>
 <script>if (/[?&]obs\b/.test(location.search)) document.getElementById('radio-l').dataset.radio = 'obs';</script>
 <script src="radio/radio.js?v=2"></script>
+<script>/* 18 dic 2026: el botón del directo 24/7 de Radio Lumi en YouTube (canal de Rumi), solo cuando lofi/directos.json trae «radio»
+   (lo escribe `python3 studio/lofi_directo.py --enlaces` al hacerse público el directo); sin eso queda oculto. En ?obs nunca sale. */
+if (!/[?&]obs\b/.test(location.search)) fetch('lofi/directos.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+  .then(d => { const b = document.getElementById('rd-envivo'); if (d.radio && b) { b.href = d.radio; b.hidden = false; } });</script>
 </body></html>

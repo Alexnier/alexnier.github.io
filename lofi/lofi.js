@@ -8,6 +8,8 @@
    4. RELOJ: la hora de Tokio (Asia/Tokyo), como si estuvieras con Lumi.
    5. QUIETO: sin mover el mouse QUIETO_SEG segundos, la tarjeta se hace casi transparente (para dejarla de fondo).
    6. ?obs (fuente de navegador en OBS o el directo 24/7 del canal de Lumi): sin botones; empieza sola. ?vol=0.5 cambia el volumen.
+   7. EN VIVO (18 dic 2026): botón «Míralo en vivo 24/7 en YouTube» si lofi/directos.json trae «lofi» (enlace del directo público del
+      canal de Rumi; lo escribe `python3 studio/lofi_directo.py --enlaces`). Sin ese archivo, oculto. En ?obs nunca sale.
    Opciones (aquí): VOL (0.7), LLUVIA_VOL (0.12), LLUVIA_GOTAS (220), QUIETO_SEG (8). */
 (() => {
   const VOL = .7, LLUVIA_VOL = .12, LLUVIA_GOTAS = 220, QUIETO_SEG = 8;
@@ -50,6 +52,8 @@
   $('lf-lista-b').onclick = () => { $('lf-lista').hidden = !$('lf-lista').hidden; };
   $('lf-lista-x').onclick = () => { $('lf-lista').hidden = true; };
   $('lf-ol').onclick = ev => { const li = ev.target.closest('li'); if (!li) return; lluviaSonido(); const n = +li.dataset.n; i = orden.indexOf(n); poner(n); };
+  // 18 dic 2026: el botón del directo 24/7 en YouTube, solo cuando lofi/directos.json trae «lofi» (lo escribe lofi_directo.py --enlaces)
+  fetch('lofi/directos.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => { if (d.lofi && !OBS) { $('lf-envivo').href = d.lofi; $('lf-envivo').hidden = false; } });
   fetch('lofi/lofi.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : { canciones: [] }).catch(() => ({ canciones: [] })).then(d => {
     lista = d.canciones || [];
     if (!lista.length) { $('lf-ahora').textContent = 'Lumi está grabando las canciones…'; $('lf-estilo').textContent = 'Vuelve en un rato: la lluvia ya está.'; return; }
