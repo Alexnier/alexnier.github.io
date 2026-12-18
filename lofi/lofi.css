@@ -39,7 +39,7 @@ html,body.lofi{height:100%;margin:0;overflow:hidden;background:var(--noche);colo
 .lf-botones .lf-grande{width:54px;height:54px;font-size:1.4rem;background:var(--tinta);color:#fff;box-shadow:4px 4px 0 var(--rec)}
 .lf-botones button.activo{background:var(--lav-clara)}
 .lf-botones input{flex:1;min-width:60px;accent-color:var(--marca)}
-.lf-nota{margin:12px 0 0;font:700 .7rem var(--f-dato);color:#4A1C7C}.lf-nota a{color:var(--morado)}
+.lf-nota{margin:12px 0 0;font:700 .7rem/1.6 var(--f-dato);color:#4A1C7C}.lf-nota a{color:var(--morado)}
 .lf-lista{position:fixed;right:clamp(12px,3vw,40px);bottom:clamp(12px,4vh,44px);top:70px;z-index:6;width:min(380px,calc(100vw - 24px));box-sizing:border-box;
  display:flex;flex-direction:column;background:var(--papel);color:var(--tinta);border:4px solid var(--tinta);border-radius:12px;box-shadow:8px 8px 0 var(--marca)}
 .lf-lista[hidden]{display:none}
