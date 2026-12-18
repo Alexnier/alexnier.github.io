@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Alexnier">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="cartas/cartas.css?v=8"><link rel="stylesheet" href="cartas/tutorial.css?v=2"><link rel="stylesheet" href="cartas/duelo.css?v=2"><script src="comun.js?v=8" defer></script>
+<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="cartas/cartas.css?v=9"><link rel="stylesheet" href="cartas/tutorial.css?v=2"><link rel="stylesheet" href="cartas/duelo.css?v=3"><script src="comun.js?v=8" defer></script>
 <script src="vincular.js?v=2"></script>
 <!-- 12 dic 2026 · DUELO CONTRA LUMI (Alex: «dale»). Se juega en el bot (integrations/cartas_duelo.py, motor = studio/cartas_sim.py):
      la página solo manda qué quieres hacer. Pide la cuenta vinculada y un mazo válido de «Mi mazo». Lógica y opciones:
@@ -46,6 +46,16 @@
    <p class="nota404" id="du-record"></p>
   </div>
  </div>
+ <!-- 18 dic 2026 · RANKING DEL MES (Alex: «el que quede en primer lugar se lleva una carta especial de Lumi»). Lo cuenta el bot
+      (integrations/cartas_duelo.py, ranking); se ve también sin cuenta. Lógica: cartas/duelo.js parte 6. -->
+ <div class="papel ficha du-prep du-rank" id="du-rank">
+  <img class="du-rank-carta" src="cartas/img/chica/lumi-campeona.webp" alt="Carta especial «Lumi, tu rival del mes»" loading="lazy">
+  <div><span class="cinta osc">🏆 Ranking de <span id="du-rank-mes">este mes</span></span>
+   <p>El #1 del mes se lleva la carta especial <b>«Lumi, tu rival del mes»</b>: no sale en sobres, no se fabrica ni se cambia. Cada victoria suma: contra Lumi <b id="du-pt-n">1</b> en Normal y <b id="du-pt-d">3</b> en Difícil, contra un fan <b id="du-pt-f">2</b> (hasta <span id="du-pt-tope">2</span> al día contra el mismo fan). Empate: gana quien llegó primero.</p></div>
+  <ol class="du-rank-lista" id="du-rank-lista"></ol>
+  <p class="nota404" id="du-rank-yo"></p>
+  <p class="nota404" id="du-rank-camp" hidden></p>
+ </div>
 </section>
 <section id="tu-juego" hidden>
  <div class="tu-barra"><h2><span class="cinta osc" id="tu-titulo">Duelo</span></h2>
@@ -67,5 +77,5 @@
 <footer><span>© 2026 ALEXNIER · Retro &amp; Modern Gaming</span><span><button class="instalar" type="button" hidden>⬇ Instalar la app</button><a href="patrocinios.html">Patrocinios</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="https://linktr.ee/Alexnier">Contacto</a></span></footer>
 </div>
 <div class="ct-modal" id="tu-ventana" hidden><div class="papel ficha tu-v"><h3 id="tu-v-t"></h3><p id="tu-v-p"></p><div id="tu-v-b"></div></div></div>
-<script src="cartas/duelo.js?v=2"></script>
+<script src="cartas/duelo.js?v=3"></script>
 </body></html>

@@ -178,3 +178,6 @@
 .rg-tipos .t-recuerdo{border-top:10px solid #22A65E}.rg-tipos .t-senal{border-top:10px solid #1E8BE6}
 @media (max-width:900px){.rg{grid-template-columns:1fr}.rg-tipos{grid-template-columns:1fr 1fr}.rg-indice{position:static}}
 .rg-botones{display:flex;flex-wrap:wrap;gap:8px}.rg-botones .boton{margin:0}
+/* 18 dic 2026 · cartas especiales en el álbum (cartas.js 4b) */
+.ct-esp .ct-n{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;font-size:.68rem}
+.ct-esp img{filter:drop-shadow(5px 5px 0 var(--rec))}

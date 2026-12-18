@@ -12,6 +12,9 @@
       en la página), «Retar» con el mazo elegido, retos recibidos (Aceptar con tu mazo elegido / Rechazar) y enviados (Cancelar).
       En el duelo, la página pregunta cada POLL_MS qué pasó (el registro "log" del bot, cada línea contada desde tu lado) y enseña el
       reloj del turno (TURNO_SEG en el bot). Al cerrar el final se avisa al bot que ya lo viste. En el menú revisa retos cada MENU_MS.
+   6. RANKING DEL MES (18 dic 2026): GET API/cartas/duelo/ranking?token= (público) → top 10, tu lugar, puntos por victoria y
+      campeones de otros meses. El #1 se lleva la carta especial lumi-campeona (la da el bot al cambiar el mes). Se pinta al abrir
+      el menú (con o sin cuenta) y al terminar un duelo la ventana dice los puntos que ganaste ("ranking_pts").
    Opciones (aquí): API, PASO_MS (1000), POLL_MS (3000), MENU_MS (10000), OBJETIVO. */
 (() => {
   const API = 'https://lumichan.tail13f4d9.ts.net/canal/fan', PASO_MS = 1000, POLL_MS = 3000, MENU_MS = 10000;
@@ -33,9 +36,23 @@
   const una = a => a[Math.floor(Math.random() * a.length)];
 
   /* ── 1. menú ── */
+  async function ranking() {
+    try {
+      const r = await pedir('/cartas/duelo/ranking?token=' + encodeURIComponent(Vincular.token() || ''));
+      $('du-rank-mes').textContent = r.mes_nombre;
+      $('du-pt-n').textContent = r.puntos.normal; $('du-pt-d').textContent = r.puntos.dificil; $('du-pt-f').textContent = r.puntos.pvp; $('du-pt-tope').textContent = r.pvp_tope;
+      $('du-rank-lista').innerHTML = r.top.map(x => `<li class="${x.yo ? 'yo' : ''}"><b>${x.pos}</b><span>${e(x.nombre)}</span><i>${x.p} ${x.p === 1 ? 'punto' : 'puntos'} · ${x.v} ${x.v === 1 ? 'victoria' : 'victorias'}</i></li>`).join('')
+        || '<li class="vacio">Nadie ha ganado este mes todavía. ¡El primer lugar está libre!</li>';
+      $('du-rank-yo').textContent = r.yo ? `Vas en el lugar ${r.yo.pos} de ${r.jugadores} con ${r.yo.p} ${r.yo.p === 1 ? 'punto' : 'puntos'}.`
+        : Vincular.token() ? 'Gana un duelo para entrar al ranking.' : 'Vincula tu cuenta para jugar y entrar al ranking.';
+      $('du-rank-camp').hidden = !r.campeones.length;
+      $('du-rank-camp').textContent = 'Campeones: ' + r.campeones.map(c => `${c.mes_nombre} — ${c.nombre} (${c.p})`).join(' · ');
+    } catch (_) { $('du-rank-yo').textContent = 'El ranking no cargó: Lumi no responde ahorita.'; }
+  }
   async function menu() {
     enJuego = false; clearInterval(sondeo);
     $('du-menu').hidden = false; $('tu-juego').hidden = true;
+    ranking();
     const tok = Vincular.token();
     $('du-sin').hidden = !!tok; $('du-ok').hidden = !tok;
     if (!tok) return;
@@ -208,11 +225,13 @@
       const t = gano ? `¡Le ganaste a ${D.rival}!` : D.ganador == null ? 'Empate.' : `${D.rival} ganó esta vez.`;
       decir(t + (D.motivo ? ' ' + D.motivo : ''));
       const cerrar = async () => { try { await pedir('/cartas/duelo/rendirse', { token: Vincular.token(), pvp: true }); } catch (_) {} P = null; };
-      return ventana(gano ? '¡Ganaste!' : D.ganador == null ? 'Empate' : 'GAME OVER', t + (D.motivo ? ' ' + D.motivo : '') + ' Cuenta para tu récord contra fans.',
+      const rk = gano ? (D.ranking_pts ? ` +${D.ranking_pts} puntos en el ranking del mes.` : ' Hoy ya no suma al ranking contra este fan.') : '';
+      return ventana(gano ? '¡Ganaste!' : D.ganador == null ? 'Empate' : 'GAME OVER', t + (D.motivo ? ' ' + D.motivo : '') + ' Cuenta para tu récord contra fans.' + rk,
         [['Volver', async () => { await cerrar(); menu(); }], ['Mis cartas', async () => { await cerrar(); location.href = 'cartas/'; }]]);
     }
     decir(D.ganador == null ? '¡Empate! Se nos acabó el tiempo.' : gano ? una(FRASES_PIERDE) : una(FRASES_GANA));
-    const premio = gano ? (D.premio ? ` Ganaste ${D.premio} monedas del canal.` : ' Ya cobraste los premios de hoy, pero la victoria cuenta para tu récord.') : '';
+    const premio = gano ? (D.premio ? ` Ganaste ${D.premio} monedas del canal.` : ' Ya cobraste los premios de hoy, pero la victoria cuenta para tu récord.')
+      + (D.ranking_pts ? ` +${D.ranking_pts} ${D.ranking_pts === 1 ? 'punto' : 'puntos'} en el ranking del mes.` : '') : '';
     ventana(gano ? '¡GAME OVER para Lumi!' : D.ganador == null ? 'Empate' : 'GAME OVER', (gano ? '¡Le ganaste a Lumi!' : D.ganador == null ? 'Nadie ganó.' : 'Lumi ganó esta vez.') + premio,
       [['Otro duelo', () => menu()], ['Mis cartas', () => { location.href = 'cartas/'; }]]);
   }

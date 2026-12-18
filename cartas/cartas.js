@@ -16,6 +16,9 @@
    5b. SOBRE DE SUSCRIPTOR (12 dic 2026, #suscriptor): «Ya me suscribí: dame mi sobre» → API/cartas/suscriptor {token}. El bot
       revisa en YouTube que su canal (el del comentario con que se vinculó) esté suscrito a Alexnier y suma 1 a «gratis» una vez.
       Mensajes por «motivo» en SUB_MSG (privado, no_suscrito, sin_canal, espera, error, ya). Con «sub» = true el botón se oculta.
+   4b. ESPECIALES (18 dic 2026): las cartas que no son de la serie (cartas/especiales.json, las copia studio/cartas_web.py; hoy el
+      premio del ranking de duelos del mes, cartas/duelo.html) salen al principio del álbum si las tienes (API/cartas → especiales:
+      [{id, mes, p}]), con el mes en que la ganaste. Solo se ven: no se deshacen, fabrican ni cambian.
    6. window.Cartas: lo comparte con cartas/mazo.js (la pestaña «Mi mazo»): yo(), cat(), porId(id), cambio(fn), poner(estado), pedir, img.
    Opciones (aquí): API, SERIE. */
 (() => {
@@ -28,7 +31,9 @@
   const img = (id, chica) => `cartas/img/${chica ? 'chica/' : ''}${id}.webp`;
   const pedir = (ruta, datos) => fetch(API + ruta, datos ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) } : { cache: 'no-store' })
     .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok || j.error) throw new Error(j.error || 'No se pudo.'); return j; });
-  let cat = [], porId = {}, yo = null, filtro = 'todas';
+  let cat = [], porId = {}, yo = null, filtro = 'todas', esp = {};
+  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const mesN = m => { const [a, n] = String(m).split('-'); return `${MESES[+n - 1] || ''} ${a}`; };
   const SUB_MSG = {
     dado: '¡Gracias por suscribirte! Ya tienes un sobre de regalo: ábrelo arriba.',
     ya: 'Ya recibiste tu sobre de suscriptor. ¡Gracias!',
@@ -42,6 +47,7 @@
   async function cargarCatalogo() {
     const d = await (await fetch(`cartas/${SERIE}.json`, { cache: 'no-cache' })).json();
     cat = d.cartas; porId = Object.fromEntries(cat.map(c => [c.id, c]));
+    try { esp = Object.fromEntries((await (await fetch('cartas/especiales.json', { cache: 'no-cache' })).json()).cartas.map(c => [c.id, c])); } catch (_) { esp = {}; }
   }
 
   /* ── 2. colección ── */
@@ -77,7 +83,9 @@
   /* ── 4. álbum ── */
   function album() {
     const tipo = $('ct-tipo').value;
-    $('ct-grid').innerHTML = cat.filter(c => {
+    const mias = (yo && yo.especiales || []).filter(x => esp[x.id] && !tipo && (filtro === 'todas' || filtro === 'tengo'));
+    $('ct-grid').innerHTML = mias.map((x, i) => `<button type="button" class="ct-celda ct-esp" data-esp="${i}" aria-label="${e(esp[x.id].nombre)}, ${e(mesN(x.mes))}">
+        <img src="${img(x.id, true)}" alt="" loading="lazy"><span class="ct-n">🏆 ${e(mesN(x.mes))}</span></button>`).join('') + cat.filter(c => {
       const n = yo ? (yo.c[c.id] || 0) : 0;
       return (!tipo || c.tipo === tipo) && (filtro === 'todas' || (filtro === 'tengo' && n) || (filtro === 'faltan' && !n) || (filtro === 'rep' && n > 1));
     }).map(c => {
@@ -90,7 +98,14 @@
     filtro = b.dataset.f; document.querySelectorAll('.ct-filtros [data-f]').forEach(x => x.classList.toggle('activo', x === b)); album();
   });
   $('ct-tipo').onchange = album;
-  $('ct-grid').onclick = ev => { const b = ev.target.closest('.ct-celda'); if (b) grande(b.dataset.id); };
+  $('ct-grid').onclick = ev => { const b = ev.target.closest('.ct-celda'); if (b) b.dataset.esp ? especial(b.dataset.esp) : grande(b.dataset.id); };
+  function especial(i) {
+    const x = (yo.especiales || []).filter(x => esp[x.id])[+i], c = esp[x.id], g = $('ct-grande');
+    g.className = 'ct-grande holo legendaria'; g.innerHTML = `<img src="${img(x.id)}" alt="${e(c.nombre)}">`; holo(g);
+    $('ct-info').innerHTML = `<h3>${e(c.nombre)}</h3><p><b>Carta especial</b> · 🏆 Campeón del ranking de duelos de ${e(mesN(x.mes))} con ${x.p} puntos.</p>
+      <p>${e(c.habilidad)}</p><p class="nota404"><a href="cartas/duelo.html">Ver el ranking de este mes</a></p>`;
+    $('ct-modal').hidden = false;
+  }
 
   /* carta en grande + chispas */
   function holo(el) {

@@ -1,0 +1,18 @@
+{
+"serie": "Especial",
+"cartas": [
+{
+"id": "lumi-campeona",
+"num": 1,
+"nombre": "Lumi, tu rival del mes",
+"kana": "今月のライバル",
+"tipo": "lumi",
+"rareza": "legendaria",
+"energia": 4,
+"poder": 8,
+"guardia": 6,
+"habilidad": "Trofeo: solo la tiene quien quedó #1 en el ranking de duelos del mes. No se vende, no se cambia y no se fabrica.",
+"frase": "Me ganaste limpio. ¿Revancha el próximo mes?"
+}
+]
+}

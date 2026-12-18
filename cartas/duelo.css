@@ -24,3 +24,16 @@
 .du-fila b{flex:1}.du-fila .boton{margin:0}.du-fila i{font-style:normal;font-size:.75rem;color:#3a1566}
 .du-punto{width:10px;height:10px;border-radius:50%;background:#bbb;border:2px solid var(--tinta)}.du-punto.on{background:#3ddc84}
 .du-reloj{font:700 .9rem var(--f-dato);color:#ffd84d}
+/* 18 dic 2026 · RANKING DEL MES (duelo.html #du-rank) */
+.du-rank{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start}
+.du-rank-carta{grid-row:span 4;width:clamp(110px,22vw,170px);border-radius:9px;transform:rotate(-3deg);filter:drop-shadow(5px 5px 0 var(--tinta))}
+.du-rank p{margin:8px 0 4px}
+.du-rank-lista{list-style:none;margin:4px 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.du-rank-lista li{display:grid;grid-template-columns:2.1em 1fr auto;align-items:center;gap:10px;padding:5px 10px;background:#fff;border:2px solid var(--tinta);border-radius:8px}
+.du-rank-lista li b{font:400 1.3rem var(--f-titulo);color:var(--morado)}
+.du-rank-lista li:first-child{background:var(--tinta);color:#fff;box-shadow:4px 4px 0 var(--marca)}.du-rank-lista li:first-child b{color:var(--lav-clara)}
+.du-rank-lista li span{font:700 .95rem var(--f-dato);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.du-rank-lista li i{font:700 .72rem var(--f-dato);font-style:normal;opacity:.8}
+.du-rank-lista li.yo{outline:3px solid var(--rec);outline-offset:1px}
+.du-rank-lista li.vacio{display:block;font:700 .85rem var(--f-dato)}
+@media (max-width:560px){.du-rank{grid-template-columns:1fr}.du-rank-carta{grid-row:auto;justify-self:center}.du-rank-lista li{grid-template-columns:2em 1fr}.du-rank-lista li i{grid-column:2}}
