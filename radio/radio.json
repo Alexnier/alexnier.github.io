@@ -1300,6 +1300,156 @@
    "idioma": "ja",
    "archivo": "canciones/130-cancion.m4a",
    "seg": 210
+  },
+  {
+   "n": 131,
+   "titulo": "宵の紅き灯火",
+   "en": "Crimson Light of the Night",
+   "genero": "Chiptune de Famicom",
+   "anio": 1987,
+   "idioma": "ja",
+   "archivo": "canciones/131-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 132,
+   "titulo": "幸楽園の遊園地夢幻",
+   "en": "Kōrakuen's Amusement Park Fantasy",
+   "genero": "Chiptune de Famicom",
+   "anio": 1988,
+   "idioma": "ja",
+   "archivo": "canciones/132-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 133,
+   "titulo": "空港へのオレンジ・ライン",
+   "en": "Orange Line to the Airport",
+   "genero": "Balada kayō 80s",
+   "anio": 1985,
+   "idioma": "ja",
+   "archivo": "canciones/133-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 134,
+   "titulo": "ベランダの紙飛行機",
+   "en": "Paper Plane from the Balcony",
+   "genero": "Balada kayō 80s",
+   "anio": 1987,
+   "idioma": "ja",
+   "archivo": "canciones/134-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 135,
+   "titulo": "ページに刻む約束",
+   "en": "Promises on the Page",
+   "genero": "Balada kayō 80s",
+   "anio": 1987,
+   "idioma": "ja",
+   "archivo": "canciones/135-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 136,
+   "titulo": "秘密の電子の音色",
+   "en": "Secret Electronic Tones",
+   "genero": "Balada kayō 80s",
+   "anio": 1989,
+   "idioma": "ja",
+   "archivo": "canciones/136-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 137,
+   "titulo": "筆跡のメロディ",
+   "en": "Melody of the Brush",
+   "genero": "Eurobeat",
+   "anio": 1989,
+   "idioma": "ja",
+   "archivo": "canciones/137-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 138,
+   "titulo": "模型の魔法、小さな世界",
+   "en": "Model Magic",
+   "genero": "Eurobeat",
+   "anio": 1992,
+   "idioma": "ja",
+   "archivo": "canciones/138-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 139,
+   "titulo": "プラスチック・ドリーム",
+   "en": "Plastic Dream",
+   "genero": "Eurobeat",
+   "anio": 1994,
+   "idioma": "ja",
+   "archivo": "canciones/139-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 140,
+   "titulo": "月曜日の魔法のページ",
+   "en": "Monday's Magic Page",
+   "genero": "Eurobeat",
+   "anio": 1997,
+   "idioma": "ja",
+   "archivo": "canciones/140-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 142,
+   "titulo": "黄昏の魔法の調べ",
+   "en": "Melody of Twilight Magic",
+   "genero": "RPG de Super Famicom",
+   "anio": 1993,
+   "idioma": "ja",
+   "archivo": "canciones/142-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 143,
+   "titulo": "貸し借りした世界",
+   "en": "The Borrowed World",
+   "genero": "RPG de Super Famicom",
+   "anio": 1994,
+   "idioma": "ja",
+   "archivo": "canciones/143-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 144,
+   "titulo": "記憶の飽和点",
+   "en": "Memory Saturation Point",
+   "genero": "RPG de Super Famicom",
+   "anio": 1995,
+   "idioma": "ja",
+   "archivo": "canciones/144-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 145,
+   "titulo": "8センチのきらめき",
+   "en": "8cm Shimmer",
+   "genero": "New jack swing y R&B",
+   "anio": 1991,
+   "idioma": "ja",
+   "archivo": "canciones/145-8.m4a",
+   "seg": 210
+  },
+  {
+   "n": 146,
+   "titulo": "スキップする魔法の音",
+   "en": "Magic Skip",
+   "genero": "New jack swing y R&B",
+   "anio": 1992,
+   "idioma": "ja",
+   "archivo": "canciones/146-cancion.m4a",
+   "seg": 210
   }
  ]
 }
