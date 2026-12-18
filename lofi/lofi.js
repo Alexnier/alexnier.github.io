@@ -1,5 +1,5 @@
 /* ALEXNIER · LUMI LOFI (18 dic 2026; Alex: «un lofi Lumi para que la gente pueda entrar a escuchar música»).
-   1. CANCIONES: lofi/lofi.json ({nombre, canciones: [{n, titulo, en, estilo, archivo, seg}]}; lo escribe studio/lofi_lumi.py y
+   1. CANCIONES: lofi/lofi.json ({nombre, canciones: [{n, titulo, en, estilo, archivo, seg[, nota]}]}; lo escribe studio/lofi_lumi.py y
       manda). Cada una sale como `título “English title”` (como la radio). Siempre en aleatorio sin repetir hasta oírlas todas, y
       la siguiente al terminar. Si todavía no hay canciones, lo dice.
    2. LLUVIA: se ve (canvas, LLUVIA_GOTAS gotas) y se oye (ruido filtrado con WebAudio, sin archivos; volumen LLUVIA_VOL). El botón
@@ -28,6 +28,7 @@
     actual = lista.find(c => c.n === n); if (!actual) return;
     au.src = 'lofi/' + actual.archivo; au.play().catch(() => {});
     $('lf-ahora').innerHTML = nom(actual); $('lf-estilo').textContent = `${actual.estilo} · Lumi Lofi`;
+    $('lf-dice').textContent = actual.nota ? `Lumi: «${actual.nota}»` : '';   // 18 dic 2026: la nota de Lumi (lofi.json → nota)
     if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: `${actual.titulo} “${actual.en}”`, artist: 'Lumi Lofi', album: 'ルミ ローファイ',
       artwork: [{ src: new URL('lofi/escena-chica.webp', document.baseURI).href, sizes: '960x540', type: 'image/webp' }] });
     document.querySelectorAll('#lf-ol li').forEach(li => li.classList.toggle('suena', +li.dataset.n === n));
