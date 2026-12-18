@@ -164,6 +164,15 @@
    "nota": "Siento el calor del té mientras cae la nieve."
   },
   {
+   "n": 19,
+   "titulo": "深夜の残像",
+   "en": "Night Traces",
+   "estilo": "Tren nocturno",
+   "archivo": "canciones/19-night-traces.m4a",
+   "seg": 180,
+   "nota": "Aún recuerdo el calor del cristal en mis dedos."
+  },
+  {
    "n": 20,
    "titulo": "夏の陽だまり",
    "en": "Summer Sunspot",
@@ -182,6 +191,15 @@
    "nota": "Siento el calor de la lámpara en mis manos."
   },
   {
+   "n": 22,
+   "titulo": "下北の琥珀色",
+   "en": "Shimokitazawa Amber",
+   "estilo": "Café",
+   "archivo": "canciones/22-shimokitazawa-amber.m4a",
+   "seg": 180,
+   "nota": "Amo el olor a café y los discos de vinilo."
+  },
+  {
    "n": 23,
    "titulo": "電子のまどろみ",
    "en": "Electronic Slumber",
@@ -198,6 +216,15 @@
    "archivo": "canciones/24-room-of-old-frequencies.m4a",
    "seg": 180,
    "nota": "Me encanta el ruido suave de la radio vieja."
+  },
+  {
+   "n": 25,
+   "titulo": "高円寺、雨の机",
+   "en": "Koenji, Rain on the Desk",
+   "estilo": "Lluvia en la ventana",
+   "archivo": "canciones/25-koenji-rain-on-the-desk.m4a",
+   "seg": 180,
+   "nota": "Me gusta el sonido del papel y la lluvia."
   },
   {
    "n": 26,
@@ -234,6 +261,15 @@
    "archivo": "canciones/29-distant-city-lights.m4a",
    "seg": 180,
    "nota": "El suave balanceo del tren me da mucha paz."
+  },
+  {
+   "n": 30,
+   "titulo": "雪の湯気",
+   "en": "Snowy Steam",
+   "estilo": "Invierno",
+   "archivo": "canciones/30-snowy-steam.m4a",
+   "seg": 180,
+   "nota": "Me gusta el calorcito del té en mis manos."
   },
   {
    "n": 31,
@@ -281,6 +317,24 @@
    "nota": "El eco de los bits me arrulla al dormir."
   },
   {
+   "n": 36,
+   "titulo": "九月のノイズ",
+   "en": "September Noise",
+   "estilo": "Radio AM",
+   "archivo": "canciones/36-september-noise.m4a",
+   "seg": 180,
+   "nota": "Aún recuerdo el calor del aire en mi cuarto."
+  },
+  {
+   "n": 37,
+   "titulo": "高円寺の雨音とペン先",
+   "en": "Koenji Rain & Pen Tip",
+   "estilo": "Lluvia en la ventana",
+   "archivo": "canciones/37-koenji-rain-pen-tip.m4a",
+   "seg": 180,
+   "nota": "Siento el olor a papel viejo y lluvia."
+  },
+  {
    "n": 38,
    "titulo": "宵の駅の吐息",
    "en": "Night Station's Sigh",
@@ -306,6 +360,24 @@
    "archivo": "canciones/40-village-at-dusk.m4a",
    "seg": 180,
    "nota": "Siento el calor del sol en mi cara."
+  },
+  {
+   "n": 41,
+   "titulo": "窓辺の回想",
+   "en": "Windowside Reflection",
+   "estilo": "City pop lento",
+   "archivo": "canciones/41-windowside-reflection.m4a",
+   "seg": 180,
+   "nota": "Aún siento el suave traqueteo del tren."
+  },
+  {
+   "n": 42,
+   "titulo": "雪の日の温もり",
+   "en": "Winter Warmth",
+   "estilo": "Invierno",
+   "archivo": "canciones/42-winter-warmth.m4a",
+   "seg": 180,
+   "nota": "Siento el calor del té mientras cae la nieve."
   },
   {
    "n": 43,
@@ -353,6 +425,24 @@
    "nota": "Siento el zumbido suave de las máquinas."
   },
   {
+   "n": 48,
+   "titulo": "九月の静かな波",
+   "en": "September's Quiet Waves",
+   "estilo": "Radio AM",
+   "archivo": "canciones/48-september-s-quiet-waves.m4a",
+   "seg": 180,
+   "nota": "Me gusta el sonido del estática en la radio."
+  },
+  {
+   "n": 49,
+   "titulo": "高円寺、雨のペン先",
+   "en": "Koenji, Rain and Pen",
+   "estilo": "Lluvia en la ventana",
+   "archivo": "canciones/49-koenji-rain-and-pen.m4a",
+   "seg": 180,
+   "nota": "Me gusta el sonido de la lluvia en mi cuaderno."
+  },
+  {
    "n": 50,
    "titulo": "夜の余白",
    "en": "Night's Margin",
@@ -360,6 +450,24 @@
    "archivo": "canciones/50-night-s-margin.m4a",
    "seg": 180,
    "nota": "Me gusta el olor a papel viejo."
+  },
+  {
+   "n": 51,
+   "titulo": "部屋の隅の電子",
+   "en": "Corner Pixels",
+   "estilo": "Chiptune suave",
+   "archivo": "canciones/51-corner-pixels.m4a",
+   "seg": 180,
+   "nota": "Siento el calor de la consola en mis manos."
+  },
+  {
+   "n": 52,
+   "titulo": "路地裏の黄昏",
+   "en": "Alleyway Dusk",
+   "estilo": "Pueblo de RPG",
+   "archivo": "canciones/52-alleyway-dusk.m4a",
+   "seg": 180,
+   "nota": "Me gusta imaginarme paseando por estas calles."
   },
   {
    "n": 53,
@@ -380,6 +488,33 @@
    "nota": "Siento el calor del té en mis manos."
   },
   {
+   "n": 55,
+   "titulo": "終電の残響",
+   "en": "Last Train Echoes",
+   "estilo": "Tren nocturno",
+   "archivo": "canciones/55-last-train-echoes.m4a",
+   "seg": 180,
+   "nota": "Siento el suave traqueteo en el asiento de terciopelo."
+  },
+  {
+   "n": 56,
+   "titulo": "夏の記憶の残像",
+   "en": "Summer Afterimage",
+   "estilo": "Verano y cigarras",
+   "archivo": "canciones/56-summer-afterimage.m4a",
+   "seg": 180,
+   "nota": "Aún siento el calor del asfalto en mis pies."
+  },
+  {
+   "n": 57,
+   "titulo": "深夜の机灯",
+   "en": "Midnight Desk Lamp",
+   "estilo": "Piano para estudiar",
+   "archivo": "canciones/57-midnight-desk-lamp.m4a",
+   "seg": 180,
+   "nota": "Me gusta el calorcito de la lámpara en mis manos."
+  },
+  {
    "n": 58,
    "titulo": "下北の片隅",
    "en": "A Corner of Shimokita",
@@ -387,6 +522,24 @@
    "archivo": "canciones/58-a-corner-of-shimokita.m4a",
    "seg": 180,
    "nota": "Me gusta el olor a café tostado."
+  },
+  {
+   "n": 59,
+   "titulo": "閉店前の静寂",
+   "en": "Pre-closing Silence",
+   "estilo": "Arcade dormido",
+   "archivo": "canciones/59-pre-closing-silence.m4a",
+   "seg": 180,
+   "nota": "Siento el calor de las máquinas apagándose."
+  },
+  {
+   "n": 60,
+   "titulo": "古い波の部屋",
+   "en": "Room of Old Waves",
+   "estilo": "Radio AM",
+   "archivo": "canciones/60-room-of-old-waves.m4a",
+   "seg": 180,
+   "nota": "Siento el calor del cassette en mis manos."
   },
   {
    "n": 61,
@@ -434,6 +587,33 @@
    "nota": "El suave traqueteo me arrullaba por la noche."
   },
   {
+   "n": 66,
+   "titulo": "雪の茶柱",
+   "en": "Snowy Steam",
+   "estilo": "Invierno",
+   "archivo": "canciones/66-snowy-steam.m4a",
+   "seg": 180,
+   "nota": "Siento el calor del té mientras cae la nieve."
+  },
+  {
+   "n": 67,
+   "titulo": "深夜の揺らぎ",
+   "en": "Midnight Sway",
+   "estilo": "Tren nocturno",
+   "archivo": "canciones/67-midnight-sway.m4a",
+   "seg": 180,
+   "nota": "Siento el suave balanceo del vagón en mi pecho."
+  },
+  {
+   "n": 68,
+   "titulo": "陽だまりの記憶",
+   "en": "Sunlight Memories",
+   "estilo": "Verano y cigarras",
+   "archivo": "canciones/68-sunlight-memories.m4a",
+   "seg": 180,
+   "nota": "Aún siento el calor del sol en mi piel."
+  },
+  {
    "n": 69,
    "titulo": "卓上の明かり",
    "en": "Light on the Table",
@@ -443,6 +623,24 @@
    "nota": "El calor de la lámpara me acompaña."
   },
   {
+   "n": 70,
+   "titulo": "下北の午後、琥珀の椅子",
+   "en": "Shimokitazawa Afternoon, Amber Chair",
+   "estilo": "Café",
+   "archivo": "canciones/70-shimokitazawa-afternoon-amber-chair.m4a",
+   "seg": 180,
+   "nota": "Aún siento el aroma a café en mi abrigo."
+  },
+  {
+   "n": 71,
+   "titulo": "終電前のドット",
+   "en": "Pixels Before the Last Train",
+   "estilo": "Arcade dormido",
+   "archivo": "canciones/71-pixels-before-the-last-train.m4a",
+   "seg": 180,
+   "nota": "Siento el calor de la máquina en mis manos."
+  },
+  {
    "n": 72,
    "titulo": "1998の周波数",
    "en": "1998 Frequency",
@@ -450,6 +648,24 @@
    "archivo": "canciones/72-1998-frequency.m4a",
    "seg": 180,
    "nota": "Siento el calor de la radio en mis manos."
+  },
+  {
+   "n": 73,
+   "titulo": "高円寺の雨音とノート",
+   "en": "Rain and Notes in Koenji",
+   "estilo": "Lluvia en la ventana",
+   "archivo": "canciones/73-rain-and-notes-in-koenji.m4a",
+   "seg": 180,
+   "nota": "Siento el olor a papel mojado y café."
+  },
+  {
+   "n": 74,
+   "titulo": "真夜中の余白",
+   "en": "Midnight Margin",
+   "estilo": "Jazz de medianoche",
+   "archivo": "canciones/74-midnight-margin.m4a",
+   "seg": 180,
+   "nota": "Siento el calor del café en mis manos."
   },
   {
    "n": 75,
@@ -479,6 +695,15 @@
    "nota": "Siento la brisa fresca del tren en mi piel."
   },
   {
+   "n": 78,
+   "titulo": "雪と湯気の記憶",
+   "en": "Snow and Steam Memories",
+   "estilo": "Invierno",
+   "archivo": "canciones/78-snow-and-steam-memories.m4a",
+   "seg": 180,
+   "nota": "Me gusta el calor del kotatsu en invierno."
+  },
+  {
    "n": 79,
    "titulo": "街を渡る終電",
    "en": "The Last Train Crossing",
@@ -486,6 +711,42 @@
    "archivo": "canciones/79-the-last-train-crossing.m4a",
    "seg": 180,
    "nota": "Siento el suave balanceo del vagón en la noche."
+  },
+  {
+   "n": 80,
+   "titulo": "遠い夏の陽影",
+   "en": "Distant Summer Shadows",
+   "estilo": "Verano y cigarras",
+   "archivo": "canciones/80-distant-summer-shadows.m4a",
+   "seg": 180,
+   "nota": "Siento el calor del asfalto en mis pies."
+  },
+  {
+   "n": 81,
+   "titulo": "夜明け前の机灯",
+   "en": "Desk Lamp Before Dawn",
+   "estilo": "Piano para estudiar",
+   "archivo": "canciones/81-desk-lamp-before-dawn.m4a",
+   "seg": 180,
+   "nota": "Me gusta el sonido del lápiz sobre el papel."
+  },
+  {
+   "n": 82,
+   "titulo": "下北の午後の音",
+   "en": "Shimokitazawa Afternoon",
+   "estilo": "Café",
+   "archivo": "canciones/82-shimokitazawa-afternoon.m4a",
+   "seg": 180,
+   "nota": "Siento el aroma del café y el calor del sol."
+  },
+  {
+   "n": 83,
+   "titulo": "終電前の電子",
+   "en": "Pre-Last Train Pixels",
+   "estilo": "Arcade dormido",
+   "archivo": "canciones/83-pre-last-train-pixels.m4a",
+   "seg": 180,
+   "nota": "Aún guardo el calor de las máquinas en mis manos."
   },
   {
    "n": 84,
@@ -497,6 +758,51 @@
    "nota": "Siento el calor del cassette en mis manos."
   },
   {
+   "n": 85,
+   "titulo": "高円寺の雨の頁",
+   "en": "Pages in Koenji Rain",
+   "estilo": "Lluvia en la ventana",
+   "archivo": "canciones/85-pages-in-koenji-rain.m4a",
+   "seg": 180,
+   "nota": "Siento el olor a papel mientras cae la lluvia."
+  },
+  {
+   "n": 86,
+   "titulo": "深夜の窓辺",
+   "en": "Midnight Window",
+   "estilo": "Jazz de medianoche",
+   "archivo": "canciones/86-midnight-window.m4a",
+   "seg": 180,
+   "nota": "Siento el olor a café mientras espero el tren."
+  },
+  {
+   "n": 87,
+   "titulo": "布団の電子",
+   "en": "Bedspread Pixels",
+   "estilo": "Chiptune suave",
+   "archivo": "canciones/87-bedspread-pixels.m4a",
+   "seg": 180,
+   "nota": "Me gusta el suave pitido de la consola."
+  },
+  {
+   "n": 88,
+   "titulo": "琥珀の路地",
+   "en": "Amber Alley",
+   "estilo": "Pueblo de RPG",
+   "archivo": "canciones/88-amber-alley.m4a",
+   "seg": 180,
+   "nota": "Me gusta el olor a papel viejo por la tarde."
+  },
+  {
+   "n": 89,
+   "titulo": "銀色の車窓",
+   "en": "Silver Window View",
+   "estilo": "City pop lento",
+   "archivo": "canciones/89-silver-window-view.m4a",
+   "seg": 180,
+   "nota": "Me gusta mirar las luces pasar por el cristal."
+  },
+  {
    "n": 90,
    "titulo": "雪の日の炬燵",
    "en": "Kotatsu in the Snow",
@@ -504,6 +810,96 @@
    "archivo": "canciones/90-kotatsu-in-the-snow.m4a",
    "seg": 180,
    "nota": "Me refugio en el calor del kotatsu."
+  },
+  {
+   "n": 91,
+   "titulo": "深夜の軌道",
+   "en": "Midnight Orbit",
+   "estilo": "Tren nocturno",
+   "archivo": "canciones/91-midnight-orbit.m4a",
+   "seg": 180,
+   "nota": "Siento el suave balanceo del vagón en mi pecho."
+  },
+  {
+   "n": 92,
+   "titulo": "夏の昼下がり",
+   "en": "Summer Afternoon",
+   "estilo": "Verano y cigarras",
+   "archivo": "canciones/92-summer-afternoon.m4a",
+   "seg": 180,
+   "nota": "Siento el calor del sol en mi piel."
+  },
+  {
+   "n": 93,
+   "titulo": "真夜中のペン先",
+   "en": "Midnight Nib",
+   "estilo": "Piano para estudiar",
+   "archivo": "canciones/93-midnight-nib.m4a",
+   "seg": 180,
+   "nota": "Me gusta el sonido del papel bajo la lámpara."
+  },
+  {
+   "n": 94,
+   "titulo": "下北の琥珀",
+   "en": "Shimokitazawa Amber",
+   "estilo": "Café",
+   "archivo": "canciones/94-shimokitazawa-amber.m4a",
+   "seg": 180,
+   "nota": "Amo el olor a café en estas tardes de 1998."
+  },
+  {
+   "n": 95,
+   "titulo": "閉まる前の電子",
+   "en": "Before Closing",
+   "estilo": "Arcade dormido",
+   "archivo": "canciones/95-before-closing.m4a",
+   "seg": 180,
+   "nota": "Me gusta el brillo de las pantallas apagándose."
+  },
+  {
+   "n": 96,
+   "titulo": "真空の午後",
+   "en": "Vacuum Afternoon",
+   "estilo": "Radio AM",
+   "archivo": "canciones/96-vacuum-afternoon.m4a",
+   "seg": 180,
+   "nota": "Me gusta el sonido del estática en mi cuarto."
+  },
+  {
+   "n": 97,
+   "titulo": "高円寺、雨のノート",
+   "en": "Koenji, Rainy Notes",
+   "estilo": "Lluvia en la ventana",
+   "archivo": "canciones/97-koenji-rainy-notes.m4a",
+   "seg": 180,
+   "nota": "Siento el aroma del papel bajo la lluvia."
+  },
+  {
+   "n": 98,
+   "titulo": "終電の青",
+   "en": "Midnight Blue Train",
+   "estilo": "Jazz de medianoche",
+   "archivo": "canciones/98-midnight-blue-train.m4a",
+   "seg": 180,
+   "nota": "Siento el frío del cristal y el aroma a café."
+  },
+  {
+   "n": 99,
+   "titulo": "布団の秘密",
+   "en": "Secret of the Duvet",
+   "estilo": "Chiptune suave",
+   "archivo": "canciones/99-secret-of-the-duvet.m4a",
+   "seg": 180,
+   "nota": "Me gusta el sonido de los botones en la cama."
+  },
+  {
+   "n": 100,
+   "titulo": "西日の街並み",
+   "en": "Westward Townscape",
+   "estilo": "Pueblo de RPG",
+   "archivo": "canciones/100-westward-townscape.m4a",
+   "seg": 180,
+   "nota": "Siento el calor del sol en mi pequeña ventana."
   }
  ]
 }
