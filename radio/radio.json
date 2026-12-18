@@ -990,6 +990,156 @@
    "idioma": "ja",
    "archivo": "canciones/99-cancion.m4a",
    "seg": 210
+  },
+  {
+   "n": 100,
+   "titulo": "冬の白い魔法",
+   "en": "Winter's White Magic",
+   "genero": "Navidad J-pop",
+   "anio": 1997,
+   "idioma": "ja",
+   "archivo": "canciones/100-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 101,
+   "titulo": "赤いリュック、はじまりのステップ",
+   "en": "Red Backpack, First Step",
+   "genero": "Disco",
+   "anio": 1977,
+   "idioma": "ja",
+   "archivo": "canciones/101-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 102,
+   "titulo": "暁の銀のステップ",
+   "en": "Silver Steps of Dawn",
+   "genero": "Disco",
+   "anio": 1978,
+   "idioma": "ja",
+   "archivo": "canciones/102-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 103,
+   "titulo": "琥珀色のノイズ",
+   "en": "Amber Noise",
+   "genero": "Disco",
+   "anio": 1978,
+   "idioma": "ja",
+   "archivo": "canciones/103-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 104,
+   "titulo": "きらめく旅の印",
+   "en": "Sparkling Marks",
+   "genero": "Disco",
+   "anio": 1979,
+   "idioma": "ja",
+   "archivo": "canciones/104-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 105,
+   "titulo": "上野、桜のピクニック",
+   "en": "Ueno Blossom Picnic",
+   "genero": "City pop",
+   "anio": 1980,
+   "idioma": "ja",
+   "archivo": "canciones/105-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 106,
+   "titulo": "街角の二本勝負",
+   "en": "Double Feature on the Corner",
+   "genero": "City pop",
+   "anio": 1981,
+   "idioma": "ja",
+   "archivo": "canciones/106-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 107,
+   "titulo": "街角の飴色ドリーム",
+   "en": "Candy Dream on the Corner",
+   "genero": "City pop",
+   "anio": 1983,
+   "idioma": "ja",
+   "archivo": "canciones/107-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 108,
+   "titulo": "8月の回転、微睡みの風",
+   "en": "The Hum of August",
+   "genero": "City pop",
+   "anio": 1984,
+   "idioma": "ja",
+   "archivo": "canciones/108-8.m4a",
+   "seg": 210
+  },
+  {
+   "n": 109,
+   "titulo": "午後の陽だまり、蝉の合唱",
+   "en": "Sun-dappled Cicada Chorus",
+   "genero": "Idol kayō",
+   "anio": 1982,
+   "idioma": "ja",
+   "archivo": "canciones/109-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 110,
+   "titulo": "屋台の魔法とあつあつの思い出",
+   "en": "Magic of the Stall",
+   "genero": "Idol kayō",
+   "anio": 1983,
+   "idioma": "ja",
+   "archivo": "canciones/110-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 111,
+   "titulo": "リレーの輝き、あの日",
+   "en": "The Relay Glow",
+   "genero": "Idol kayō",
+   "anio": 1984,
+   "idioma": "ja",
+   "archivo": "canciones/111-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 112,
+   "titulo": "キラキラ・シール・ノート",
+   "en": "Sparkling Sticker Note",
+   "genero": "Idol kayō",
+   "anio": 1985,
+   "idioma": "ja",
+   "archivo": "canciones/112-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 113,
+   "titulo": "演算の鼓動",
+   "en": "Pulse of Calculation",
+   "genero": "Techno-kayō",
+   "anio": 1980,
+   "idioma": "ja",
+   "archivo": "canciones/113-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 114,
+   "titulo": "独楽の旋回",
+   "en": "The Spinning of the Tops",
+   "genero": "Techno-kayō",
+   "anio": 1981,
+   "idioma": "ja",
+   "archivo": "canciones/114-cancion.m4a",
+   "seg": 210
   }
  ]
 }
