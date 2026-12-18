@@ -800,6 +800,36 @@
    "archivo": "canciones/80-cancion.m4a",
    "seg": 210,
    "en": "Playing with You Until Dawn"
+  },
+  {
+   "n": 81,
+   "titulo": "木の温もりと午後の光",
+   "en": "Warmth of Wood and Afternoon Light",
+   "genero": "Folk y new music",
+   "anio": 1977,
+   "idioma": "ja",
+   "archivo": "canciones/81-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 82,
+   "titulo": "角の茶の温もり",
+   "en": "Warmth of the Corner Tea House",
+   "genero": "Folk y new music",
+   "anio": 1978,
+   "idioma": "ja",
+   "archivo": "canciones/82-cancion.m4a",
+   "seg": 210
+  },
+  {
+   "n": 83,
+   "titulo": "針の音と、雨の窓辺",
+   "en": "Needle Sounds and Rainy Windows",
+   "genero": "Folk y new music",
+   "anio": 1979,
+   "idioma": "ja",
+   "archivo": "canciones/83-cancion.m4a",
+   "seg": 210
   }
  ]
 }
