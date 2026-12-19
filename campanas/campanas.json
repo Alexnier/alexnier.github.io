@@ -11,9 +11,9 @@
    "portada": "twic-portada.png",
    "qr": "qr-twic-steam.svg",
    "dias": [],
-   "horas": "17:00-23:59",
-   "cada_min": 20,
-   "dura_seg": 20,
+   "horas": "17:00-02:00",
+   "cada_min": 15,
+   "dura_seg": 25,
    "canales": [
     "alexnier",
     "vick"
@@ -24,7 +24,7 @@
    "lumi_dice": "¡Juega la demo!",
    "_nota": "4 dic 2026: campaña con Bandprice. ACTIVA del 8 dic 2026 al 15 ene 2027 (demo gratis en Steam + Kickstarter), decidido por Alex; antes del 8 no sale nada. Canales: todos los aliados con la fuente de OBS. 5 dic 2026: tipo hecho_mx («Hecho en México» en vez de «Patrocinado»; Alex: «patrocinado se escucha medio mal para apoyar a un juego»).",
    "id": "twic-demo",
-   "titulo": "Demo gratis ya en Steam",
+   "titulo": "Visita su Kickstarter",
    "mensaje": "Juega The War in Chiapas y apóyalo en Kickstarter hasta el 15 de enero.",
    "enlace": "thewarinchiapas.com",
    "inicio": "2026-12-08",
