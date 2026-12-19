@@ -6,20 +6,9 @@
  },
  "semana": [
   {
-   "dia": "VIE",
-   "fecha": "18/12",
-   "hoy": true,
-   "tipo": "directo",
-   "texto": "Directo",
-   "hora": "18:00",
-   "hora_txt": "6:00 PM",
-   "cambiada": false,
-   "juego": "Dragon Quest VIII"
-  },
-  {
    "dia": "SÁB",
    "fecha": "19/12",
-   "hoy": false,
+   "hoy": true,
    "tipo": "directo",
    "texto": "Directo",
    "hora": "18:00",
@@ -66,6 +55,17 @@
   {
    "dia": "JUE",
    "fecha": "24/12",
+   "hoy": false,
+   "tipo": "directo",
+   "texto": "Directo",
+   "hora": "18:00",
+   "hora_txt": "6:00 PM",
+   "cambiada": false,
+   "juego": "Dragon Quest VIII"
+  },
+  {
+   "dia": "VIE",
+   "fecha": "25/12",
    "hoy": false,
    "tipo": "directo",
    "texto": "Directo",
