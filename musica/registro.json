@@ -1,0 +1,2707 @@
+{
+ "autor": "Alexnier",
+ "canal": "youtube.com/@rumikisaragi",
+ "nota": "Huellas (sha256) de las canciones originales de Lumi Lofi y Radio Lumi. El archivo .ots prueba con OpenTimestamps la fecha de este registro.",
+ "canciones": [
+  {
+   "estacion": "Lumi Lofi",
+   "n": 1,
+   "titulo": "雨の夜、恋地",
+   "en": "Rainy Night, Koenji",
+   "archivo": "lofi/canciones/01-rainy-night-koenji.m4a",
+   "sha256": "35728405c4bf879a9780d5f3133d9dcfeca50fb2e7932153884a8703cfba1a55",
+   "marca": "LL-001-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 2,
+   "titulo": "深夜の終着駅",
+   "en": "Midnight's Last Station",
+   "archivo": "lofi/canciones/02-midnight-s-last-station.m4a",
+   "sha256": "1b25ffb4ffc04a2664203119b83e1d12f3f1620df81d4b639ab44645ef9cfcb5",
+   "marca": "LL-002-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 3,
+   "titulo": "布団の電子夢",
+   "en": "Futon Dreams",
+   "archivo": "lofi/canciones/03-futon-dreams.m4a",
+   "sha256": "9cce67f325bc67cbbb0d0f5a4dd2882c71230f868d849c9cf97b9a4d1ab86642",
+   "marca": "LL-003-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 4,
+   "titulo": "琥珀の街",
+   "en": "Amber Town",
+   "archivo": "lofi/canciones/04-amber-town.m4a",
+   "sha256": "5cda026d44d351a0d7538b2dbf08a345222466789f6e706e7911a43959756d50",
+   "marca": "LL-004-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 5,
+   "titulo": "窓の向こうの光",
+   "en": "Light Beyond the Window",
+   "archivo": "lofi/canciones/05-light-beyond-the-window.m4a",
+   "sha256": "06da690ddeb5a13a68888fe54caec2200edad006c1537d4d1a4b48a8f1a1437d",
+   "marca": "LL-005-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 6,
+   "titulo": "炬燵と雪の温もり",
+   "en": "Kotatsu and Snow Warmth",
+   "archivo": "lofi/canciones/06-kotatsu-and-snow-warmth.m4a",
+   "sha256": "2fdf1d78bd12eb913dcb50bfbfb88ac72fbb639a99ca7115e423d1197a34c371",
+   "marca": "LL-006-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 7,
+   "titulo": "真夜中の揺らぎ",
+   "en": "Midnight Sway",
+   "archivo": "lofi/canciones/07-midnight-sway.m4a",
+   "sha256": "98d90107e7d5ac4db024dc72bb47900bc0d3935bacaff13cd5f48a98c68e45e0",
+   "marca": "LL-007-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 8,
+   "titulo": "蝉時雨の午後",
+   "en": "Cicada Chorus Afternoon",
+   "archivo": "lofi/canciones/08-cicada-chorus-afternoon.m4a",
+   "sha256": "e35b586ae499a0c0e300805f4654cfc1f4100dcf51c3c7a98800eb3b812818b6",
+   "marca": "LL-008-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 9,
+   "titulo": "卓灯のページ",
+   "en": "Lamp-lit Pages",
+   "archivo": "lofi/canciones/09-lamp-lit-pages.m4a",
+   "sha256": "0d2dc8454df62e36ffe5aab1bbbe83150516facac731a3b5e97fe2ba0bc39e2c",
+   "marca": "LL-009-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 10,
+   "titulo": "下北の小さな喫茶",
+   "en": "A Little Café in Shimokitazawa",
+   "archivo": "lofi/canciones/10-a-little-cafe-in-shimokitazawa.m4a",
+   "sha256": "014b84d282765d71f01b164a779f2f5567bc40a5dbb7da466ae60dedc96a6fc4",
+   "marca": "LL-010-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 11,
+   "titulo": "閉店の余韻",
+   "en": "Lingering Echoes",
+   "archivo": "lofi/canciones/11-lingering-echoes.m4a",
+   "sha256": "6d959e0085a53ec7fee24cbe7b02942893885ead6b6ce2f38714857cf49a1d88",
+   "marca": "LL-011-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 12,
+   "titulo": "砂嵐の旋律",
+   "en": "Melody of Static",
+   "archivo": "lofi/canciones/12-melody-of-static.m4a",
+   "sha256": "c06866cd17418f562c6c963f9b53b639f2cb64b5e6303eded20623b0a292595c",
+   "marca": "LL-012-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 13,
+   "titulo": "高円寺の雨、机の灯",
+   "en": "Koenji Rain and Desk Light",
+   "archivo": "lofi/canciones/13-koenji-rain-and-desk-light.m4a",
+   "sha256": "18c299362da02e4e3320d20132ed3e8251b8df950c818d5763487113e050f8ca",
+   "marca": "LL-013-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 14,
+   "titulo": "駅舎の残り灯",
+   "en": "Station's Lingering Light",
+   "archivo": "lofi/canciones/14-station-s-lingering-light.m4a",
+   "sha256": "011037f59cb563a52467a56818cf382cc18e8c35facdbccc77fffd259d9b9658",
+   "marca": "LL-014-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 15,
+   "titulo": "秘密のドット",
+   "en": "Secret Pixels",
+   "archivo": "lofi/canciones/15-secret-pixels.m4a",
+   "sha256": "7b4e8b383d2299969e76cc0461c24eaecacf2bea44063fbe7cdbe9322b6671d0",
+   "marca": "LL-015-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 16,
+   "titulo": "茜色の小道",
+   "en": "Sunset Path",
+   "archivo": "lofi/canciones/16-sunset-path.m4a",
+   "sha256": "aaf6a15c34b11748fd71bac76a27e19ab6c47db711b0392c705a18761a0aa973",
+   "marca": "LL-016-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 17,
+   "titulo": "窓越しの街の夢",
+   "en": "City Dreams Beyond the Window",
+   "archivo": "lofi/canciones/17-city-dreams-beyond-the-window.m4a",
+   "sha256": "513acb956a1652f05260dfc4623424b2169fdf38e26efcb4bb2c8b0b99fb0e04",
+   "marca": "LL-017-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 18,
+   "titulo": "雪と炬燵の湯気",
+   "en": "Snow and Kotatsu Steam",
+   "archivo": "lofi/canciones/18-snow-and-kotatsu-steam.m4a",
+   "sha256": "eb5785078bf8f7d07a3979e6505dc16e54029dedeffa63059f3b0db34b5dc827",
+   "marca": "LL-018-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 19,
+   "titulo": "深夜の残像",
+   "en": "Night Traces",
+   "archivo": "lofi/canciones/19-night-traces.m4a",
+   "sha256": "bc8205853275b2e311e898c57549b7b9aca4fc5a54ea42010422297e78aaf84b",
+   "marca": "LL-019-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 20,
+   "titulo": "夏の陽だまり",
+   "en": "Summer Sunspot",
+   "archivo": "lofi/canciones/20-summer-sunspot.m4a",
+   "sha256": "600501884fc8290b62ead46c5092c34e251445fd8be390ad2eac8482a40907ca",
+   "marca": "LL-020-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 21,
+   "titulo": "机の上の静寂",
+   "en": "Silence on the Desk",
+   "archivo": "lofi/canciones/21-silence-on-the-desk.m4a",
+   "sha256": "ab7f69d6617404f1add2f04f5f5d47e7ae7925d0faf63d4f9717f7f5e8ded89c",
+   "marca": "LL-021-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 22,
+   "titulo": "下北の琥珀色",
+   "en": "Shimokitazawa Amber",
+   "archivo": "lofi/canciones/22-shimokitazawa-amber.m4a",
+   "sha256": "e9f96222ecb982d96ecc2d14330b9b1e4d69764ecf09c54adfb1d91f69b79391",
+   "marca": "LL-022-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 23,
+   "titulo": "電子のまどろみ",
+   "en": "Electronic Slumber",
+   "archivo": "lofi/canciones/23-electronic-slumber.m4a",
+   "sha256": "797a8a0fff59d6a8cfd92060087ffef88ad841fb05a40b2e41b4442fb778f90c",
+   "marca": "LL-023-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 24,
+   "titulo": "古い周波数の部屋",
+   "en": "Room of Old Frequencies",
+   "archivo": "lofi/canciones/24-room-of-old-frequencies.m4a",
+   "sha256": "f9fc8a21f94d923641e224b2412f64f478bb67f34c4ff123d904f0e9a594ae44",
+   "marca": "LL-024-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 25,
+   "titulo": "高円寺、雨の机",
+   "en": "Koenji, Rain on the Desk",
+   "archivo": "lofi/canciones/25-koenji-rain-on-the-desk.m4a",
+   "sha256": "b310757015101ea801fe548b0850a76a34b6fd3450f40f6e4a733d36a427fe69",
+   "marca": "LL-025-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 26,
+   "titulo": "深夜の待合室",
+   "en": "Midnight Waiting Room",
+   "archivo": "lofi/canciones/26-midnight-waiting-room.m4a",
+   "sha256": "77db1b776c3901eb6329cc110befda4f97c8487a02d886a414bdd7c3932e5308",
+   "marca": "LL-026-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 27,
+   "titulo": "枕元のピクセル",
+   "en": "Bedside Pixels",
+   "archivo": "lofi/canciones/27-bedside-pixels.m4a",
+   "sha256": "1f3c90b324f6dd06aaef2c71763cf83dc617c49e5993c9637ce6a0c8a9eb845f",
+   "marca": "LL-027-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 28,
+   "titulo": "黄昏の街角",
+   "en": "Twilight Street Corner",
+   "archivo": "lofi/canciones/28-twilight-street-corner.m4a",
+   "sha256": "fd77f5c4c60c579fab77b7e0a7bc10b266fa8578e58525632a2ee946b3c1533d",
+   "marca": "LL-028-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 29,
+   "titulo": "遠い街の灯り",
+   "en": "Distant City Lights",
+   "archivo": "lofi/canciones/29-distant-city-lights.m4a",
+   "sha256": "fb16ae17811e23ff2c5d08dfd1fe485b276eaf2e8ede0ef81e4fb312f4ab5446",
+   "marca": "LL-029-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 30,
+   "titulo": "雪の湯気",
+   "en": "Snowy Steam",
+   "archivo": "lofi/canciones/30-snowy-steam.m4a",
+   "sha256": "5b76e78dcfc448b1a9d8a7d75b48613039e3e7ad7abbabd549bf24c059d0ed6c",
+   "marca": "LL-030-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 31,
+   "titulo": "終電の微光",
+   "en": "Last Train Glow",
+   "archivo": "lofi/canciones/31-last-train-glow.m4a",
+   "sha256": "cf12d42407e4c53ac687995c130d3573db08f8ed1fd93b49c6586f178b1e9d64",
+   "marca": "LL-031-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 32,
+   "titulo": "蝉の遠い響き",
+   "en": "Distant Cicada Echoes",
+   "archivo": "lofi/canciones/32-distant-cicada-echoes.m4a",
+   "sha256": "10d26acf9b8163b5750d61b41e2552f60636261acb06efa1447469d6f24f921f",
+   "marca": "LL-032-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 33,
+   "titulo": "夜更けの鉛筆",
+   "en": "Late Night Pencil",
+   "archivo": "lofi/canciones/33-late-night-pencil.m4a",
+   "sha256": "4edd65c460ee3dd9d59c58c5fffa53ab523c83be8cb9a85eae6351f84af952b0",
+   "marca": "LL-033-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 34,
+   "titulo": "下北の昼下がり",
+   "en": "Shimokita Afternoon",
+   "archivo": "lofi/canciones/34-shimokita-afternoon.m4a",
+   "sha256": "46a055b18402cb84b806726ed50ecad46e1142676ee931e10800b8e3a38ce0c1",
+   "marca": "LL-034-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 35,
+   "titulo": "眠れる筐体",
+   "en": "The Sleeping Cabinet",
+   "archivo": "lofi/canciones/35-the-sleeping-cabinet.m4a",
+   "sha256": "b17dbb7c453d22b051afea40c048d710b30acf21bc91fe52ccda4227ecda8763",
+   "marca": "LL-035-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 36,
+   "titulo": "九月のノイズ",
+   "en": "September Noise",
+   "archivo": "lofi/canciones/36-september-noise.m4a",
+   "sha256": "806eaccf553de9af825b98c769fa016948f729d0f29e81f2d9fb8c9306d9bd0d",
+   "marca": "LL-036-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 37,
+   "titulo": "高円寺の雨音とペン先",
+   "en": "Koenji Rain & Pen Tip",
+   "archivo": "lofi/canciones/37-koenji-rain-pen-tip.m4a",
+   "sha256": "0a2e99669f234028ee86116496a1e649515c03bee81905da65ae253bd61b72db",
+   "marca": "LL-037-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 38,
+   "titulo": "宵の駅の吐息",
+   "en": "Night Station's Sigh",
+   "archivo": "lofi/canciones/38-night-station-s-sigh.m4a",
+   "sha256": "15534a6955e124ffc84ae6cac738792a38770273cf768d6a8344fc83af7ccf81",
+   "marca": "LL-038-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 39,
+   "titulo": "布団の淡い光",
+   "en": "Futon Glow",
+   "archivo": "lofi/canciones/39-futon-glow.m4a",
+   "sha256": "e975346165d42adc8fe6089d50b2a506677bb5954a5e132276f03498edc9ab1c",
+   "marca": "LL-039-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 40,
+   "titulo": "里の黄昏",
+   "en": "Village at Dusk",
+   "archivo": "lofi/canciones/40-village-at-dusk.m4a",
+   "sha256": "a70e7af909328443b43dda6d05ac3f87510633de4df9003f3f9dd9291a438a68",
+   "marca": "LL-040-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 41,
+   "titulo": "窓辺の回想",
+   "en": "Windowside Reflection",
+   "archivo": "lofi/canciones/41-windowside-reflection.m4a",
+   "sha256": "0c19a1034fba52df6c2813ab1c0649ef31b3bcb4de430cb40e177195907a6286",
+   "marca": "LL-041-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 42,
+   "titulo": "雪の日の温もり",
+   "en": "Winter Warmth",
+   "archivo": "lofi/canciones/42-winter-warmth.m4a",
+   "sha256": "38d98d575d78d6c734380a6a26c76af0c15a69f973ddae2efbc72c7142322c0a",
+   "marca": "LL-042-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 43,
+   "titulo": "深夜の軌跡",
+   "en": "Midnight Traces",
+   "archivo": "lofi/canciones/43-midnight-traces.m4a",
+   "sha256": "c5b9a108b63095c861ca7357e03b1121f7a081070306eab87ce13041bba75f15",
+   "marca": "LL-043-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 44,
+   "titulo": "蝉の微熱",
+   "en": "Cicada's Lingering Heat",
+   "archivo": "lofi/canciones/44-cicada-s-lingering-heat.m4a",
+   "sha256": "95a40ef7ae9efe6c81b1be567be0ef2f34d8afa73bb650b7ba754e8dd7d0761f",
+   "marca": "LL-044-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 45,
+   "titulo": "夜明け前のページ",
+   "en": "Pages Before Dawn",
+   "archivo": "lofi/canciones/45-pages-before-dawn.m4a",
+   "sha256": "84372fc05c1b740f86cc59ef5b3b296deb4163ee54fe583b91b355bb4a874d16",
+   "marca": "LL-045-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 46,
+   "titulo": "坂の間の珈琲",
+   "en": "Coffee on the Slope",
+   "archivo": "lofi/canciones/46-coffee-on-the-slope.m4a",
+   "sha256": "8debf301d1d0458bca81dfc7a5de3ee4550d43720772a33e69fa39781ce9a988",
+   "marca": "LL-046-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 47,
+   "titulo": "最後のコイン",
+   "en": "The Last Coin",
+   "archivo": "lofi/canciones/47-the-last-coin.m4a",
+   "sha256": "ca38b299093ff8807d8e9563447bfa514dc1c12b96d0b8d935e734b37b580bd2",
+   "marca": "LL-047-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 48,
+   "titulo": "九月の静かな波",
+   "en": "September's Quiet Waves",
+   "archivo": "lofi/canciones/48-september-s-quiet-waves.m4a",
+   "sha256": "d9238a1110b355558cc796ac3d7d94f3d002279f3b4be27d1947fc5722dbfc3a",
+   "marca": "LL-048-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 49,
+   "titulo": "高円寺、雨のペン先",
+   "en": "Koenji, Rain and Pen",
+   "archivo": "lofi/canciones/49-koenji-rain-and-pen.m4a",
+   "sha256": "d8db32c849ea3794135843abae3f6ec0c3fd0bdb06cc610954754639aa1ee0ba",
+   "marca": "LL-049-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 50,
+   "titulo": "夜の余白",
+   "en": "Night's Margin",
+   "archivo": "lofi/canciones/50-night-s-margin.m4a",
+   "sha256": "5e6fffc552369f4a5ddcdc8569ff305bbe73f5d1d977cbed97e00f73aa28c4ae",
+   "marca": "LL-050-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 51,
+   "titulo": "部屋の隅の電子",
+   "en": "Corner Pixels",
+   "archivo": "lofi/canciones/51-corner-pixels.m4a",
+   "sha256": "e4e6ada6d51eb63a0008c86330638e34413dda5d2872cba4179bc0f421d57488",
+   "marca": "LL-051-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 52,
+   "titulo": "路地裏の黄昏",
+   "en": "Alleyway Dusk",
+   "archivo": "lofi/canciones/52-alleyway-dusk.m4a",
+   "sha256": "ff072a89546001d1bf21325c0c94a096bef2e9cc7e0f801b97909e82aff800f0",
+   "marca": "LL-052-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 53,
+   "titulo": "揺れる街の灯",
+   "en": "Swaying City Lights",
+   "archivo": "lofi/canciones/53-swaying-city-lights.m4a",
+   "sha256": "b573d1856af76e8c8f1e7c5e353ab80e4f835cbd5d8e1ee6a6b4a16f3e89fae0",
+   "marca": "LL-053-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 54,
+   "titulo": "雪の炬燵の静けさ",
+   "en": "Quietness of Snowy Kotatsu",
+   "archivo": "lofi/canciones/54-quietness-of-snowy-kotatsu.m4a",
+   "sha256": "521ce9098e26cb6ed67c79b30b8fee09e69758e1ce4e0da04dbb594a00188e8d",
+   "marca": "LL-054-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 55,
+   "titulo": "終電の残響",
+   "en": "Last Train Echoes",
+   "archivo": "lofi/canciones/55-last-train-echoes.m4a",
+   "sha256": "442df9225593ce792d6638d9affecf97a9f8778512f93bc6e73b458770f2d2ee",
+   "marca": "LL-055-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 56,
+   "titulo": "夏の記憶の残像",
+   "en": "Summer Afterimage",
+   "archivo": "lofi/canciones/56-summer-afterimage.m4a",
+   "sha256": "c5f67c1d1c2bbeb179fec37e7edbad18bef8a9345dc48073ea2a12ea87ec7bf5",
+   "marca": "LL-056-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 57,
+   "titulo": "深夜の机灯",
+   "en": "Midnight Desk Lamp",
+   "archivo": "lofi/canciones/57-midnight-desk-lamp.m4a",
+   "sha256": "c854481b9540462685fe65db9d600965ec969f782aa2449b1496d297fb9e0a37",
+   "marca": "LL-057-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 58,
+   "titulo": "下北の片隅",
+   "en": "A Corner of Shimokita",
+   "archivo": "lofi/canciones/58-a-corner-of-shimokita.m4a",
+   "sha256": "6b0598d1bf7dd37bff68cf9c63098b15ddd6ef28fe6260003d00b4900cf8fd26",
+   "marca": "LL-058-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 59,
+   "titulo": "閉店前の静寂",
+   "en": "Pre-closing Silence",
+   "archivo": "lofi/canciones/59-pre-closing-silence.m4a",
+   "sha256": "1ff3d3cfeb31e3b264ed17fa37754b04892ee09248574de6a7b9cb84d693ead1",
+   "marca": "LL-059-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 60,
+   "titulo": "古い波の部屋",
+   "en": "Room of Old Waves",
+   "archivo": "lofi/canciones/60-room-of-old-waves.m4a",
+   "sha256": "7802d0dccb01d9fc70efcf28a323ad6b2d8a8cfd52eef700fd749cc5367fa818",
+   "marca": "LL-060-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 61,
+   "titulo": "雨音とノートの頁",
+   "en": "Rain and Notebook Pages",
+   "archivo": "lofi/canciones/61-rain-and-notebook-pages.m4a",
+   "sha256": "c953f8e91ed9b236ec69b159562da14b3f72dc237972b10947c0fdf00d205ffe",
+   "marca": "LL-061-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 62,
+   "titulo": "宵の駅舎の夢",
+   "en": "Evening Station Dream",
+   "archivo": "lofi/canciones/62-evening-station-dream.m4a",
+   "sha256": "b81f29d9e3f83f515ca395d327fa558400e43bff6ef097fbe521fe17557ac60b",
+   "marca": "LL-062-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 63,
+   "titulo": "夢心地のドット",
+   "en": "Dreamy Pixels",
+   "archivo": "lofi/canciones/63-dreamy-pixels.m4a",
+   "sha256": "e4da1837f9aa4557fc31636ed5aa7d7d031f7c0418155766d37251535a538b6c",
+   "marca": "LL-063-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 64,
+   "titulo": "坂の夕暮れ",
+   "en": "Dusk on the Slope",
+   "archivo": "lofi/canciones/64-dusk-on-the-slope.m4a",
+   "sha256": "73e1356e3eef03be4a8b5c0afd8f37bb204d66eb345619d28122ed8fdb708795",
+   "marca": "LL-064-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 65,
+   "titulo": "揺れる街影",
+   "en": "Swaying City Shadows",
+   "archivo": "lofi/canciones/65-swaying-city-shadows.m4a",
+   "sha256": "bd84f65221c3dfdf42dd9596a9391c8d825a6cbc48abaf4c7969cb0bbacedcaf",
+   "marca": "LL-065-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 66,
+   "titulo": "雪の茶柱",
+   "en": "Lucky Tea Leaf in the Snow",
+   "archivo": "lofi/canciones/66-snowy-steam.m4a",
+   "sha256": "5816179802b6fab7993d3c531c26a9a891dd92d085c6fad4935704ef137d0f38",
+   "marca": "LL-066-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 67,
+   "titulo": "深夜の揺らぎ",
+   "en": "Late-Night Flicker",
+   "archivo": "lofi/canciones/67-midnight-sway.m4a",
+   "sha256": "83d7801ac82d11e6c9172b1b077e7b2fd7c69bb8aed8d973734290470ea706df",
+   "marca": "LL-067-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 68,
+   "titulo": "陽だまりの記憶",
+   "en": "Sunlight Memories",
+   "archivo": "lofi/canciones/68-sunlight-memories.m4a",
+   "sha256": "a9317b69658d4c6ab1f5ab59505ae083ddd3b69c19c7c2b91cabec08adef5e78",
+   "marca": "LL-068-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 69,
+   "titulo": "卓上の明かり",
+   "en": "Light on the Table",
+   "archivo": "lofi/canciones/69-light-on-the-table.m4a",
+   "sha256": "1fa632674deda64f9f5eaf1d67dccdb6b8ed41a3b14a1b9dff76d64f35b7314c",
+   "marca": "LL-069-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 70,
+   "titulo": "下北の午後、琥珀の椅子",
+   "en": "Shimokitazawa Afternoon, Amber Chair",
+   "archivo": "lofi/canciones/70-shimokitazawa-afternoon-amber-chair.m4a",
+   "sha256": "12fd0f4a1916b83cbdecb4f431f7267bd59d8a7586a7b9aee2a46b7178f7bd01",
+   "marca": "LL-070-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 71,
+   "titulo": "終電前のドット",
+   "en": "Pixels Before the Last Train",
+   "archivo": "lofi/canciones/71-pixels-before-the-last-train.m4a",
+   "sha256": "ab81eaec8cad0b3253795f9269ed3ce7130144ca3a620ff3ca6414bf2eeadb49",
+   "marca": "LL-071-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 72,
+   "titulo": "1998の周波数",
+   "en": "1998 Frequency",
+   "archivo": "lofi/canciones/72-1998-frequency.m4a",
+   "sha256": "5b2c7483a6306dea4124ceae9a5c459928a52a568a06120c7eb83812c637f9f8",
+   "marca": "LL-072-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 73,
+   "titulo": "高円寺の雨音とノート",
+   "en": "Rain and Notes in Koenji",
+   "archivo": "lofi/canciones/73-rain-and-notes-in-koenji.m4a",
+   "sha256": "29b8920b7ddab5e90dedab8e88a8bdc758822e188a685b5b3870709cfdb5b108",
+   "marca": "LL-073-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 74,
+   "titulo": "真夜中の余白",
+   "en": "Midnight Margin",
+   "archivo": "lofi/canciones/74-midnight-margin.m4a",
+   "sha256": "07086c639697869a730c678db54a04f44dfde63c13c3e9aa79e4c48e658d0b40",
+   "marca": "LL-074-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 75,
+   "titulo": "枕元の冒険",
+   "en": "Pillowside Adventure",
+   "archivo": "lofi/canciones/75-pillowside-adventure.m4a",
+   "sha256": "94af59e6b85e4d2c1a78e99cd2a50fb13735b22d76374b894d6bbb19bc6cfd09",
+   "marca": "LL-075-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 76,
+   "titulo": "街の夕映え",
+   "en": "Town's Sunset Glow",
+   "archivo": "lofi/canciones/76-town-s-sunset-glow.m4a",
+   "sha256": "8e3e7cdf8c33f7c1c78969b029fb31611cea1b40b1e0669e0fbbee736598b18a",
+   "marca": "LL-076-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 77,
+   "titulo": "揺れる窓の風景",
+   "en": "Scenery Through a Swaying Window",
+   "archivo": "lofi/canciones/77-scenery-through-a-swaying-window.m4a",
+   "sha256": "9189fbadf29e692c8b816121e281bebef46572dd8e8f344ef6b0bb20cf97d598",
+   "marca": "LL-077-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 78,
+   "titulo": "雪と湯気の記憶",
+   "en": "Snow and Steam Memories",
+   "archivo": "lofi/canciones/78-snow-and-steam-memories.m4a",
+   "sha256": "376778b10ff0a6ddee2abc6e61ba30f9dca585fb2de564bac3ddb79b72a2fe6b",
+   "marca": "LL-078-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 79,
+   "titulo": "街を渡る終電",
+   "en": "The Last Train Crossing",
+   "archivo": "lofi/canciones/79-the-last-train-crossing.m4a",
+   "sha256": "37b9dba55fffd36c3f69b03f2883317f58ce452620bfb614485e0b1b6a820746",
+   "marca": "LL-079-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 80,
+   "titulo": "遠い夏の陽影",
+   "en": "Distant Summer Shadows",
+   "archivo": "lofi/canciones/80-distant-summer-shadows.m4a",
+   "sha256": "8a2f9a02bc38c215ca469de4d4b36b050c3d45fcdde8ecd0667a1ec8b0bee83a",
+   "marca": "LL-080-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 81,
+   "titulo": "夜明け前の机灯",
+   "en": "Desk Lamp Before Dawn",
+   "archivo": "lofi/canciones/81-desk-lamp-before-dawn.m4a",
+   "sha256": "73a998f9d501b54e2d3a23b4b7a34d1a96966c26b5cd16ace9e510a80ad562ec",
+   "marca": "LL-081-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 82,
+   "titulo": "下北の午後の音",
+   "en": "Shimokitazawa Afternoon",
+   "archivo": "lofi/canciones/82-shimokitazawa-afternoon.m4a",
+   "sha256": "d7093867e1a7bebf5e4134d387feb62622efeb0a6bc75b0b88c19267833fd1f8",
+   "marca": "LL-082-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 83,
+   "titulo": "終電前の電子",
+   "en": "Pre-Last Train Pixels",
+   "archivo": "lofi/canciones/83-pre-last-train-pixels.m4a",
+   "sha256": "5920a69e91d35a8aa70d73f27e8be2d1787043363951eb929cd414e6eafed3b9",
+   "marca": "LL-083-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 84,
+   "titulo": "部屋の古いさざめき",
+   "en": "Old Room Murmurs",
+   "archivo": "lofi/canciones/84-old-room-murmurs.m4a",
+   "sha256": "2bde2c4455bc701fc00d8d38e0dde18f414f0c3b6a58e928e6d8c3e47e5e578d",
+   "marca": "LL-084-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 85,
+   "titulo": "高円寺の雨の頁",
+   "en": "Pages in Koenji Rain",
+   "archivo": "lofi/canciones/85-pages-in-koenji-rain.m4a",
+   "sha256": "77ae3570c8027b38f993c45a2a39de4c455c67b440d9ef6b62aa19df70313b14",
+   "marca": "LL-085-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 86,
+   "titulo": "深夜の窓辺",
+   "en": "Midnight Window",
+   "archivo": "lofi/canciones/86-midnight-window.m4a",
+   "sha256": "624546e7774663254094c49fde5ebbc13fe64947c4567771037f0454807c89ff",
+   "marca": "LL-086-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 87,
+   "titulo": "布団の電子",
+   "en": "Bedspread Pixels",
+   "archivo": "lofi/canciones/87-bedspread-pixels.m4a",
+   "sha256": "1eb2a85c00764c6dc37ffb00e29cfbd59422a7087836563eb86076208f334dfe",
+   "marca": "LL-087-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 88,
+   "titulo": "琥珀の路地",
+   "en": "Amber Alley",
+   "archivo": "lofi/canciones/88-amber-alley.m4a",
+   "sha256": "9bd4e2cff6b9b08cd5212bbba507b4b02d3306938706c1426dc99e341dbb160a",
+   "marca": "LL-088-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 89,
+   "titulo": "銀色の車窓",
+   "en": "Silver Window View",
+   "archivo": "lofi/canciones/89-silver-window-view.m4a",
+   "sha256": "b5ff234d998d30a948ee0ffbe447a135753cf56179c3b0cd61dd6c47289c847f",
+   "marca": "LL-089-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 90,
+   "titulo": "雪の日の炬燵",
+   "en": "Kotatsu in the Snow",
+   "archivo": "lofi/canciones/90-kotatsu-in-the-snow.m4a",
+   "sha256": "4798185e08d3363c6fd4eee162f8fcdeca25ff0276a9452113f73f9cddd1781b",
+   "marca": "LL-090-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 91,
+   "titulo": "深夜の軌道",
+   "en": "Midnight Orbit",
+   "archivo": "lofi/canciones/91-midnight-orbit.m4a",
+   "sha256": "ee4dc2e9251db700b02e1009658c10c1c026bb5e42d6f2778a686193ae658688",
+   "marca": "LL-091-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 92,
+   "titulo": "夏の昼下がり",
+   "en": "Summer Afternoon",
+   "archivo": "lofi/canciones/92-summer-afternoon.m4a",
+   "sha256": "77745b7044008f6a41d5c2b42af735c836065e41c89eb67a9e6f7d56d8a944ea",
+   "marca": "LL-092-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 93,
+   "titulo": "真夜中のペン先",
+   "en": "Midnight Nib",
+   "archivo": "lofi/canciones/93-midnight-nib.m4a",
+   "sha256": "4a2928e5fa7bcf6d150a9884031f705447dc7830715b162a6061a6ff35582fd4",
+   "marca": "LL-093-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 94,
+   "titulo": "下北の琥珀",
+   "en": "Café Glow in Shimokita",
+   "archivo": "lofi/canciones/94-shimokitazawa-amber.m4a",
+   "sha256": "3b14e80436c59d18b4bcf2855ffe4ddd252819ebd159cb5822ab2b21bc5a2646",
+   "marca": "LL-094-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 95,
+   "titulo": "閉まる前の電子",
+   "en": "Before Closing",
+   "archivo": "lofi/canciones/95-before-closing.m4a",
+   "sha256": "a9430bdc5e7bf6c2767a7bfce009482369c8f610bf22196f30b0bc9724db2415",
+   "marca": "LL-095-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 96,
+   "titulo": "真空の午後",
+   "en": "Vacuum Afternoon",
+   "archivo": "lofi/canciones/96-vacuum-afternoon.m4a",
+   "sha256": "08b78afd7828829818e77c81e7528be5fc7422c5c57d6f94305dc8be4c82bc8a",
+   "marca": "LL-096-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 97,
+   "titulo": "高円寺、雨のノート",
+   "en": "Koenji, Rainy Notes",
+   "archivo": "lofi/canciones/97-koenji-rainy-notes.m4a",
+   "sha256": "381d8b03a3d4e730c9d728929ae818467d4674af47904421f3154355796df59d",
+   "marca": "LL-097-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 98,
+   "titulo": "終電の青",
+   "en": "Midnight Blue Train",
+   "archivo": "lofi/canciones/98-midnight-blue-train.m4a",
+   "sha256": "a9d7b8ebf251777a0e906385eb3d781356e51a24d19b0038e1ee580e0deb032a",
+   "marca": "LL-098-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 99,
+   "titulo": "布団の秘密",
+   "en": "Secret of the Duvet",
+   "archivo": "lofi/canciones/99-secret-of-the-duvet.m4a",
+   "sha256": "d57ecf95bf96f39e0080e3286b3a8182c6d58593eefee5fc01039e159c0c3c9d",
+   "marca": "LL-099-ALEXNIER."
+  },
+  {
+   "estacion": "Lumi Lofi",
+   "n": 100,
+   "titulo": "西日の街並み",
+   "en": "Westward Townscape",
+   "archivo": "lofi/canciones/100-westward-townscape.m4a",
+   "sha256": "151064b19bb822035d599aca74d1873dfd71f848dc75098159f4a26479969118",
+   "marca": "LL-100-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 1,
+   "titulo": "黄金の夏、東京の風",
+   "en": "Golden Summer, Tokyo Wind",
+   "archivo": "radio/canciones/01-cancion.m4a",
+   "sha256": "aa980f58a9209976228ebee14ea6605f5632b5dc4df8c0844898c3284b698441",
+   "marca": "RL-001-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 2,
+   "titulo": "ネオンの魔法 (Neon no Mahou)",
+   "en": "Neon Magic",
+   "archivo": "radio/canciones/02-neon-no-mahou.m4a",
+   "sha256": "aa9ae542662aee3a8f031642f0cc7e44c7fba4e69cfd9cf875458bdd713a74d8",
+   "marca": "RL-002-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 3,
+   "titulo": "カセットの微熱",
+   "en": "Cassette Fever",
+   "archivo": "radio/canciones/03-cancion.m4a",
+   "sha256": "b3e689316e33f4632fcdf3f229b9e144cef938995ed7556dd9b90eab616f4cad",
+   "marca": "RL-003-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 4,
+   "titulo": "琥珀色の雨",
+   "en": "Amber Rain",
+   "archivo": "radio/canciones/04-cancion.m4a",
+   "sha256": "44bee54d672fa3be3431bc6a91c564032aaacb8b4b55a84b976bdbc84aab8110",
+   "marca": "RL-004-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 5,
+   "titulo": "月明かりの終電",
+   "en": "Last Train by Moonlight",
+   "archivo": "radio/canciones/05-cancion.m4a",
+   "sha256": "bfa024a2bf19b71fb0bdc62ab1f3c3ed24fd1abb1651598a3d055929777cc7f0",
+   "marca": "RL-005-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 6,
+   "titulo": "真夏のステップ",
+   "en": "Midsummer Steps",
+   "archivo": "radio/canciones/06-cancion.m4a",
+   "sha256": "29c48f17de704923df303a56d97cc6bb9ad357fa514950af22de6ad0d484a6d9",
+   "marca": "RL-006-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 7,
+   "titulo": "放課後のリフレイン",
+   "en": "After-School Refrain",
+   "archivo": "radio/canciones/07-cancion.m4a",
+   "sha256": "b182c9bde88a38ae6157f50d1d96cd4ae867f509b9ca5f70a0d5885207ff6314",
+   "marca": "RL-007-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 8,
+   "titulo": "冬のゲーム・メロディ",
+   "en": "Winter Game Melody",
+   "archivo": "radio/canciones/08-cancion.m4a",
+   "sha256": "0036fa5c0c5d6958e52d355b03aee7a00aa299aa366248ec1fad8011d332a254",
+   "marca": "RL-008-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 9,
+   "titulo": "屋上の銀河、きらめく夢",
+   "en": "Rooftop Galaxy, Glittering Dreams",
+   "archivo": "radio/canciones/09-cancion.m4a",
+   "sha256": "1894bcae20fc7398883e11f822788b23bbbd53b5621b809805be9ec29a69c474",
+   "marca": "RL-009-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 10,
+   "titulo": "秘密の青い便箋",
+   "en": "The Secret Blue Letter",
+   "archivo": "radio/canciones/10-cancion.m4a",
+   "sha256": "c2f1dd7b7472c66cdfe7613dc7933949a6e2261b5300363260591a475ff9bfb1",
+   "marca": "RL-010-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 11,
+   "titulo": "キラリ・メロディ・ナイト",
+   "en": "Sparkling Melody Night",
+   "archivo": "radio/canciones/11-cancion.m4a",
+   "sha256": "4afc0aa922ec1cc478b2fd5a89f2f03156035496c17d46de1234c9332e867151",
+   "marca": "RL-011-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 12,
+   "titulo": "ハラジュク・レコード・ドリーム",
+   "en": "Harajuku Record Dream",
+   "archivo": "radio/canciones/12-cancion.m4a",
+   "sha256": "e3395613a07d9f903cd05860e8e9fdc3a2bc1f4a25a11213ae3379301263c30f",
+   "marca": "RL-012-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 13,
+   "titulo": "電波の鼓動",
+   "en": "Radio Wave Heartbeat",
+   "archivo": "radio/canciones/13-cancion.m4a",
+   "sha256": "16c08f7ba7bf86e22443029e5047eac7db8e7f530ca6201b2beacc600a8db492",
+   "marca": "RL-013-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 14,
+   "titulo": "路地のビデオ・残像",
+   "en": "Afterimage of an Alley Video",
+   "archivo": "radio/canciones/14-cancion.m4a",
+   "sha256": "938982df811fe00899d34c4cb890aec2f734ffd0bacc307024195ee3812b1586",
+   "marca": "RL-014-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 15,
+   "titulo": "隅田川・宵の閃光",
+   "en": "Sumida River, Evening Flash",
+   "archivo": "radio/canciones/15-cancion.m4a",
+   "sha256": "f00637a760ae40a5035b7286d458017d5082cf37eb1e85a7e914cab35e48e3ac",
+   "marca": "RL-015-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 16,
+   "titulo": "白銀の残響",
+   "en": "Silver Echo",
+   "archivo": "radio/canciones/16-cancion.m4a",
+   "sha256": "215d497e5f779d645da4da807b813f565e931cd313563b257d2783926aa4da37",
+   "marca": "RL-016-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 17,
+   "titulo": "巻き戻しの夢",
+   "en": "Rewinding Dream",
+   "archivo": "radio/canciones/17-cancion.m4a",
+   "sha256": "08230bf40dab4eb086d2eb1afcadfe4d31f569ad8231ab05e2d95ba2054a5c20",
+   "marca": "RL-017-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 18,
+   "titulo": "ママの魔法の箱",
+   "en": "Mom's Magic Box",
+   "archivo": "radio/canciones/18-cancion.m4a",
+   "sha256": "61e07e9927978996dac5f2e784e8dfebb7415e54ab0431eeb9a42b383d1cb412",
+   "marca": "RL-018-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 19,
+   "titulo": "桜色のステップ",
+   "en": "Cherry Blossom Steps",
+   "archivo": "radio/canciones/19-cancion.m4a",
+   "sha256": "1a8c2d32473502698c7020305f52904e1a5af2e55c9e3a6881499eb31820914d",
+   "marca": "RL-019-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 20,
+   "titulo": "放課後のプリズム",
+   "en": "After-School Prism",
+   "archivo": "radio/canciones/20-cancion.m4a",
+   "sha256": "65d2269ab6d26c8496bd6585c5420f8b5cd03b25baa659f3a408fb7d8c853c4e",
+   "marca": "RL-020-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 21,
+   "titulo": "ふわふわ・ファンタジー",
+   "en": "Fluffy Fantasy",
+   "archivo": "radio/canciones/21-cancion.m4a",
+   "sha256": "5b19d82da488cd62180c91d7b5ecc164360f02b41486eece705e1af4dd8b126c",
+   "marca": "RL-021-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 22,
+   "titulo": "新宿の光のダンス",
+   "en": "Shinjuku Light Dance",
+   "archivo": "radio/canciones/22-cancion.m4a",
+   "sha256": "3e7775acfb2a7c6381c9f9bcc36878e5270f756a60539b3b7da7d6c725e911fb",
+   "marca": "RL-022-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 23,
+   "titulo": "朝のスクール・ウェイ",
+   "en": "Morning School Road",
+   "archivo": "radio/canciones/23-cancion.m4a",
+   "sha256": "63112bcd227b7cb475f1723a636b66ff8287843dd16d11b1e195e794987414f4",
+   "marca": "RL-023-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 24,
+   "titulo": "のんびり・サンデー",
+   "en": "Lazy Sunday",
+   "archivo": "radio/canciones/24-cancion.m4a",
+   "sha256": "91b43d19cbeaf3d51ccddd4819c18ebfea961f5c004a66fc5bda938e8143b767",
+   "marca": "RL-024-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 25,
+   "titulo": "秘密のコテージ・ナイト",
+   "en": "Secret Cottage Night",
+   "archivo": "radio/canciones/25-cancion.m4a",
+   "sha256": "ad23872f1862761f0b5abf2bc0eda44a7a0a99bf5630191075397d1c9bbd3e99",
+   "marca": "RL-025-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 26,
+   "titulo": "潮騒のサンセット・レコード",
+   "en": "Surfside Sunset Record",
+   "archivo": "radio/canciones/26-cancion.m4a",
+   "sha256": "4368615fdfb8150b69b10620996a3d6d3ac380f2fea5e28904a75da937ef6adc",
+   "marca": "RL-026-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 27,
+   "titulo": "真夜中の砂嵐と夢",
+   "en": "Midnight Static and Dreams",
+   "archivo": "radio/canciones/27-cancion.m4a",
+   "sha256": "578f3503488f560df88fd2dd3f1a19e2cad124fe8e9a07b158be51bab627f6c1",
+   "marca": "RL-027-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 28,
+   "titulo": "きらめく絆のメロディ",
+   "en": "Melody of Shining Bonds",
+   "archivo": "radio/canciones/28-cancion.m4a",
+   "sha256": "0e7de521046a40379e09eccbbda3caf259a22804df934302f8cc277104e8f167",
+   "marca": "RL-028-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 29,
+   "titulo": "笑顔の残像",
+   "en": "Afterimage of a Smile",
+   "archivo": "radio/canciones/29-cancion.m4a",
+   "sha256": "b28c9cc360e15be187a95441728eca857d981d377134c910d33c4b2b8384d347",
+   "marca": "RL-029-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 30,
+   "titulo": "放置された空腹",
+   "en": "Left Hungry",
+   "archivo": "radio/canciones/30-cancion.m4a",
+   "sha256": "43bd6ad4e8310a3fc8a120b39c7edd086618cfb131e55cb59d86b0582d6f7e61",
+   "marca": "RL-030-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 31,
+   "titulo": "電子の回廊",
+   "en": "Electronic Corridor",
+   "archivo": "radio/canciones/31-cancion.m4a",
+   "sha256": "da1d32e57ca068492087f4fa1bfdec74adadf1b22677c2925e5e4dd392d3093f",
+   "marca": "RL-031-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 32,
+   "titulo": "接続の脈動",
+   "en": "Pulse of Connection",
+   "archivo": "radio/canciones/32-cancion.m4a",
+   "sha256": "942010ccc6ce671ee9eb96bc651ae5363f07302318df77421d1d08f876c83217",
+   "marca": "RL-032-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 33,
+   "titulo": "はじまりのページ",
+   "en": "The First Page",
+   "archivo": "radio/canciones/33-cancion.m4a",
+   "sha256": "bb584f1ff79fa54eb5fa61549477823f6cb199048acd0df85c0de2dfd6037e02",
+   "marca": "RL-033-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 34,
+   "titulo": "午前三時の電話",
+   "en": "3 A.M. Call",
+   "archivo": "radio/canciones/34-cancion.m4a",
+   "sha256": "8ae2780b713c24ca4961452352544c30af7d2216978cb0c265338434933a4fa7",
+   "marca": "RL-034-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 35,
+   "titulo": "窓辺のワルツ、秘密の音",
+   "en": "Window Waltz, Secret Sound",
+   "archivo": "radio/canciones/35-cancion.m4a",
+   "sha256": "6980a0e77461c866d93a17160ce2211d12dd31f23c46d5c426a47d584f75c6b9",
+   "marca": "RL-035-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 36,
+   "titulo": "銀の円盤と秘密のメロディ",
+   "en": "Silver Disc and a Secret Melody",
+   "archivo": "radio/canciones/36-cancion.m4a",
+   "sha256": "24455ac7803f8a4f8f3052157ea5bd9e0427b8f1c9659990483fe733b90e186b",
+   "marca": "RL-036-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 37,
+   "titulo": "七月七日のファンファーレ",
+   "en": "Fanfare for July 7th",
+   "archivo": "radio/canciones/37-cancion.m4a",
+   "sha256": "8602847dd9972aba7eaf8ef678312c026f4aff9dd54780fa2b450ae02422338e",
+   "marca": "RL-037-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 38,
+   "titulo": "おばあちゃんの夏の魔法",
+   "en": "Grandma's Summer Magic",
+   "archivo": "radio/canciones/38-cancion.m4a",
+   "sha256": "f51b735c10514dac81803fde5442c7ae217841723f65404e90b7611aad505731",
+   "marca": "RL-038-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 39,
+   "titulo": "真夜中のアルミ・メロディ",
+   "en": "Midnight Aluminum Melody",
+   "archivo": "radio/canciones/39-cancion.m4a",
+   "sha256": "f7f4336659f77989790ed209b8daeddaf4d8671560c481683c70808266afb5cd",
+   "marca": "RL-039-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 40,
+   "titulo": "坂道の風と自転車",
+   "en": "Hill Wind and My Bicycle",
+   "archivo": "radio/canciones/40-cancion.m4a",
+   "sha256": "bdc3e45875097bbf0dec3775439c8bc6a9df962d0e32b3d5a21e3c9bc516fedb",
+   "marca": "RL-040-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 41,
+   "titulo": "銀幕の虚像",
+   "en": "Silver Screen Illusion",
+   "archivo": "radio/canciones/41-cancion.m4a",
+   "sha256": "906bae6aecb2b6fb73821836dcca19edb696bc726ab8b289a4463e5b4aba8b72",
+   "marca": "RL-041-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 42,
+   "titulo": "闘技場の咆哮",
+   "en": "Roar of the Arena",
+   "archivo": "radio/canciones/42-cancion.m4a",
+   "sha256": "aeea248a1bc173d8cbdcfd977cd84c5f74ef6a4cdbe5b312e74534a02dfade17",
+   "marca": "RL-042-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 43,
+   "titulo": "水たまりの記憶",
+   "en": "Memories in a Puddle",
+   "archivo": "radio/canciones/43-cancion.m4a",
+   "sha256": "436f94bcc3d8153416409231ad54e04177b793051208ce6b859c0572b04c3132",
+   "marca": "RL-043-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 44,
+   "titulo": "遠い街の筆跡",
+   "en": "Handwriting from a Faraway Town",
+   "archivo": "radio/canciones/44-cancion.m4a",
+   "sha256": "a8913bde86c49f67a8ebde69647f1205bbd8ab6db08b3ca4d1a2f9c8b4e2e3fb",
+   "marca": "RL-044-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 45,
+   "titulo": "琥珀色のステップ",
+   "en": "Amber Steps",
+   "archivo": "radio/canciones/45-cancion.m4a",
+   "sha256": "b618d53866b06cda9623ea8ae6b980957ec93356ee12e4d86027b4d0d8897c4a",
+   "marca": "RL-045-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 46,
+   "titulo": "初詣の鼓動",
+   "en": "Heartbeat of the New Year's Shrine",
+   "archivo": "radio/canciones/46-cancion.m4a",
+   "sha256": "be5afb56b4ece771f49bc5e72e20707f1bfe327b2ad6966d091ea127e7fdf9a7",
+   "marca": "RL-046-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 47,
+   "titulo": "数式のグルーヴ",
+   "en": "Groove of Equations",
+   "archivo": "radio/canciones/47-cancion.m4a",
+   "sha256": "70be2f3a67f466472dc1e9f6968dcb57faca3844f3f236ccf1b1c05aae18c324",
+   "marca": "RL-047-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 48,
+   "titulo": "キッチンの小さな魔法",
+   "en": "Little Kitchen Magic",
+   "archivo": "radio/canciones/48-cancion.m4a",
+   "sha256": "6bd9b164fc732ef8a2c35f9c5e3c1fc7e5ebcb82cbf59f93302676a53cb78850",
+   "marca": "RL-048-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 49,
+   "titulo": "夢の迷宮地図",
+   "en": "Map of a Dream Labyrinth",
+   "archivo": "radio/canciones/49-cancion.m4a",
+   "sha256": "6734b1f794e15a5ae2d6af11a96ba437a1fac47858814781af9e1077eca397d6",
+   "marca": "RL-049-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 50,
+   "titulo": "夢のゲーム・マスター",
+   "en": "Game Master of Dreams",
+   "archivo": "radio/canciones/50-cancion.m4a",
+   "sha256": "f58fd9c5f01bf056591ef02a5658b2fba8332a5d7dd7efaedd1e78035e69a00e",
+   "marca": "RL-050-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 51,
+   "titulo": "星の続きのセーブ",
+   "en": "Save Point Beyond the Stars",
+   "archivo": "radio/canciones/51-cancion.m4a",
+   "sha256": "4d6c4ee609be92e67e39b5be5beab720b002c98ff3e208212c6ec7c9815c26c1",
+   "marca": "RL-051-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 52,
+   "titulo": "カートリッジの魔法",
+   "en": "Cartridge Magic",
+   "archivo": "radio/canciones/52-cancion.m4a",
+   "sha256": "98b7ecbf4ab3b8f6a9277ee28b92a7a6bb78dbd83456d9673c364416913faa41",
+   "marca": "RL-052-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 53,
+   "titulo": "碧い夜のララバイ",
+   "en": "Lullaby of a Blue Night",
+   "archivo": "radio/canciones/53-cancion.m4a",
+   "sha256": "b0f013e9fee8c297cf2753c2e4631fac7372862fe3eea22f33298cc494b85207",
+   "marca": "RL-053-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 54,
+   "titulo": "水玉の雨のワルツ",
+   "en": "Polka-Dot Rain Waltz",
+   "archivo": "radio/canciones/54-cancion.m4a",
+   "sha256": "63b16e682a8ee8a139d08c35380728abde842877d254049a9399d00ba747577c",
+   "marca": "RL-054-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 55,
+   "titulo": "秘密のルーム・ステップ",
+   "en": "Secret Room Steps",
+   "archivo": "radio/canciones/55-cancion.m4a",
+   "sha256": "36686bd3cdaa97bd9d553d157147427e4c1b292113977aedda0254d9d434e882",
+   "marca": "RL-055-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 56,
+   "titulo": "サンセット・レール・ダイアリー",
+   "en": "Sunset Rail Diary",
+   "archivo": "radio/canciones/56-cancion.m4a",
+   "sha256": "339e5c7e05235cd5dac6b1cfcde8cb40584cc1e4a73e1671c95d17bccabe3b7f",
+   "marca": "RL-056-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 57,
+   "titulo": "ドットの魔法",
+   "en": "Pixel Magic",
+   "archivo": "radio/canciones/57-cancion.m4a",
+   "sha256": "32a8f4c9805b5d7b06ee5799c13281d1801b3515ddb33b4f6b706dc3e00feb03",
+   "marca": "RL-057-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 58,
+   "titulo": "窓越しの街灯り",
+   "en": "City Lights Through the Window",
+   "archivo": "radio/canciones/58-cancion.m4a",
+   "sha256": "80cb811955f8286c368af9a2c033053ab648c7d90167eb0fc2bb988134b0b074",
+   "marca": "RL-058-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 59,
+   "titulo": "春色のメロディ",
+   "en": "Spring-Colored Melody",
+   "archivo": "radio/canciones/59-cancion.m4a",
+   "sha256": "46d3f2e913db88dd629dc9c9fa23b515aef655555910d824f16cf6b4f520bcd4",
+   "marca": "RL-059-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 60,
+   "titulo": "水槽のきらめきと二人",
+   "en": "Aquarium Sparkle, Just the Two of Us",
+   "archivo": "radio/canciones/60-cancion.m4a",
+   "sha256": "7eb7fc0cdc13e6a894d8626b6ea03bfcc8f642102cf8939ffc1939bb147a8941",
+   "marca": "RL-060-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 61,
+   "titulo": "ページをめくる冒険",
+   "en": "Page-Turning Adventure",
+   "archivo": "radio/canciones/61-cancion.m4a",
+   "sha256": "9893b68e4a52f04ea0e641efbc9b10f75db5342356a0b6367014e1c2879ae960",
+   "marca": "RL-061-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 62,
+   "titulo": "鍵盤のきらめき、放課後の夢",
+   "en": "Sparkling Keys, After-School Dream",
+   "archivo": "radio/canciones/62-cancion.m4a",
+   "sha256": "4ea4609169397299d3785a5a67d581d1e49b9bba9f7daeee13348b99cb891418",
+   "marca": "RL-062-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 63,
+   "titulo": "オレンジの影と夕暮れ",
+   "en": "Orange Shadows at Dusk",
+   "archivo": "radio/canciones/63-cancion.m4a",
+   "sha256": "6d87210a922192b6eb73b7a5e71b11bf381900e11d15ed5c0f50fe1ecffc1187",
+   "marca": "RL-063-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 64,
+   "titulo": "とろける夏の記憶",
+   "en": "Melting Summer Memory",
+   "archivo": "radio/canciones/64-cancion.m4a",
+   "sha256": "fb52a0036316592a052647d8a68f1e493084256c53e7791c8b374b02d2573cf7",
+   "marca": "RL-064-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 65,
+   "titulo": "針の先、あの日への温度",
+   "en": "At the Needle's Tip, the Warmth of That Day",
+   "archivo": "radio/canciones/65-cancion.m4a",
+   "sha256": "02048b77bb9e15346f25a44c99d5a27beaa4aa922db6663e3c49f74c68fe9c03",
+   "marca": "RL-065-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 66,
+   "titulo": "ページを閉じた温度",
+   "en": "Warmth of a Closed Page",
+   "archivo": "radio/canciones/66-cancion.m4a",
+   "sha256": "c477099cd1cd9bf5b3cd7b2e32b810968aff9a70eca93d42bd9502794b5b64a8",
+   "marca": "RL-066-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 67,
+   "titulo": "屋上、秘密の風",
+   "en": "Rooftop, Secret Wind",
+   "archivo": "radio/canciones/67-cancion.m4a",
+   "sha256": "c9e0f04f1f6e65d2642012323a4bc1784d3cdd33f1315e9849d9b022a40f04fc",
+   "marca": "RL-067-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 68,
+   "titulo": "屋根を叩くリズム",
+   "en": "Rhythm on the Roof",
+   "archivo": "radio/canciones/68-cancion.m4a",
+   "sha256": "c84424402557013929ce8e2f35a9cc50d629e67e62c5002128725da5a27c6828",
+   "marca": "RL-068-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 69,
+   "titulo": "銀座、琥珀の瞬き",
+   "en": "Ginza, Amber Twinkle",
+   "archivo": "radio/canciones/69-cancion.m4a",
+   "sha256": "580a19fd597fff848875b13bca881c0bc85b3b75ff7da479f583ca0d68faf42e",
+   "marca": "RL-069-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 70,
+   "titulo": "潮風の残像",
+   "en": "Sea Breeze Afterimage",
+   "archivo": "radio/canciones/70-cancion.m4a",
+   "sha256": "6488eb4dada13f272c024f9c9b5a0fa83cfbf4b791ee71064d46e65fa8b7530c",
+   "marca": "RL-070-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 71,
+   "titulo": "遠い空のレコード",
+   "en": "Record of a Faraway Sky",
+   "archivo": "radio/canciones/71-cancion.m4a",
+   "sha256": "a7da107558b355ea4f129af8a5f708ebcbe26f04be97932aa4fc20b309ecbb16",
+   "marca": "RL-071-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 72,
+   "titulo": "揺らぐ街のパレット",
+   "en": "Palette of a Swaying City",
+   "archivo": "radio/canciones/72-cancion.m4a",
+   "sha256": "9e3538ac72dfe2b82fcd4807c5c93cd80b0319f310ae0766dbe0dda16270b316",
+   "marca": "RL-072-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 73,
+   "titulo": "電子の銀河、あの日",
+   "en": "Electronic Galaxy, That Day",
+   "archivo": "radio/canciones/73-cancion.m4a",
+   "sha256": "906b2093a3812733253d14d69efb02c2b6c90a7b7120c2b98efaa562ad35fee4",
+   "marca": "RL-073-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 74,
+   "titulo": "永遠に溶ける夏色",
+   "en": "Summer Colors Melting Forever",
+   "archivo": "radio/canciones/74-cancion.m4a",
+   "sha256": "308eb71d1e9a3f1968219edfcb3ab73ad96587499daedc2deec2848bcc85cfee",
+   "marca": "RL-074-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 75,
+   "titulo": "真夜中のオアシス",
+   "en": "Midnight Oasis",
+   "archivo": "radio/canciones/75-cancion.m4a",
+   "sha256": "3fb0de2325e9c3a7395c5377aea791c75c4d4aee8f8bbe055b7d23b531c3e209",
+   "marca": "RL-075-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 76,
+   "titulo": "南の島の便り",
+   "en": "Letter from a Southern Island",
+   "archivo": "radio/canciones/76-cancion.m4a",
+   "sha256": "143b9db2ad7ba57b2ba6d6b4c653328aa2511023add7005e416f8ea2d55268cd",
+   "marca": "RL-076-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 77,
+   "titulo": "秒針のない夜",
+   "en": "Night Without a Second Hand",
+   "archivo": "radio/canciones/77-cancion.m4a",
+   "sha256": "266392e0c1248b1ad337890e416f956f70b75e20f46e30268e5b0e34931b62bd",
+   "marca": "RL-077-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 78,
+   "titulo": "夏の雲のゆらぎ",
+   "en": "Drifting Summer Clouds",
+   "archivo": "radio/canciones/78-cancion.m4a",
+   "sha256": "c7f0fc95d02609a96be58db4a5430d228e60031f46bdff4a2ed7acc591722fdf",
+   "marca": "RL-078-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 79,
+   "titulo": "ケーキの灯と、君の笑顔",
+   "en": "Cake Candles and Your Smile",
+   "archivo": "radio/canciones/79-cancion.m4a",
+   "sha256": "aa216ba63cbcb6ed7729c0e884ca571c49f4729e520c7004adee89485026f20e",
+   "marca": "RL-079-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 80,
+   "titulo": "夜明けまで、君とプレイ",
+   "en": "Playing with You Until Dawn",
+   "archivo": "radio/canciones/80-cancion.m4a",
+   "sha256": "caeec1f1be141ef09fcde87002bf9911a546b8049c05deb1dde00b72b4e9c3b4",
+   "marca": "RL-080-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 81,
+   "titulo": "木の温もりと午後の光",
+   "en": "Warmth of Wood and Afternoon Light",
+   "archivo": "radio/canciones/81-cancion.m4a",
+   "sha256": "ec09bd5ac8f0fb6bb4f37ee00d78be567c09969c9e241547a302b4b4c7e3f15a",
+   "marca": "RL-081-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 82,
+   "titulo": "角の茶の温もり",
+   "en": "Warmth of the Corner Tea House",
+   "archivo": "radio/canciones/82-cancion.m4a",
+   "sha256": "db15c57f6cd35f5cf3a0cd461a6da10202ca3063b22f80a18aceac96816c7e52",
+   "marca": "RL-082-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 83,
+   "titulo": "針の音と、雨の窓辺",
+   "en": "Needle Sounds and Rainy Windows",
+   "archivo": "radio/canciones/83-cancion.m4a",
+   "sha256": "80ee362c836d4e21f09cd74998a0cd11fd2a711b01fe794cc71608eae80a5c4d",
+   "marca": "RL-083-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 84,
+   "titulo": "月影の夜行列車",
+   "en": "Moonlight Night Train",
+   "archivo": "radio/canciones/84-cancion.m4a",
+   "sha256": "c603ffb70a984e4e075b830b35dbc7c1dc945f5722aad1724263954312533427",
+   "marca": "RL-084-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 85,
+   "titulo": "磁気の追憶",
+   "en": "Magnetic Reminiscence",
+   "archivo": "radio/canciones/85-cancion.m4a",
+   "sha256": "bf68ca72aa9c359218f20a7f8b4fd2ee6c950c4563a92aafc408b9b015c2249c",
+   "marca": "RL-085-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 86,
+   "titulo": "代々木の残響",
+   "en": "Yoyogi Echoes",
+   "archivo": "radio/canciones/86-cancion.m4a",
+   "sha256": "ec6cb29e049ac6856261ff283950e29e9d5734187f5eed6bf9702f08f7538409",
+   "marca": "RL-086-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 87,
+   "titulo": "街角の電話ボックスの残響",
+   "en": "Echoes of the Corner Telephone Booth",
+   "archivo": "radio/canciones/87-cancion.m4a",
+   "sha256": "78c460bbd1ba43ac5a4b894574ee3a4ed5e44a20a853426eb296350a95977385",
+   "marca": "RL-087-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 88,
+   "titulo": "潮騒の轍",
+   "en": "Tracks of the Tide",
+   "archivo": "radio/canciones/88-cancion.m4a",
+   "sha256": "c3e3ca3964ab1b8f7144d66dea1c5fd4aec7730878ff7b0e5d3465743a292805",
+   "marca": "RL-088-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 89,
+   "titulo": "放課後のビート",
+   "en": "Afterschool Beat",
+   "archivo": "radio/canciones/89-cancion.m4a",
+   "sha256": "1bd2e83041fed675de8d678d8d2f3fe1596ee5951928ed9e0d4dc6c93a5a816d",
+   "marca": "RL-089-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 90,
+   "titulo": "秘密の周波数",
+   "en": "Secret Frequency",
+   "archivo": "radio/canciones/90-cancion.m4a",
+   "sha256": "adb8777bc9ffeb531f56da03d090cbd9e38224f6243014e82a56ae7fd73971ca",
+   "marca": "RL-090-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 91,
+   "titulo": "放課後の屋台の輝き",
+   "en": "Stall Lights Glow",
+   "archivo": "radio/canciones/91-cancion.m4a",
+   "sha256": "b9496cb3271447c63ca77b5720dab798feb23c3b4a7699f63f765569b99e9b4c",
+   "marca": "RL-091-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 92,
+   "titulo": "ブドカン、夢の鼓動",
+   "en": "Budokan: Heartbeat of Dreams",
+   "archivo": "radio/canciones/92-cancion.m4a",
+   "sha256": "99c0f41e7eabe87f015e909aa198143a7a6786213ba8de84e8be47bbb28c94d4",
+   "marca": "RL-092-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 93,
+   "titulo": "ネオンの列",
+   "en": "Neon Queue",
+   "archivo": "radio/canciones/93-cancion.m4a",
+   "sha256": "cf7f0033af88236fe45391cebb53783031101b7e214f392fe13838eeaa3f1473",
+   "marca": "RL-093-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 94,
+   "titulo": "銀河の頂点",
+   "en": "Zenith of the Galaxy",
+   "archivo": "radio/canciones/94-cancion.m4a",
+   "sha256": "af4cc77e468a10e6befa89318902adceb852ae8f21fad94e86ace309e5ae8479",
+   "marca": "RL-094-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 95,
+   "titulo": "硬貨の共鳴",
+   "en": "Resonance of the Coin",
+   "archivo": "radio/canciones/95-cancion.m4a",
+   "sha256": "76c0611b5feaefa8a1fc85e5152a5299d57c219e6eed637c61ceacfc913b98c2",
+   "marca": "RL-095-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 96,
+   "titulo": "秘匿の覇者",
+   "en": "The Hidden Overlord",
+   "archivo": "radio/canciones/96-cancion.m4a",
+   "sha256": "f546898732e0a0a0466869879f2190b1bb030203a66de64b36999d9dc757c399",
+   "marca": "RL-096-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 97,
+   "titulo": "渋谷の聖夜の輝き",
+   "en": "Shibuya's Christmas Sparkle",
+   "archivo": "radio/canciones/97-cancion.m4a",
+   "sha256": "21ff54f3bde5befcc2918881ccbef49fd60487a39b2376f3afe01187fd9ae770",
+   "marca": "RL-097-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 98,
+   "titulo": "オモテサンドウの銀の星",
+   "en": "Silver Stars of Omotesandō",
+   "archivo": "radio/canciones/98-cancion.m4a",
+   "sha256": "ab48c1245ea543ac4ec752a6e784bfab89d31c1c8a0df76f2ab5b0dcae01ac1f",
+   "marca": "RL-098-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 99,
+   "titulo": "雪の白、苺の赤",
+   "en": "Snow White, Strawberry Red",
+   "archivo": "radio/canciones/99-cancion.m4a",
+   "sha256": "8f7fae6212837339f8e69b7385e6753ce9fee882bb80baddf39eaa81c6028b48",
+   "marca": "RL-099-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 100,
+   "titulo": "冬の白い魔法",
+   "en": "Winter's White Magic",
+   "archivo": "radio/canciones/100-cancion.m4a",
+   "sha256": "e4cde43f556f75dd41b831e6df75eee343a168196181df58d2875e031c75b7f4",
+   "marca": "RL-100-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 101,
+   "titulo": "赤いリュック、はじまりのステップ",
+   "en": "Red Backpack, First Step",
+   "archivo": "radio/canciones/101-cancion.m4a",
+   "sha256": "721725e22dd9361ca297dc09e19e515f549eaa9276e4c2960a09ef0c03a60dab",
+   "marca": "RL-101-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 102,
+   "titulo": "暁の銀のステップ",
+   "en": "Silver Steps of Dawn",
+   "archivo": "radio/canciones/102-cancion.m4a",
+   "sha256": "861912785918e2f3d3b31b4e45c2bbbf440c1cf52a75276fe2171f8f2984212d",
+   "marca": "RL-102-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 103,
+   "titulo": "琥珀色のノイズ",
+   "en": "Amber Noise",
+   "archivo": "radio/canciones/103-cancion.m4a",
+   "sha256": "4e587266f12682ef33a5b35b0635907d63028be020e570d4dad396e25ca96ee5",
+   "marca": "RL-103-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 104,
+   "titulo": "きらめく旅の印",
+   "en": "Sparkling Marks",
+   "archivo": "radio/canciones/104-cancion.m4a",
+   "sha256": "a841b1f57f94b23f28290c5d9495e521ce7d3044140e51b7e94b31f6a3020902",
+   "marca": "RL-104-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 105,
+   "titulo": "上野、桜のピクニック",
+   "en": "Ueno Blossom Picnic",
+   "archivo": "radio/canciones/105-cancion.m4a",
+   "sha256": "e077cc00b015262e425e22c207574545af81b4b27dc1fbc7b35514a70d1c7b40",
+   "marca": "RL-105-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 106,
+   "titulo": "街角の二本勝負",
+   "en": "Double Feature on the Corner",
+   "archivo": "radio/canciones/106-cancion.m4a",
+   "sha256": "4d67a8d4cf0e6f882e8ca3898ed3ab8cf845f762b3c1f79da1a9b28d7ba05b27",
+   "marca": "RL-106-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 107,
+   "titulo": "街角の飴色ドリーム",
+   "en": "Candy Dream on the Corner",
+   "archivo": "radio/canciones/107-cancion.m4a",
+   "sha256": "e8550cfd8c829f5eafdadb9659f0ca18a0c5b250fcceb1511a5435c5fccd819a",
+   "marca": "RL-107-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 108,
+   "titulo": "8月の回転、微睡みの風",
+   "en": "The Hum of August",
+   "archivo": "radio/canciones/108-8.m4a",
+   "sha256": "f1d4da36843038f7b249dd244423060ccaf4813a51e41c3754d9db5cf02b8f7a",
+   "marca": "RL-108-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 109,
+   "titulo": "午後の陽だまり、蝉の合唱",
+   "en": "Sun-dappled Cicada Chorus",
+   "archivo": "radio/canciones/109-cancion.m4a",
+   "sha256": "62a329a5cf0dadbac9c86af3bb53339aede85ece12a62c23104250192bf2b69f",
+   "marca": "RL-109-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 110,
+   "titulo": "屋台の魔法とあつあつの思い出",
+   "en": "Magic of the Stall",
+   "archivo": "radio/canciones/110-cancion.m4a",
+   "sha256": "9335ec1825b01420095d020ca04bfedd5d1ec47e2b0ecc078d0dcbdb708bb8dc",
+   "marca": "RL-110-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 111,
+   "titulo": "リレーの輝き、あの日",
+   "en": "The Relay Glow",
+   "archivo": "radio/canciones/111-cancion.m4a",
+   "sha256": "1e6c178f1712e4718db68e57aea7f71374dcacce324a71f1349ff4caf5afb1c6",
+   "marca": "RL-111-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 112,
+   "titulo": "キラキラ・シール・ノート",
+   "en": "Sparkling Sticker Note",
+   "archivo": "radio/canciones/112-cancion.m4a",
+   "sha256": "ff0565bff664b576ea55b142b3ec85db61df6c5b7fcd581c4321202b0fb6eca8",
+   "marca": "RL-112-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 113,
+   "titulo": "演算の鼓動",
+   "en": "Pulse of Calculation",
+   "archivo": "radio/canciones/113-cancion.m4a",
+   "sha256": "a8e3f31146b1ffc0d157c36d534b7d9911a3c27be7c860d1d780bd6aaaa9b481",
+   "marca": "RL-113-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 114,
+   "titulo": "独楽の旋回",
+   "en": "The Spinning of the Tops",
+   "archivo": "radio/canciones/114-cancion.m4a",
+   "sha256": "de5a10618b73ea40f13fc124b9363f026df37ea16528978c51a5e26e700b4903",
+   "marca": "RL-114-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 115,
+   "titulo": "水音と白の回廊",
+   "en": "Water Sounds and the White Corridor",
+   "archivo": "radio/canciones/115-cancion.m4a",
+   "sha256": "068105ffea527b909c3277a29b0952d62f37ce5be4bf8a3037b9c6ddf4dedbba",
+   "marca": "RL-115-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 116,
+   "titulo": "冬空に舞う新年の凧",
+   "en": "New Year's Kite Dancing in the Winter Sky",
+   "archivo": "radio/canciones/116-cancion.m4a",
+   "sha256": "5679b04d9da6abca927bb7d4aa3cc142c14cef931af5afe8a3c10ded820d7fb6",
+   "marca": "RL-116-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 117,
+   "titulo": "雛のひかりのダンス",
+   "en": "Dance of the Dolls' Light",
+   "archivo": "radio/canciones/117-cancion.m4a",
+   "sha256": "6c0f759d991cf02ba2ed532c31ba596bf0512b873496ae0b3f6e6d5c25a70a9c",
+   "marca": "RL-117-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 118,
+   "titulo": "記憶の旗、風に揺れて",
+   "en": "Flags of Memory",
+   "archivo": "radio/canciones/118-cancion.m4a",
+   "sha256": "3459c0b89fc5f90c209f6e0c8748c8ba5adfe961a736e0f1ad888257575e6f52",
+   "marca": "RL-118-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 119,
+   "titulo": "サイドボードの小さな夢",
+   "en": "Little Dreams on the Sideboard",
+   "archivo": "radio/canciones/119-cancion.m4a",
+   "sha256": "a95d6c716017515ec9cad6fcea3972799c0c716423ee73908098411ea28c05b8",
+   "marca": "RL-119-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 120,
+   "titulo": "上野の午後の記憶",
+   "en": "Afternoon Memories in Ueno",
+   "archivo": "radio/canciones/120-cancion.m4a",
+   "sha256": "bbd7fa400554f506e574675874f1fa9fbd1055e4ffa588f36bbe7a8d46b5838f",
+   "marca": "RL-120-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 121,
+   "titulo": "記憶のページをめくって",
+   "en": "Turning the Pages of Memory",
+   "archivo": "radio/canciones/121-cancion.m4a",
+   "sha256": "bd653b2d4c5d1feeaee7927e7d4f97c217ca2dfa00a72f52b57e126045b28ebc",
+   "marca": "RL-121-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 122,
+   "titulo": "カセットの魔法",
+   "en": "Tape Magic",
+   "archivo": "radio/canciones/122-cancion.m4a",
+   "sha256": "0d9974c59351f874e1ef402817f9b5a00d55134607ddf8c36af1a97d90077d69",
+   "marca": "RL-122-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 123,
+   "titulo": "日曜日のテレビ・ドリーム",
+   "en": "Sunday TV Dream",
+   "archivo": "radio/canciones/123-cancion.m4a",
+   "sha256": "497f5c5bba8d1f07f9538a4ea7daf6422ebf8ffd089e2782064b890989ffdb0b",
+   "marca": "RL-123-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 124,
+   "titulo": "壁の魔法、アイドルの夢",
+   "en": "Magic on the Wall",
+   "archivo": "radio/canciones/124-cancion.m4a",
+   "sha256": "595fb5d868bdbac7138913c2dc6dee9f0516036f6a9e2ddfd55a86d47e638f95",
+   "marca": "RL-124-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 125,
+   "titulo": "秘密のイラスト・ダイヤル",
+   "en": "Secret Illustration Dial",
+   "archivo": "radio/canciones/125-cancion.m4a",
+   "sha256": "cbc9e234e06e3fadc9f13a7d6a386826445de9d56e46fea4e042aa3894298dbf",
+   "marca": "RL-125-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 126,
+   "titulo": "はじまりの春色、きらめく午後",
+   "en": "Spring's First Sparkle",
+   "archivo": "radio/canciones/126-cancion.m4a",
+   "sha256": "02ece9b9abdee5ffb54461603b38ed3803d30b004363704ab8de9c7fd84cf771",
+   "marca": "RL-126-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 127,
+   "titulo": "靴箱のラブレター",
+   "en": "Love Letter in the Shoe Locker",
+   "archivo": "radio/canciones/127-cancion.m4a",
+   "sha256": "16f2553a95b6471685b4047c817d43f5d08562a43ffe7443b8b1f614f9576915",
+   "marca": "RL-127-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 128,
+   "titulo": "真白なセーラーの朝",
+   "en": "Pure White Sailor Morning",
+   "archivo": "radio/canciones/128-cancion.m4a",
+   "sha256": "a0530bb954248c7d4cf1770f8645023d1eb7eaae2ceaca61cc7d8102d331a845",
+   "marca": "RL-128-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 129,
+   "titulo": "奈良、鹿の夢",
+   "en": "Nara, Deer's Dream",
+   "archivo": "radio/canciones/129-cancion.m4a",
+   "sha256": "0d47663ad4b9ce4da1a8fd53c4e63a6cc477f4631aad20f29d84b56a6803c1c5",
+   "marca": "RL-129-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 130,
+   "titulo": "聖域の鹿の調べ",
+   "en": "Melody of the Deer in the Sanctuary",
+   "archivo": "radio/canciones/130-cancion.m4a",
+   "sha256": "6fb478b6cfcdaea3a87473e7ee024d4f6dd8dfbe81207867d85c56db2a76617e",
+   "marca": "RL-130-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 131,
+   "titulo": "宵の紅き灯火",
+   "en": "Crimson Light of the Night",
+   "archivo": "radio/canciones/131-cancion.m4a",
+   "sha256": "e759020d295b99b9e896efc58313c6c484916455493cd5c8e31929e74b1d78d9",
+   "marca": "RL-131-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 132,
+   "titulo": "幸楽園の遊園地夢幻",
+   "en": "Kōrakuen's Amusement Park Fantasy",
+   "archivo": "radio/canciones/132-cancion.m4a",
+   "sha256": "535f1f6a27f426fe9c10e54e8e55fe700668f11fa05da7898e95fc6a8f42aabc",
+   "marca": "RL-132-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 133,
+   "titulo": "空港へのオレンジ・ライン",
+   "en": "Orange Line to the Airport",
+   "archivo": "radio/canciones/133-cancion.m4a",
+   "sha256": "157bee718b6e9d235511226e86188350c2be1e744aac5538f3264055917d93cb",
+   "marca": "RL-133-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 134,
+   "titulo": "ベランダの紙飛行機",
+   "en": "Paper Plane from the Balcony",
+   "archivo": "radio/canciones/134-cancion.m4a",
+   "sha256": "cdb892b89522d484e5d33f1dba5d0b491af5f97f122da16d2b3fd31df135f4e1",
+   "marca": "RL-134-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 135,
+   "titulo": "ページに刻む約束",
+   "en": "Promises on the Page",
+   "archivo": "radio/canciones/135-cancion.m4a",
+   "sha256": "47b7f4e279890a380340d80e31d740da7e84de8b693cbf02903383e084da5286",
+   "marca": "RL-135-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 136,
+   "titulo": "秘密の電子の音色",
+   "en": "Secret Electronic Tones",
+   "archivo": "radio/canciones/136-cancion.m4a",
+   "sha256": "d187183a7fe294828c9ffb83220ad695329c65556e94051681a642b1f3dc15b2",
+   "marca": "RL-136-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 137,
+   "titulo": "筆跡のメロディ",
+   "en": "Melody of the Brush",
+   "archivo": "radio/canciones/137-cancion.m4a",
+   "sha256": "bb24865a8a063f4cf68bae9b19182a157f68c0999169ab456c6e82ba6d34507e",
+   "marca": "RL-137-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 138,
+   "titulo": "模型の魔法、小さな世界",
+   "en": "Model Magic",
+   "archivo": "radio/canciones/138-cancion.m4a",
+   "sha256": "0d2549e5edc6a650f7a8d0ed842e78ea09be624aa8923883833b3d7b3283c838",
+   "marca": "RL-138-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 139,
+   "titulo": "プラスチック・ドリーム",
+   "en": "Plastic Dream",
+   "archivo": "radio/canciones/139-cancion.m4a",
+   "sha256": "6f47f0ab4a836fec70548b30838ad6855bcf46988c41d07e58c78f30ff7947c9",
+   "marca": "RL-139-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 140,
+   "titulo": "月曜日の魔法のページ",
+   "en": "Monday's Magic Page",
+   "archivo": "radio/canciones/140-cancion.m4a",
+   "sha256": "3266ad25d6e8b24e6169278777ba6eb88bacfc958e4af3191a0413cc358eeab6",
+   "marca": "RL-140-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 141,
+   "titulo": "路地裏の紙の夢",
+   "en": "Paper Dreams of the Back Alley",
+   "archivo": "radio/canciones/141-cancion.m4a",
+   "sha256": "e71bd7c02dabf79c8e5c46861673f175c3d342aa1487aa24537a133fb498cd72",
+   "marca": "RL-141-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 142,
+   "titulo": "黄昏の魔法の調べ",
+   "en": "Melody of Twilight Magic",
+   "archivo": "radio/canciones/142-cancion.m4a",
+   "sha256": "01335839f5b859689b15a685e25854f8d7bb58ea7539817fefade771deed8deb",
+   "marca": "RL-142-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 143,
+   "titulo": "貸し借りした世界",
+   "en": "The Borrowed World",
+   "archivo": "radio/canciones/143-cancion.m4a",
+   "sha256": "b1060a7b4802de6c9378ed171d485a51747dc1247befad7b4a6dcbeede8f6201",
+   "marca": "RL-143-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 144,
+   "titulo": "記憶の飽和点",
+   "en": "Memory Saturation Point",
+   "archivo": "radio/canciones/144-cancion.m4a",
+   "sha256": "1a715cae5dc56c4638b5a8b64cd7a20701c87dd122ece6cf3cf4308815aac6cd",
+   "marca": "RL-144-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 145,
+   "titulo": "8センチのきらめき",
+   "en": "8cm Shimmer",
+   "archivo": "radio/canciones/145-8.m4a",
+   "sha256": "6c6cf01a8c624d39cfd6ec969505f8e6c4da525097c2534c8c6fe0c099996175",
+   "marca": "RL-145-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 146,
+   "titulo": "スキップする魔法の音",
+   "en": "Magic Skip",
+   "archivo": "radio/canciones/146-cancion.m4a",
+   "sha256": "b673a48f66b5265db42e71967029ffd1dfe396f36cbefd8d12d6b53408fb0df1",
+   "marca": "RL-146-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 147,
+   "titulo": "屋上ゲーム・ドリーム",
+   "en": "Rooftop Game Dream",
+   "archivo": "radio/canciones/147-cancion.m4a",
+   "sha256": "0ad8fe0507d2c905fe5cb057fd91ef1d087dca0af096e9554f97fd23e267ab55",
+   "marca": "RL-147-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 148,
+   "titulo": "ネオンのぬいぐるみ",
+   "en": "Neon Plushie",
+   "archivo": "radio/canciones/148-cancion.m4a",
+   "sha256": "d069996cf4fb9e580920cf164001415436b3f620e6ca72b74e171453da0599ec",
+   "marca": "RL-148-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 149,
+   "titulo": "夢への列",
+   "en": "The Line to Dreams",
+   "archivo": "radio/canciones/149-cancion.m4a",
+   "sha256": "32c907155fe29fafa5bef5ceb7eac77b936c7d8a1c4d70fa20939e33699eb12d",
+   "marca": "RL-149-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 150,
+   "titulo": "電車の窓、紙の冒険",
+   "en": "Paper Adventure on the Train",
+   "archivo": "radio/canciones/150-cancion.m4a",
+   "sha256": "8adcadc2b925c52f26285461b265708a85959dfec353c8b36e8ca61a554e07c2",
+   "marca": "RL-150-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 151,
+   "titulo": "下線（ライン）の秘密",
+   "en": "Secrets of the Lines",
+   "archivo": "radio/canciones/151-cancion.m4a",
+   "sha256": "95645e8209254a32e1ce92f6215262710e917197b2307aa669f178a4371e103b",
+   "marca": "RL-151-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 152,
+   "titulo": "秘密のパスコード",
+   "en": "Secret Passcode",
+   "archivo": "radio/canciones/152-cancion.m4a",
+   "sha256": "a14d8b7d3d82bf960fffb2bab5e07fc52fb86e7a5c1ba28bad5858c0ebc28927",
+   "marca": "RL-152-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 153,
+   "titulo": "雨粒とトランプのティータイム",
+   "en": "Raindrops and Card Tea Time",
+   "archivo": "radio/canciones/153-cancion.m4a",
+   "sha256": "4c8678663d1ef12e1145e66fd9df55c53efdc3d4dbd7c518e1f716ab37d4b7fa",
+   "marca": "RL-153-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 154,
+   "titulo": "神保町の紙の迷路",
+   "en": "Jimbocho Paper Labyrinth",
+   "archivo": "radio/canciones/154-cancion.m4a",
+   "sha256": "e99fa82509119c89f11000cce04a8ba994b1c4fac84ac580f19c001148fbed5a",
+   "marca": "RL-154-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 155,
+   "titulo": "日曜の駅舎、琥珀のメロディ",
+   "en": "Sunday Station, Amber Melody",
+   "archivo": "radio/canciones/155-cancion.m4a",
+   "sha256": "9ba34abac239d942459ffc08fbbfe961011262147f266368a857ae1961034351",
+   "marca": "RL-155-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 156,
+   "titulo": "ポケットの中の秘密のベル",
+   "en": "Pocket Secret Bell",
+   "archivo": "radio/canciones/156-cancion.m4a",
+   "sha256": "ffda5d69c0dc1e9d8aabba9b7a4fbe75a7b1a0aa7f4fbd5688e6e4e87d3ed36a",
+   "marca": "RL-156-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 157,
+   "titulo": "届かない、届いた秘密",
+   "en": "The Secret That Arrived",
+   "archivo": "radio/canciones/157-cancion.m4a",
+   "sha256": "c87029216dcdabbe5f0c7e28c67e0990f7428e560c91045c730aa288b2a56923",
+   "marca": "RL-157-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 158,
+   "titulo": "はじまりのディスク",
+   "en": "The Beginning Disk",
+   "archivo": "radio/canciones/158-cancion.m4a",
+   "sha256": "d66f7f4090ecdb5f1d3670cfb5a17a099efe0452cebeed8ed027c99895db0843",
+   "marca": "RL-158-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 159,
+   "titulo": "緑色のピクセル・ドリーム",
+   "en": "Green Pixel Dream",
+   "archivo": "radio/canciones/159-cancion.m4a",
+   "sha256": "6465b3b5622dda1c268f916994dcb61e38bd2dd7daaa6bd7714623e4acff7a9c",
+   "marca": "RL-159-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 160,
+   "titulo": "ピクセルの放課後",
+   "en": "Pixel After School",
+   "archivo": "radio/canciones/160-cancion.m4a",
+   "sha256": "8bdd940eb20c62a74ae2180f30ab5f9c8c8719e656e94fe5267e6ed82e18a749",
+   "marca": "RL-160-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 161,
+   "titulo": "真夜中のフォラム・メモリー",
+   "en": "Midnight Forum Memory",
+   "archivo": "radio/canciones/161-cancion.m4a",
+   "sha256": "fcf83134cd29588ce1f921e0f04991a17fb71c922d2ce758a26597591dfbf5b3",
+   "marca": "RL-161-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 162,
+   "titulo": "砂の文字のメロディ",
+   "en": "Melody of Sandy Letters",
+   "archivo": "radio/canciones/162-cancion.m4a",
+   "sha256": "55f4ace6a9d1d74fbaa78dbd129df0ca11cc1b788519d902d4e136f52df11351",
+   "marca": "RL-162-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 163,
+   "titulo": "街の地図、色の迷路",
+   "en": "Labyrinth of Colors",
+   "archivo": "radio/canciones/163-cancion.m4a",
+   "sha256": "f1d68d32d95abcb2aedbb7a747c5854684ceb91018e987bb90084b87132f21a5",
+   "marca": "RL-163-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 164,
+   "titulo": "放課後のタイムカプセル",
+   "en": "Afterschool Time Capsule",
+   "archivo": "radio/canciones/164-cancion.m4a",
+   "sha256": "e2e0884ec7a65fafd410c710a754f71d4472f32afbaeb790be6ea403cb72e55c",
+   "marca": "RL-164-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 165,
+   "titulo": "茜色の港",
+   "en": "Crimson Harbor",
+   "archivo": "radio/canciones/165-cancion.m4a",
+   "sha256": "5f32258b2a550d4351e77f2eb625e6eaf654377642cc68f7d11740ff47138d03",
+   "marca": "RL-165-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 166,
+   "titulo": "揺れる青い円",
+   "en": "The Swaying Blue Circle",
+   "archivo": "radio/canciones/166-cancion.m4a",
+   "sha256": "f0e3df29d9f1628844485473367003cd42891eae460c1e511e16a7a9bf0b0b12",
+   "marca": "RL-166-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 167,
+   "titulo": "赤い提灯のゆらめき",
+   "en": "Red Lantern Sway",
+   "archivo": "radio/canciones/167-cancion.m4a",
+   "sha256": "de53ab7116ca0968d4dbcd693b7aff1bb04a49b986d1af38d9ccd6b743fcd23b",
+   "marca": "RL-167-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 168,
+   "titulo": "琥珀の湯気",
+   "en": "Amber Steam",
+   "archivo": "radio/canciones/168-cancion.m4a",
+   "sha256": "22ae75223f2a1ead3c5b124d99c12eacd8c16745fb40ce7eb00e60a3278f73f9",
+   "marca": "RL-168-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 169,
+   "titulo": "琥珀の汽笛",
+   "en": "Amber Whistle",
+   "archivo": "radio/canciones/169-cancion.m4a",
+   "sha256": "457710f120cc91c0e8ad68856c68efdd39b94af15f3f972bf85afc0958f5ce12",
+   "marca": "RL-169-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 170,
+   "titulo": "揺れる紫の記憶",
+   "en": "Swaying Purple Memories",
+   "archivo": "radio/canciones/170-cancion.m4a",
+   "sha256": "47a9cbac0e4f4942ae9e3678fbb3f6f811a4dd6275e9ffa0561222432d557114",
+   "marca": "RL-170-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 171,
+   "titulo": "窓のフレーム、白い影",
+   "en": "White Shadow in the Frame",
+   "archivo": "radio/canciones/171-cancion.m4a",
+   "sha256": "c65e1a99352a6b3bbbfc4a3cd5d4cbb281d48e693b172fe2817d5d967b36b095",
+   "marca": "RL-171-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 172,
+   "titulo": "霧の奥、静かなる神域",
+   "en": "Mist Sanctuary",
+   "archivo": "radio/canciones/172-cancion.m4a",
+   "sha256": "76452060a47cb5d58267b0fc09832563e845129a6d618d8265fa35b88b152cb8",
+   "marca": "RL-172-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 173,
+   "titulo": "紙の灯（ともしび）、夏の記憶",
+   "en": "Paper Lanterns, Summer Memories",
+   "archivo": "radio/canciones/173-cancion.m4a",
+   "sha256": "797cf0ab2ce3bf4d968d6c32e15ffadaf5d803cd48a39231e4fdfae9b3ebce76",
+   "marca": "RL-173-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 174,
+   "titulo": "夏の灯、盆の音",
+   "en": "Summer Lanterns",
+   "archivo": "radio/canciones/174-cancion.m4a",
+   "sha256": "db2229f42246adcb8c94297c938ae88641ad23f40b180337999e340ba863626b",
+   "marca": "RL-174-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 175,
+   "titulo": "黄金のゆらめき",
+   "en": "Golden Shimmer",
+   "archivo": "radio/canciones/175-cancion.m4a",
+   "sha256": "4d0d273b90f5c1d9af400b60c03914593db32fe2b7e6b156cd6fd7dbea52f994",
+   "marca": "RL-175-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 176,
+   "titulo": "湘南の陽だまり",
+   "en": "Shonan Sunbeams",
+   "archivo": "radio/canciones/176-cancion.m4a",
+   "sha256": "8ba21f175373051fabcd3ab9c59c1f290fdfe14372c58e83cc16497c7f340b65",
+   "marca": "RL-176-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 177,
+   "titulo": "砂浜の小さな旋律",
+   "en": "Little Melody on the Sand",
+   "archivo": "radio/canciones/177-cancion.m4a",
+   "sha256": "ffdc18cf59c0702debaaf1137b61725125f559a62023750b06b053262a27283a",
+   "marca": "RL-177-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 178,
+   "titulo": "瞼の裏の果実",
+   "en": "Fruit Behind My Eyelids",
+   "archivo": "radio/canciones/178-cancion.m4a",
+   "sha256": "4d92248fd86a30b2833613e8233a74f2459eccb66ccb91c3439afeaad1a11968",
+   "marca": "RL-178-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 179,
+   "titulo": "秘密の森の焚き火",
+   "en": "Secret Forest Campfire",
+   "archivo": "radio/canciones/179-cancion.m4a",
+   "sha256": "f4bead2af4f2ad1fbd370e980de48598833d44afe13e15a7b56f0d7abe87d539",
+   "marca": "RL-179-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 180,
+   "titulo": "真夜中の小さな勇気",
+   "en": "Small Courage at Midnight",
+   "archivo": "radio/canciones/180-cancion.m4a",
+   "sha256": "6cd78f9e5fe9d0bc619b0e91e5665649aef5d51060f2514b08a58a4f3d229039",
+   "marca": "RL-180-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 181,
+   "titulo": "川辺の蛍火",
+   "en": "Fireflies by the River",
+   "archivo": "radio/canciones/181-cancion.m4a",
+   "sha256": "65a2ac44fdd97794575c098477ab286c947605d0fa62ab5402f1bd4b00ac8f1e",
+   "marca": "RL-181-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 182,
+   "titulo": "窓の外、雨の休み",
+   "en": "A Rainy Day Holiday",
+   "archivo": "radio/canciones/182-cancion.m4a",
+   "sha256": "bc9e863e3ea725ccb5beb61cd70947222c0f6b5dabfc128d49bb5c9d0a820ff3",
+   "marca": "RL-182-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 183,
+   "titulo": "秋のページ、そっとめくる",
+   "en": "Turning Autumn Pages",
+   "archivo": "radio/canciones/183-cancion.m4a",
+   "sha256": "16f72ddf42280b30493c5b8704d122606366c176c3ff5bbc80589be855468072",
+   "marca": "RL-183-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 184,
+   "titulo": "駅の角の約束",
+   "en": "The Corner Promise",
+   "archivo": "radio/canciones/184-cancion.m4a",
+   "sha256": "42054354fc1ab72c5579e2df3ea9731069a73a837dd4924d26320ee8e0c66a13",
+   "marca": "RL-184-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 185,
+   "titulo": "初彩の残響",
+   "en": "Echoes of the First Color",
+   "archivo": "radio/canciones/185-cancion.m4a",
+   "sha256": "38487185cf5a3742ff3b9d6206f5d7b59e7f62f58c7afe0c865ea7212bdd3a10",
+   "marca": "RL-185-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 186,
+   "titulo": "碧い地平の残像",
+   "en": "Afterimage of the Blue Horizon",
+   "archivo": "radio/canciones/186-cancion.m4a",
+   "sha256": "52662f3aeca4576e58b0ded323bb96709a0dc461da0ad7a194da32a2839347a7",
+   "marca": "RL-186-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 187,
+   "titulo": "教室の残照",
+   "en": "Classroom Afterglow",
+   "archivo": "radio/canciones/187-cancion.m4a",
+   "sha256": "e514f1155bfecc598c370df861e185ad08c411f1a1739b141123a5239228bf44",
+   "marca": "RL-187-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 188,
+   "titulo": "プラットホームの残響",
+   "en": "Echoes of the Platform",
+   "archivo": "radio/canciones/188-cancion.m4a",
+   "sha256": "14745843218f6ad20eaef01534d3f7d41f64564ff114684fe8da591ab4a39663",
+   "marca": "RL-188-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 189,
+   "titulo": "鍵を回す、はじまりの夜",
+   "en": "Turning the Key, the Night of Beginnings",
+   "archivo": "radio/canciones/189-cancion.m4a",
+   "sha256": "25cbadb61da3beddf006c69f4bd2b8ec430dad2b0357541b2b05784166512e30",
+   "marca": "RL-189-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 190,
+   "titulo": "カフェの魔法のメロディ",
+   "en": "Cafe's Magic Melody",
+   "archivo": "radio/canciones/190-cancion.m4a",
+   "sha256": "b421c46ad1203f18f5f363f58ad761cdc476315103e4c7df290825cc25f0999b",
+   "marca": "RL-190-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 191,
+   "titulo": "はじまりのボタン",
+   "en": "The Start Button",
+   "archivo": "radio/canciones/191-cancion.m4a",
+   "sha256": "eac31e8a2adfb3cb80437ffa770cb4413c8a6dee4c409e279c71b682069ab1e2",
+   "marca": "RL-191-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 192,
+   "titulo": "白銀の湯気の魔法",
+   "en": "Silver Steam Magic",
+   "archivo": "radio/canciones/192-cancion.m4a",
+   "sha256": "3285156daab8afb157e3193763ae411f785ce602657549fd9a309f982cafc5e5",
+   "marca": "RL-192-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 193,
+   "titulo": "遠ざかる風船",
+   "en": "The Balloon Drifting Away",
+   "archivo": "radio/canciones/193-cancion.m4a",
+   "sha256": "96d3a5aeee407138aae56d122e9a54798a6c6a5974b55ca4db7caad8be3af3ec",
+   "marca": "RL-193-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 194,
+   "titulo": "ビー玉の小宇宙",
+   "en": "Microcosmos of Marbles",
+   "archivo": "radio/canciones/194-cancion.m4a",
+   "sha256": "cf128b29accec82050782e82f14d84cd2167c1266fbda371abc4282a4ac06eae",
+   "marca": "RL-194-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 195,
+   "titulo": "雲上の初旅",
+   "en": "First Journey Above the Clouds",
+   "archivo": "radio/canciones/195-cancion.m4a",
+   "sha256": "dd83b9ae68fa76f57725cd02bea3139275d1857ec061389599c465e41ea88e07",
+   "marca": "RL-195-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 196,
+   "titulo": "夜の周波数のささやき",
+   "en": "Whispers of the Night Frequency",
+   "archivo": "radio/canciones/196-cancion.m4a",
+   "sha256": "aee0f4da62fca0571637ae4fc0b8e33c7995638bd663cff6db18c52bfc1803f5",
+   "marca": "RL-196-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 197,
+   "titulo": "オレンジ色のぬくもり",
+   "en": "Orange Warmth",
+   "archivo": "radio/canciones/197-cancion.m4a",
+   "sha256": "36aa142d9b536218a1078febdce827908e91dcd48aa38cd5923ec2723a68c4c6",
+   "marca": "RL-197-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 198,
+   "titulo": "水彩のぬくもり",
+   "en": "Watercolor Warmth",
+   "archivo": "radio/canciones/198-cancion.m4a",
+   "sha256": "e489f648030365d908a51e0a8800e3c4ce4afefbd843b9d81012d16be6437352",
+   "marca": "RL-198-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 199,
+   "titulo": "庭の雪だるまのワルツ",
+   "en": "Garden Snowman Waltz",
+   "archivo": "radio/canciones/199-cancion.m4a",
+   "sha256": "4b83058cf3f637c6d53af1edf3166852913d9e213bbf2d9ddaf4c94dc010032e",
+   "marca": "RL-199-ALEXNIER."
+  },
+  {
+   "estacion": "Radio Lumi",
+   "n": 200,
+   "titulo": "銀色の手をつないで",
+   "en": "Holding Hands in Silver",
+   "archivo": "radio/canciones/200-cancion.m4a",
+   "sha256": "062092142b75218f19ce4ea91698a0545970b313599de2106150343295ad8903",
+   "marca": "RL-200-ALEXNIER."
+  }
+ ]
+}
