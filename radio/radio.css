@@ -62,3 +62,7 @@ html.radio-obs #radio{position:fixed;left:40px;bottom:40px;margin:0;padding:0}
 @media (max-width:600px){.rf-vol{display:none}.rf{max-width:calc(100vw - 90px)}}
 @media print{.rf{display:none}}
 #rd-envivo[hidden]{display:none}   /* 18 dic 2026: el botón del directo 24/7 en YouTube queda oculto hasta que exista (radio/index.html) */
+/* 19 dic 2026: aviso de uso de la música con crédito (index.html, debajo de la radio); en OBS no sale */
+.rd-uso{max-width:760px;margin:14px auto 0;padding:0 12px;font:700 .72rem/1.6 var(--f-dato,'Space Mono',monospace);opacity:.85}
+.rd-uso a{color:inherit;text-decoration:underline}
+html.radio-obs .rd-uso{display:none!important}
