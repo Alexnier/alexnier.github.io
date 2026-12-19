@@ -1,5 +1,11 @@
 [
  {
+  "id": "02BSUb1uAlE",
+  "titulo": "Jefe final vencido: Zuo Shang, el verdadero Lóng",
+  "juego": "Phantom Blade Zero",
+  "fecha": "2026-12-18"
+ },
+ {
   "id": "Es-E--8s05E",
   "titulo": "Jefe vencido: Lei Dang, Tigre Manco · 1 muerte",
   "juego": "Phantom Blade Zero",
@@ -64,11 +70,5 @@
   "titulo": "El Grinch se infiltra y revisa su diario",
   "juego": "The Grinch",
   "fecha": "2026-12-13"
- },
- {
-  "id": "i2XzIhk1QqY",
-  "titulo": "Explorando los tejados nevados de Villa Quién",
-  "juego": "The Grinch",
-  "fecha": "2026-12-12"
  }
 ]
