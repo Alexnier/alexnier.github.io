@@ -1,5 +1,11 @@
 [
  {
+  "id": "LUSQZEguWHY",
+  "titulo": "Primer combate contra Slimes y encuentro con Trode",
+  "juego": "Dragon Quest VIII",
+  "fecha": "2026-12-19"
+ },
+ {
   "id": "02BSUb1uAlE",
   "titulo": "Jefe final vencido: Zuo Shang, el verdadero Lóng",
   "juego": "Phantom Blade Zero",
@@ -62,12 +68,6 @@
  {
   "id": "2DofW7jlLBg",
   "titulo": "El Grinch intenta superar las plataformas nevadas",
-  "juego": "The Grinch",
-  "fecha": "2026-12-13"
- },
- {
-  "id": "YRrmKam7t3o",
-  "titulo": "El Grinch se infiltra y revisa su diario",
   "juego": "The Grinch",
   "fecha": "2026-12-13"
  }
