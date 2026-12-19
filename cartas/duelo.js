@@ -15,6 +15,8 @@
    6. RANKING DEL MES (18 dic 2026): GET API/cartas/duelo/ranking?token= (público) → top 10, tu lugar, puntos por victoria y
       campeones de otros meses. El #1 se lleva la carta especial lumi-campeona (la da el bot al cambiar el mes). Se pinta al abrir
       el menú (con o sin cuenta) y al terminar un duelo la ventana dice los puntos que ganaste ("ranking_pts").
+   7. RACHA Y TOPES (19 dic 2026): el récord trae premios_n {normal, dificil} y premios_dia por nivel (Normal 6, Difícil 4), racha y
+      racha_max; al ganar, el duelo trae "racha" y "bono" (monedas extra en la 3.ª, 5.ª, 10.ª… seguidas; lo decide el bot).
    Opciones (aquí): API, PASO_MS (1000), POLL_MS (3000), MENU_MS (10000), OBJETIVO. */
 (() => {
   const API = 'https://lumichan.tail13f4d9.ts.net/canal/fan', PASO_MS = 1000, POLL_MS = 3000, MENU_MS = 10000;
@@ -68,7 +70,7 @@
       $('du-va').disabled = mazoN == null;
       $('du-seguir').hidden = !(D && !D.fin);
       $('du-p1').textContent = record.monedas_premio; $('du-p2').textContent = record.monedas_premio * 2;
-      $('du-record').textContent = `Tu récord contra Lumi: ${record.v} ${record.v === 1 ? 'victoria' : 'victorias'} y ${record.d} ${record.d === 1 ? 'derrota' : 'derrotas'}. Premios hoy: ${record.premios} de ${record.premios_dia}. Contra fans: ${record.pv || 0} ganados y ${record.pd || 0} perdidos.`;
+      $('du-record').textContent = `Tu récord contra Lumi: ${record.v} ${record.v === 1 ? 'victoria' : 'victorias'} y ${record.d} ${record.d === 1 ? 'derrota' : 'derrotas'}. Premios hoy: Normal ${(record.premios_n || {}).normal || 0} de ${record.premios_dia.normal ?? record.premios_dia}, Difícil ${(record.premios_n || {}).dificil || 0} de ${record.premios_dia.dificil ?? record.premios_dia}.${record.racha ? ` 🔥 Racha: ${record.racha} seguidas.` : ''}${record.racha_max ? ` Tu mejor racha: ${record.racha_max}.` : ''} Contra fans: ${record.pv || 0} ganados y ${record.pd || 0} perdidos.`;
       if (mazoN == null) $('du-msg').textContent = 'Necesitas un mazo de 30 cartas listo para jugar.';
     } catch (err) { $('du-msg').textContent = err.message; }
   }
@@ -230,7 +232,8 @@
         [['Volver', async () => { await cerrar(); menu(); }], ['Mis cartas', async () => { await cerrar(); location.href = 'cartas/'; }]]);
     }
     decir(D.ganador == null ? '¡Empate! Se nos acabó el tiempo.' : gano ? una(FRASES_PIERDE) : una(FRASES_GANA));
-    const premio = gano ? (D.premio ? ` Ganaste ${D.premio} monedas del canal.` : ' Ya cobraste los premios de hoy, pero la victoria cuenta para tu récord.')
+    const premio = gano ? (D.premio ? ` Ganaste ${D.premio} monedas del canal.` : ' Ya cobraste los premios de hoy en este nivel, pero la victoria cuenta para tu récord, tu racha y el ranking.')
+      + (D.racha ? ` 🔥 Racha de ${D.racha} ${D.racha === 1 ? 'victoria' : 'victorias seguidas'}.` : '') + (D.bono ? ` ¡Bono de racha: +${D.bono} monedas!` : '')
       + (D.ranking_pts ? ` +${D.ranking_pts} ${D.ranking_pts === 1 ? 'punto' : 'puntos'} en el ranking del mes.` : '') : '';
     ventana(gano ? '¡GAME OVER para Lumi!' : D.ganador == null ? 'Empate' : 'GAME OVER', (gano ? '¡Le ganaste a Lumi!' : D.ganador == null ? 'Nadie ganó.' : 'Lumi ganó esta vez.') + premio,
       [['Otro duelo', () => menu()], ['Mis cartas', () => { location.href = 'cartas/'; }]]);
