@@ -1,5 +1,11 @@
 [
  {
+  "id": "LEBdrVsOwcU",
+  "titulo": "Batalla contra monstruos en el camino",
+  "juego": "Dragon Quest VIII",
+  "fecha": "2026-12-19"
+ },
+ {
   "id": "LUSQZEguWHY",
   "titulo": "Primer combate contra Slimes y encuentro con Trode",
   "juego": "Dragon Quest VIII",
@@ -64,11 +70,5 @@
   "titulo": "Jefe vencido: Zhu Yuan, la Espada Abrasadora · 2 muertes",
   "juego": "Phantom Blade Zero",
   "fecha": "2026-12-14"
- },
- {
-  "id": "2DofW7jlLBg",
-  "titulo": "El Grinch intenta superar las plataformas nevadas",
-  "juego": "The Grinch",
-  "fecha": "2026-12-13"
  }
 ]
