@@ -19,6 +19,11 @@
      defecto): si las notas llegan antes que el sonido (audífonos Bluetooth, tele), súbelo. Además se suma solo la latencia que
      reporta el navegador (AudioContext.outputLatency).
    · La Radio Lumi flotante del sitio se pausa mientras suena la canción del juego y vuelve a sonar al salir del juego (si sonaba).
+   · CARGA (21 dic 2026: en el Zen de Alex se quedaba «Sintonizando…»): la pantalla de carga dice el paso y el % de descarga. Plan A:
+     bajar el .m4a y decodificarlo con Web Audio (reloj exacto). Si no termina en RIT.DECODIFICAR_MAX s o falla, plan B: tocarlo con
+     <audio> como la radio (reloj por currentTime con interpolación) y lo recuerda en localStorage «ritmo-modo» = "radio" para no
+     esperar otra vez en ese navegador (bórralo para volver a intentar el plan A). Cada paso tiene tope de RIT.CARGA_MAX s; si todo falla, regresa
+     al menú con aviso.
    · Velocidad de caída por nivel: RIT.VEL (píxeles por segundo en el canvas de 360×480).
    Mapas: playroom/ritmo/canciones.json y NNN.json; los hace studio/ritmo_lumi.py desde el audio (ver su encabezado). El audio es
    el mismo de la radio (radio/canciones/*.m4a).
@@ -27,7 +32,7 @@
    Opciones (aquí): RIT. */
 (() => {
   const RIT = { PERFECTO: .045, BIEN: .1, FALLO: .14, PTS_PERFECTO: 300, PTS_BIEN: 100, MULT_CADA: 10, MULT_MAX: 4, FC: .1,
-    VIDA: 100, VIDA_FALLO: 8, VIDA_BIEN: 1, VIDA_PERFECTO: 2, ESPERA: 2.2, RETRASO_MIN: -200, RETRASO_MAX: 400,
+    CARGA_MAX: 20, DECODIFICAR_MAX: 8, VIDA: 100, VIDA_FALLO: 8, VIDA_BIEN: 1, VIDA_PERFECTO: 2, ESPERA: 2.2, RETRASO_MIN: -200, RETRASO_MAX: 400,
     VEL: { facil: 250, normal: 320, dificil: 390 } };
   const NIVELES = { facil: 'Fácil', normal: 'Normal', dificil: 'Difícil' };
   const TECLAS = { d: 0, f: 1, j: 2, k: 3, arrowleft: 0, arrowdown: 1, arrowup: 2, arrowright: 3 };
@@ -78,30 +83,66 @@
     async function empezar(c) {
       // el AudioContext se crea en el mismo toque (el navegador no deja sonar sin un toque)
       ctx = new (window.AudioContext || window.webkitAudioContext)();
-      menu.innerHTML = `<div class="pr-ritmo-carga"><b>Sintonizando…</b><span>${e(c.titulo)}</span><small>${e(c.en)}</small></div>`;
-      hud('Cargando la canción…');
-      let mapa, buf;
-      try {
-        const [m, a] = await Promise.all([fetch(c.mapa).then(r => r.json()), fetch(c.archivo).then(r => r.arrayBuffer())]);
-        mapa = m; buf = await ctx.decodeAudioData(a);
-      } catch (_) { if (vivo) pintarMenu('No se pudo cargar esa canción. Prueba otra.'); return; }
+      const au = new Audio(); au.preload = 'auto';   // plan B (el mismo método de la radio), creado en el toque
+      const carga = txt => { if (vivo) menu.innerHTML = `<div class="pr-ritmo-carga"><b>Sintonizando…</b><span>${e(c.titulo)}</span><small>${e(c.en)}</small><small>${e(txt)}</small></div>`; };
+      carga('Bajando la canción…'); hud('Cargando la canción…');
+      const tiempo = (p, s, msg) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(msg)), s * 1000))]);
+      let mapa, buf = null;
+      try { mapa = await tiempo(fetch(c.mapa).then(r => { if (!r.ok) throw new Error('mapa'); return r.json(); }), RIT.CARGA_MAX, 'mapa'); }
+      catch (_) { if (vivo) pintarMenu('No se pudo cargar el mapa de esa canción. Prueba otra.'); return; }
+      // plan A: bajar (con porcentaje) y decodificar con Web Audio: el reloj más exacto (se salta si este navegador ya falló antes)
+      if (localStorage.getItem('ritmo-modo') !== 'radio') try {
+        const r = await fetch(c.archivo); if (!r.ok) throw new Error('audio');
+        const total = +r.headers.get('Content-Length') || 0, lector = r.body.getReader(), partes = []; let n = 0;
+        for (;;) { const { done, value } = await tiempo(lector.read(), RIT.CARGA_MAX, 'descarga'); if (done) break;
+          partes.push(value); n += value.length; if (total) carga(`Bajando la canción… ${Math.round(n / total * 100)} %`); }
+        const datos = new Uint8Array(n); let k = 0; for (const x of partes) { datos.set(x, k); k += x.length; }
+        carga('Preparando el sonido…');
+        buf = await tiempo(ctx.decodeAudioData(datos.buffer), RIT.DECODIFICAR_MAX, 'decodificar');
+      } catch (err) { buf = null; if (err && err.message === 'decodificar') localStorage.setItem('ritmo-modo', 'radio'); }
+      // plan B: si el navegador no decodificó (o tardó), se toca con <audio> como la radio
+      if (!buf) {
+        carga('Usando el modo de la radio…');
+        try {
+          au.src = c.archivo;
+          await tiempo(new Promise((si, no) => { au.addEventListener('canplaythrough', si, { once: true }); au.addEventListener('error', no, { once: true }); au.load(); }), RIT.CARGA_MAX, 'audio');
+        } catch (_) { if (vivo) pintarMenu('Tu navegador no pudo cargar esa canción. Prueba otra o abre la página en Chrome.'); return; }
+      }
       if (!vivo) return;
       menu.remove();
       callarRadio();
-      jugar(c, mapa, buf);
+      jugar(c, mapa, buf, au);
     }
 
-    function jugar(c, mapa, buf) {
+    // el reloj de la canción: Web Audio (buf) o <audio> (au) con interpolación entre sus actualizaciones
+    function reloj(buf, au) {
+      if (buf) {
+        fuente = ctx.createBufferSource(); fuente.buffer = buf;
+        const gan = ctx.createGain(); fuente.connect(gan).connect(ctx.destination);
+        const inicio = ctx.currentTime + RIT.ESPERA; fuente.start(inicio);
+        return { dur: buf.duration, ahora: () => ctx.currentTime - inicio - retraso / 1000 - (ctx.outputLatency || 0),
+          callar: () => { try { gan.gain.setTargetAtTime(0, ctx.currentTime, .15); fuente.stop(ctx.currentTime + .6); } catch (_) {} } };
+      }
+      fuente = { stop: () => au.pause() };
+      const t0 = performance.now() + RIT.ESPERA * 1000; let sono = false, base = 0, baseT = 0;
+      return { dur: au.duration || Infinity,
+        ahora: () => {
+          const now = performance.now();
+          if (!sono) { if (now < t0) return (now - t0) / 1000 - retraso / 1000; sono = true; au.currentTime = 0; au.play().catch(() => {}); baseT = now; }
+          if (au.currentTime !== base) { base = au.currentTime; baseT = now; }
+          return (au.paused ? base : base + (now - baseT) / 1000) - retraso / 1000;
+        },
+        callar: () => au.pause() };
+    }
+
+    function jugar(c, mapa, buf, au) {
       const cv = document.createElement('canvas'); cv.width = W * Z; cv.height = H * Z; caja.appendChild(cv);
       const g = cv.getContext('2d'); g.scale(Z, Z);
       const notas = (mapa.notas[nivel] || []).map(([t, l]) => ({ t, l, ok: 0 }));   // ok: 0 pendiente, 1 tocada, -1 fallada
-      const vel = RIT.VEL[nivel], beat = 60 / mapa.bpm, fin = Math.min(mapa.seg, buf.duration);
+      const R = reloj(buf, au), vel = RIT.VEL[nivel], beat = 60 / mapa.bpm, fin = Math.min(mapa.seg, R.dur);
       let pts = 0, combo = 0, maxCombo = 0, vida = RIT.VIDA, perf = 0, bien = 0, fallo = 0, juicio = null, frase = null, terminado = false;
       const apretado = [0, 0, 0, 0], brillo = [0, 0, 0, 0], chispas = [];
-      fuente = ctx.createBufferSource(); fuente.buffer = buf;
-      const gan = ctx.createGain(); fuente.connect(gan).connect(ctx.destination);
-      const inicio = ctx.currentTime + RIT.ESPERA; fuente.start(inicio);
-      const ahora = () => ctx.currentTime - inicio - retraso / 1000 - (ctx.outputLatency || 0);
+      const ahora = R.ahora;
       const mult = () => Math.min(RIT.MULT_MAX, 1 + Math.floor(combo / RIT.MULT_CADA));
       let sig = 0;   // primera nota aún no resuelta (las notas vienen en orden)
 
@@ -206,7 +247,7 @@
       }
       function acabar(corte) {
         if (terminado) return; terminado = true;
-        try { gan.gain.setTargetAtTime(0, ctx.currentTime, .15); fuente.stop(ctx.currentTime + .6); } catch (_) {}
+        R.callar();
         const total = perf + bien + fallo, fc = !corte && fallo === 0 && total > 0 && total === notas.length;
         if (fc) pts = Math.round(pts * (1 + RIT.FC));
         const prec = total ? Math.round((perf + bien * .5) / total * 100) : 0;
