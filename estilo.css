@@ -356,6 +356,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 .zj-play:hover .zj-lumi{transform:rotate(-4deg) translateY(-8px)}
 .zj-chips{display:flex;flex-wrap:wrap;gap:6px;max-width:62%;position:relative;z-index:1}
 .zj-chips i{font:700 .7rem var(--f-dato);font-style:normal;text-transform:uppercase;background:var(--tinta);color:var(--lav-clara);padding:2px 8px;border-radius:999px}
+.zj-chips i.nuevo{background:#FFD27A;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}   /* 21 dic 2026: el juego más nuevo */
 .zj-abanico{position:absolute;right:8%;top:50%;width:40%;max-width:220px;aspect-ratio:5/7;transform:translateY(-50%)}
 .zj-abanico img{position:absolute;inset:0;width:100%;border-radius:8px;border:3px solid var(--tinta);box-shadow:5px 5px 0 var(--marca);transform-origin:50% 110%;transition:transform .35s}
 .zj-abanico img:nth-child(1){transform:rotate(-12deg) translateX(-14%)}
@@ -370,7 +371,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 .zj-cartas b,.zj-cartas .zj-t{max-width:50%}
 .zj-abanico{right:7%;width:32%}
 @media (max-width:760px){.zj{padding-top:22px}.zj b{max-width:58%}.zj-t,.zj-chips,.zj-cartas .zj-t{max-width:100%}.zj-cartas b{max-width:58%}
- .zj-lumi{width:118px;top:10px;bottom:auto;right:6px}.zj-abanico{width:84px;top:22px;right:30px;transform:none}.zj-kana{font-size:4rem}}
+ .zj-lumi{width:118px;top:10px;bottom:auto;right:6px}.zj-play b{margin-bottom:34px}.zj-abanico{width:84px;top:22px;right:30px;transform:none}.zj-kana{font-size:4rem}}
 .zona-radio{grid-column:1/-1}
 /* 18 dic 2026 · LUMI LOFI en la portada (index.html .zona-lofi → lofi/) */
 .zona-lofi{grid-column:1/-1;display:grid;grid-template-columns:minmax(120px,240px) 1fr auto;gap:18px;align-items:center;padding:14px 18px;text-decoration:none;color:var(--tinta)}
