@@ -84,3 +84,33 @@
 .pr-recs{grid-template-columns:repeat(3,1fr)}
 @media (max-width:980px){.pr-menu,.pr-recs{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:760px){.pr-menu,.pr-recs{grid-template-columns:1fr}.pr-hero{grid-template-columns:1fr}.pr-hero-lumi{justify-self:center;order:-1;width:180px}}
+/* 21 dic 2026 · «Ritmo de la radio» (playroom/ritmo.js): menú de nivel y canción dentro de la tele, y portada de la tarjeta. */
+.pr-ritmo{position:absolute;inset:0;overflow:auto;padding:14px 12px 18px;color:var(--papel);background:linear-gradient(180deg,#2E1650,var(--noche));z-index:1}
+.pr-ritmo-cab{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:10px;text-align:center}
+.pr-ritmo-cab b{font:400 1.7rem/1 var(--f-titulo);text-transform:uppercase;color:#FFD27A;-webkit-text-stroke:1.5px var(--tinta);paint-order:stroke fill}
+.pr-ritmo-cab span,.pr-ritmo-ret small{font:700 .72rem var(--f-dato);color:var(--lav-clara)}
+.pr-ritmo-niv{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
+.pr-ritmo-niv button,.pr-ritmo-ret button{font:400 1rem var(--f-titulo);text-transform:uppercase;color:var(--tinta);background:var(--lav-clara);border:3px solid var(--tinta);
+ border-radius:8px;padding:4px 12px 2px;box-shadow:3px 3px 0 var(--tinta);cursor:pointer}
+.pr-ritmo-niv button.si{background:#FFD27A;transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--marca)}
+.pr-ritmo-ret{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-bottom:12px;font:700 .78rem var(--f-dato)}
+.pr-ritmo-ret button{padding:0 10px;font-size:1.1rem}
+.pr-ritmo-ret b{min-width:58px;text-align:center;color:#FFD27A}
+.pr-ritmo-ret small{flex-basis:100%;text-align:center}
+.pr-ritmo-lista{list-style:none;display:grid;gap:8px;margin:0;padding:0}
+.pr-ritmo-lista button{display:grid;width:100%;gap:1px;text-align:left;cursor:pointer;color:var(--tinta);background:var(--papel);border:3px solid var(--tinta);
+ border-radius:10px;padding:8px 10px;box-shadow:4px 4px 0 var(--marca);transition:transform .12s}
+.pr-ritmo-lista button:hover,.pr-ritmo-lista button:focus-visible{transform:translate(-2px,-2px);outline:none}
+.pr-ritmo-lista .t{font:900 1rem/1.2 var(--f-jp)}
+.pr-ritmo-lista .en{font:400 .95rem var(--f-titulo);text-transform:uppercase;color:var(--morado)}
+.pr-ritmo-lista .d{font:700 .68rem var(--f-dato);color:#3a1566}
+.pr-ritmo-lista .m{font:700 .68rem var(--f-dato);color:var(--marca)}
+.pr-ritmo-aviso{text-align:center;font:700 .8rem var(--f-dato);color:#FFD27A;margin:0 0 10px}
+.pr-ritmo-carga{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.pr-ritmo-carga b{font:400 2rem var(--f-titulo);text-transform:uppercase;color:#FFD27A;animation:pr-paq 1.2s ease-in-out infinite}
+.pr-ritmo-carga span{font:900 1.1rem var(--f-jp)}.pr-ritmo-carga small{font:700 .75rem var(--f-dato);color:var(--lav-clara)}
+.pr-p-ritmo{background:linear-gradient(90deg,transparent 0 22%,rgba(155,77,224,.35) 22% 23%,transparent 23% 41%,rgba(155,77,224,.35) 41% 42%,transparent 42% 60%,
+ rgba(155,77,224,.35) 60% 61%,transparent 61% 79%,rgba(155,77,224,.35) 79% 80%,transparent 80%),linear-gradient(180deg,#2E1650,var(--noche))}
+.pr-p-ritmo::before{content:'';position:absolute;left:25%;top:18%;width:14%;height:14px;background:var(--marca);border:3px solid var(--tinta);box-shadow:3px 3px 0 var(--tinta),
+ 76px 34px 0 var(--rec),150px 8px 0 var(--lavanda),112px 62px 0 #5BD1C9;animation:pr-cae 1.4s linear infinite}
+.pr-p-ritmo::after{background:linear-gradient(180deg,transparent 0 76%,rgba(231,194,255,.8) 76% 78%,transparent 78%),repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}

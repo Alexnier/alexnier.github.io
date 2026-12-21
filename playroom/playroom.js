@@ -15,6 +15,7 @@
         ronda, mínimo MEMO.SEG_MIN); si se acaba el tiempo, pierdes. Pareja = MEMO.PAREJA × ronda; ronda limpia = MEMO.BONO × los
         segundos que sobraron.
       · paquete, popups y defensa: playroom/flash.js (12 dic 2026; ver su encabezado), se suman aquí desde window.PR_EXTRA.
+      · ritmo «Ritmo de la radio»: playroom/ritmo.js (21 dic 2026; ver su encabezado), también desde window.PR_EXTRA.
    3. PREMIO: al terminar manda {token | nombre, juego, puntos, segundos} a API/juego; el bot decide cuántas monedas (puntos ÷ 25,
       tope diario de 300 vinculado o 40 solo con nombre, sumando los juegos: integrations/canal_fans.py → JUEGOS, JUEGO_TOPE,
       JUEGO_TOPE_VINCULADO; si cambias puntos aquí, cambia allá
@@ -28,7 +29,7 @@
   const $ = id => document.getElementById(id);
   const e = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const NOMBRES = { paquete: 'Paquete de datos', popups: 'Revienta los pop-ups', defensa: 'Defiende el cuarto',
-    cartuchos: 'Lluvia de cartuchos', memorama: 'Memorama del 98', pinball: 'Pinball del cuarto' };
+    cartuchos: 'Lluvia de cartuchos', memorama: 'Memorama del 98', pinball: 'Pinball del cuarto', ritmo: 'Ritmo de la radio' };
   const PIN = { BOLAS: 3, LUMI: 1000, DISQUETE: 200 };   // pinball: bolas, bono L·U·M·I y disquete (el bot: JUEGOS["pinball"])
   let mio = localStorage.getItem('alexnier-fan') || '', fans = null, jugando = null, actual = '';
   const post = (ruta, datos) => fetch(API + ruta, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) })
