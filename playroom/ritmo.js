@@ -7,8 +7,16 @@
    · Primero el MENÚ dentro de la tele: eliges nivel (Fácil / Normal / Difícil, se recuerda en localStorage «ritmo-nivel») y
      canción. Cada canción enseña su género, año, BPM, cuántas notas tiene en ese nivel y TU mejor puntaje en este aparato
      (localStorage «ritmo-mejor-<n>-<nivel>»; los récords de la semana de todos siguen saliendo abajo, por juego).
-   · Los casetes caen por 4 carriles. Teclas D F J K (o ← ↓ ↑ →); en el celular, toca el carril (la pantalla se parte en 4).
-     Puedes tocar varios a la vez (acordes en Difícil).
+   · Los casetes caen por 4 carriles. Teclas: las que elijas en «Tus teclas» (por defecto D F J K); en el celular, toca el carril
+     (la pantalla se parte en 4). Puedes tocar varios a la vez (acordes en Difícil).
+   · TUS TECLAS (21 dic 2026; Alex: «una sección para poder cambiar de teclas, o varias combinaciones»), en el menú:
+     - Combinaciones listas (COMBOS): D F J K · A S K L · A S D F · ← ↓ ↑ → · 1 2 3 4. Un clic y quedan puestas.
+     - A tu gusto: toca el cuadro de un carril y presiona la tecla nueva (letra, número, signo, Espacio, Enter o flecha). Esc o
+       tocar otra vez el cuadro cancela. Si esa tecla ya era de otro carril, los dos carriles las intercambian.
+     - Las flechas ← ↓ ↑ → funcionan siempre además de las elegidas, salvo que tú uses alguna flecha en tus teclas.
+     - Se guardan en este navegador: localStorage «ritmo-teclas» (lista JSON de 4 teclas, de izquierda a derecha; es el único lugar
+       y el que manda). Si falta o está mal, se usa COMBOS[0]. Los botones dibujados abajo en la partida enseñan tus teclas.
+     - En pantallas táctiles sin ratón la sección se esconde (playroom.css). Para agregar combinaciones: COMBOS, aquí.
    · Calificación por lo lejos que quedas del golpe: PERFECTO ≤ RIT.PERFECTO s, BIEN ≤ RIT.BIEN s; si te pasas de RIT.FALLO s, o
      tocas tarde/temprano entre BIEN y FALLO, es FALLO. Tocar sin nota no cuenta (no castiga).
    · Puntos: PERFECTO RIT.PTS_PERFECTO y BIEN RIT.PTS_BIEN, por el multiplicador (sube 1 cada RIT.MULT_CADA notas seguidas,
@@ -35,8 +43,15 @@
     CARGA_MAX: 20, DECODIFICAR_MAX: 8, VIDA: 100, VIDA_FALLO: 8, VIDA_BIEN: 1, VIDA_PERFECTO: 2, ESPERA: 2.2, RETRASO_MIN: -200, RETRASO_MAX: 400,
     VEL: { facil: 250, normal: 320, dificil: 390 } };
   const NIVELES = { facil: 'Fácil', normal: 'Normal', dificil: 'Difícil' };
-  const TECLAS = { d: 0, f: 1, j: 2, k: 3, arrowleft: 0, arrowdown: 1, arrowup: 2, arrowright: 3 };
-  const LETRA = ['D', 'F', 'J', 'K'];
+  const FLECHAS = ['arrowleft', 'arrowdown', 'arrowup', 'arrowright'];
+  const COMBOS = [['d', 'f', 'j', 'k'], ['a', 's', 'k', 'l'], ['a', 's', 'd', 'f'], FLECHAS, ['1', '2', '3', '4']];   // la primera es la de defecto
+  const SIMBOLO = { arrowleft: '←', arrowdown: '↓', arrowup: '↑', arrowright: '→', ' ': 'ESP', enter: '↵' };
+  const letra = k => SIMBOLO[k] || k.toUpperCase();
+  const sirve = k => typeof k === 'string' && ([...k].length === 1 || k in SIMBOLO);
+  const leerTeclas = () => {
+    try { const t = JSON.parse(localStorage.getItem('ritmo-teclas')); if (Array.isArray(t) && t.length === 4 && t.every(sirve) && new Set(t).size === 4) return t; } catch (_) {}
+    return [...COMBOS[0]];
+  };
   const W = 360, H = 480, Z = 3, CAR = 70, X0 = (W - CAR * 4) / 2, LINEA = 412;
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const e = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -50,6 +65,7 @@
     const COLOR = [C.marca, C.lav, C.rosa, C.agua];
     let nivel = localStorage.getItem('ritmo-nivel') || 'normal', retraso = +localStorage.getItem('ritmo-retraso') || 0;
     let ctx = null, fuente = null, vivo = true, lista = [];
+    let teclas = leerTeclas(), espera = -1;   // espera: carril que está esperando su tecla nueva (-1 = ninguno)
     // la Radio Lumi flotante del sitio (radio/radio.js) se calla mientras suena una canción del juego y regresa al salir
     const radio = window.RadioLumi && window.RadioLumi.au; let radioSonaba = false;
     const callarRadio = () => { if (radio && !radio.paused) { radioSonaba = true; radio.pause(); } };
@@ -60,8 +76,12 @@
     const menu = document.createElement('div'); menu.className = 'pr-ritmo'; caja.appendChild(menu);
     hud('Elige nivel y canción');
     function pintarMenu(aviso = '') {
-      menu.innerHTML = `<div class="pr-ritmo-cab"><b>Ritmo de la radio</b><span>D F J K · o toca los carriles</span></div>
+      menu.innerHTML = `<div class="pr-ritmo-cab"><b>Ritmo de la radio</b><span>${teclas.map(k => e(letra(k))).join(' ')} · o toca los carriles</span></div>
         <div class="pr-ritmo-niv">${Object.entries(NIVELES).map(([k, v]) => `<button type="button" data-nivel="${k}" class="${k === nivel ? 'si' : ''}">${v}</button>`).join('')}</div>
+        <div class="pr-ritmo-tec"><b>Tus teclas</b>
+          <div class="combos">${COMBOS.map((c, i) => `<button type="button" data-combo="${i}" class="${c.join() === teclas.join() ? 'si' : ''}">${c.map(letra).join(' ')}</button>`).join('')}</div>
+          <div class="carriles">${teclas.map((k, l) => `<button type="button" data-carril="${l}" class="${l === espera ? 'si' : ''}" aria-label="Cambiar la tecla del carril ${l + 1}">${l === espera ? '?' : e(letra(k))}</button>`).join('')}</div>
+          <small aria-live="polite">${espera >= 0 ? `Presiona la tecla del carril ${espera + 1} (Esc cancela).` : 'O toca un cuadro para poner la tecla que quieras.'}</small></div>
         <div class="pr-ritmo-ret">Retraso del audio <button type="button" data-ret="-10">−</button><b>${retraso} ms</b><button type="button" data-ret="10">+</button>
           <small>Súbelo si el sonido llega tarde (Bluetooth).</small></div>
         ${aviso ? `<p class="pr-ritmo-aviso">${e(aviso)}</p>` : ''}
@@ -70,8 +90,20 @@
             <span class="d">${e(c.genero)} · ${c.anio} · ${Math.round(c.bpm)} BPM · ${c.niveles[nivel]} notas</span>
             <span class="m">${m ? 'Tu mejor: ' + num(m) : '¡Estrénala!'}</span></button></li>`; }).join('')}</ol>`;
     }
+    const ponerTeclas = t => { teclas = t; localStorage.setItem('ritmo-teclas', JSON.stringify(t)); };
+    on(window, 'keydown', ev => {   // tecla nueva para el carril que espera
+      if (espera < 0) return;
+      const k = ev.key.toLowerCase();
+      if (k !== 'escape' && !sirve(k)) return;
+      ev.preventDefault(); ev.stopPropagation();
+      if (k !== 'escape') { const t = [...teclas], otro = t.indexOf(k); if (otro >= 0) t[otro] = t[espera]; t[espera] = k; ponerTeclas(t); }
+      espera = -1; pintarMenu();
+    }, true);
     on(menu, 'click', ev => {
       const b = ev.target.closest('button'); if (!b) return;
+      if (b.dataset.carril) { espera = espera === +b.dataset.carril ? -1 : +b.dataset.carril; pintarMenu(); return; }
+      espera = -1;
+      if (b.dataset.combo) { ponerTeclas([...COMBOS[+b.dataset.combo]]); pintarMenu(); return; }
       if (b.dataset.nivel) { nivel = b.dataset.nivel; localStorage.setItem('ritmo-nivel', nivel); pintarMenu(); }
       else if (b.dataset.ret) { retraso = Math.max(RIT.RETRASO_MIN, Math.min(RIT.RETRASO_MAX, retraso + +b.dataset.ret)); localStorage.setItem('ritmo-retraso', retraso); pintarMenu(); }
       else if (b.dataset.n) empezar(lista.find(c => c.n === +b.dataset.n));
@@ -172,8 +204,12 @@
         const d = Math.abs(mejor.t - t);
         calificar(mejor, d <= RIT.PERFECTO ? 'perfecto' : d <= RIT.BIEN ? 'bien' : 'fallo');
       }
-      const kd = ev => { const l = TECLAS[ev.key.toLowerCase()]; if (l === undefined) return; ev.preventDefault(); if (!ev.repeat) tocar(l); };
-      const ku = ev => { const l = TECLAS[ev.key.toLowerCase()]; if (l !== undefined) apretado[l] = 0; };
+      const mano = teclas.some(k => FLECHAS.includes(k)) ? [teclas] : [teclas, FLECHAS];   // las flechas también valen si no las usas tú
+      const cual = ev => { const k = ev.key.toLowerCase(); for (const t of mano) if (t.includes(k)) return t.indexOf(k); return -1; };
+      // al terminar, o si escribes en un campo (tu nombre) o usas Ctrl/Alt/Meta, las teclas vuelven a ser normales
+      const kd = ev => { if (terminado || ev.ctrlKey || ev.altKey || ev.metaKey || ev.target.closest?.('input,textarea')) return;
+        const l = cual(ev); if (l < 0) return; ev.preventDefault(); if (!ev.repeat) tocar(l); };
+      const ku = ev => { const l = cual(ev); if (l >= 0) apretado[l] = 0; };
       const dedos = new Map();
       const carril = ev => { const r = cv.getBoundingClientRect(); return Math.max(0, Math.min(3, Math.floor(((ev.clientX - r.left) / r.width * W - X0) / CAR))); };
       const pd = ev => { ev.preventDefault(); const l = carril(ev); dedos.set(ev.pointerId, l); tocar(l); };
@@ -213,7 +249,7 @@
           g.fillStyle = C.tinta; g.fillRect(x - 28 + 3, LINEA + 14 + 3, 56, 40);
           g.fillStyle = a ? COLOR[l] : '#2E1650'; g.fillRect(x - 28, LINEA + 14 + (a ? 2 : 0), 56, 40);
           g.strokeStyle = a ? C.papel : COLOR[l]; g.lineWidth = 3; g.strokeRect(x - 28, LINEA + 14 + (a ? 2 : 0), 56, 40);
-          texto(LETRA[l], x, LINEA + 44 + (a ? 2 : 0), 20, a ? C.papel : C.clara);
+          texto(letra(teclas[l]), x, LINEA + 44 + (a ? 2 : 0), 20, a ? C.papel : C.clara);
         }
         // casetes
         for (let i = sig; i < notas.length; i++) {
