@@ -7,7 +7,7 @@
 <link rel="icon" href="img/avatar.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=8">
+<link rel="stylesheet" href="estilo.css?v=14">
 <!-- 27 nov 2026 · kit para patrocinadores (Alex: «me gusta todo», punto 5). Números del 27 nov 2026: YouTube Data API
      (suscriptores, vistas, videos) y la memoria de Lumi (data/memoria_directos.json: 8 directos del 17 al 26 nov).
      SE ACTUALIZAN SOLOS: el script de abajo los toma de tablero.json → "canal" (bot: integrations/comunidad._canal, YouTube cada
@@ -41,6 +41,7 @@
 .actualizado{font-size:.8rem;opacity:.75;margin-top:10px}
 @media (max-width:760px){.numeros,.ofrece,.casas,.paquetes{grid-template-columns:1fr}}
 </style>
+<style>@media(max-width:760px){.hero>div>p,.hero p{max-width:none}.hero h1{padding-bottom:74px}.hero .lumi,.hero>img{max-height:330px;object-fit:cover;object-position:top}}</style>
 </head><body><div class="envoltura"><div class="kana">スポンサー</div>
 <header><a href="index.html"><img src="img/logo.png" alt="ALEXNIER · Retro & Modern Gaming"></a>
  <nav><a href="index.html">Inicio</a><a href="#casas">Mi canal</a><a href="#numeros">Números</a><a href="#paquetes">Paquetes</a><a href="#contacto">Contacto</a></nav></header>
@@ -141,4 +142,6 @@
   } catch (e) {}
 })();
 </script>
+<!-- 22 dic 2026 · v8: el fondo de rayos llega hasta donde acaba la portada (estilo.css → --alto-hero) -->
+<script>(()=>{const h=document.querySelector('.hero'),p=()=>document.body.style.setProperty('--alto-hero',Math.round(h.getBoundingClientRect().bottom+scrollY+(innerWidth>760?2:14))+'px');p();new ResizeObserver(p).observe(h);addEventListener('load',p)})()</script>
 </body></html>

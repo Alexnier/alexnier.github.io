@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Alexnier">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=13"><script src="comun.js?v=8" defer></script><link rel="stylesheet" href="radio/radio.css?v=2"><script src="radio/radio.js?v=2" defer></script>
+<link rel="stylesheet" href="estilo.css?v=14"><script src="comun.js?v=8" defer></script><link rel="stylesheet" href="radio/radio.css?v=2"><script src="radio/radio.js?v=2" defer></script>
 <!-- 20 nov 2026 · sitio de ALEXNIER con el estilo «Canal 404». La sección «Lumichan» describe la app para la revisión de TikTok
      (no quitarla mientras se use la app de TikTok). El horario se calcula en el navegador desde la hora base (6:00 PM de Tijuana). -->
 <!-- 4 dic 2026 (noche) · UNA SOLA PÁGINA (opinión de diseño aceptada por Alex: la página reemplaza al Linktree y casi todos
@@ -37,7 +37,7 @@
   <!-- 21 dic 2026: en el celular aquí entra #proximo (lo mueve el script de abajo) y el botón de avisos corto -->
   <div class="hero-botones"><a class="boton" href="https://www.youtube.com/@ALEXNIER" rel="me">▶ Ver el canal</a><button class="boton avisos solo-cel" type="button" data-avisos="corto">🔔 Avísame</button></div>
  </div>
- <img class="lumi" src="img/lumi.webp" alt="Lumi saludando con un beeper de los 90">
+ <img class="lumi" src="img/lumi-v8.webp" alt="Lumi haciendo la señal de la victoria">
 </div>
 <!-- 5 dic 2026 · LA HABITACIÓN 404 (plan de Alex: «más didáctica y divertida, que te motive a entrar y descargarla»).
      Todo lo de abajo marcado «habitación 404» lo maneja habitacion.js (ver su encabezado: qué hace, de dónde salen los datos
@@ -190,7 +190,7 @@
  <h2><span class="cinta osc">Conoce a Lumi <small>ルミ</small></span></h2>
  <!-- 4 dic 2026: probadita de Lumi; la ficha completa con todos los comandos sigue en lumi/ (es larga y se comparte sola). -->
  <div class="conoce">
-  <img class="lumi-gb" src="img/lumi-agenda.webp" alt="Lumi pensando con su agenda en la mano" loading="lazy">
+  <img class="lumi-gb" src="img/lumi-agenda-v8.webp" alt="Lumi pensando con su agenda en la mano" loading="lazy">
   <div class="papel ficha">
    <h3>Mi co-presentadora</h3>
    <p><b>Lumi</b> (Rumi Kisaragi) es una chica de Setagaya, Tokio, que se quedó en la red en noviembre de 1998. Ama el City Pop, Final Fantasy VII y Evangelion, es sarcástica con cariño y está en cada directo: platica con el chat, me molesta cuando muero y lleva la cuenta de todo.</p>
@@ -462,4 +462,6 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 })();
 </script>
 <script src="habitacion.js?v=9" defer></script>
+<!-- 22 dic 2026 · v8: el fondo de rayos llega hasta donde acaba la portada (estilo.css → --alto-hero) -->
+<script>(()=>{const h=document.querySelector('.hero'),p=()=>document.body.style.setProperty('--alto-hero',Math.round(h.getBoundingClientRect().bottom+scrollY+(innerWidth>760?2:14))+'px');p();new ResizeObserver(p).observe(h);addEventListener('load',p)})()</script>
 </body></html>
