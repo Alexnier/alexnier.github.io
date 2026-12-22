@@ -104,7 +104,7 @@
   const puede = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   const suscripcion = async () => puede ? (await navigator.serviceWorker.ready).pushManager.getSubscription() : null;
   const pintar = async () => { const s = await suscripcion().catch(() => null);
-    document.querySelectorAll('[data-avisos]').forEach(b => { b.classList.toggle('activo', !!s); const t = b.querySelector('.t') || b; t.textContent = s ? '✓ Te aviso cuando empiece · quitar' : '🔔 Avísame cuando haya directo'; }); };
+    document.querySelectorAll('[data-avisos]').forEach(b => { b.classList.toggle('activo', !!s); const t = b.querySelector('.t') || b; t.textContent = b.dataset.avisos === 'corto' ? (s ? '✓ Te aviso' : '🔔 Avísame') : s ? '✓ Te aviso cuando empiece · quitar' : '🔔 Avísame cuando haya directo'; }); };
   document.querySelectorAll('[data-avisos]').forEach(b => b.addEventListener('click', async e => {
     e.preventDefault();
     if (!puede) { avisar(ios && !enApp ? 'En iPhone los avisos funcionan con la app: toca «Compartir» → «Agregar a inicio» y actívalos desde ahí.' : 'Este navegador no puede recibir avisos.'); return; }

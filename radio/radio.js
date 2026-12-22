@@ -77,7 +77,7 @@
       if (R.actual) { raiz.querySelector('b').textContent = nom(R.actual); raiz.querySelector('.rm-t i').textContent = `${R.actual.genero} · ${R.actual.anio}`; } });
   }
   function vistaFlota() {
-    const d = document.createElement('div'); d.className = 'rf' + (leer().chica ? ' chica' : ''); d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Radio Lumi');
+    const d = document.createElement('div'); d.className = 'rf' + (leer().chica ?? matchMedia('(max-width:600px)').matches ? ' chica' : '');   // 21 dic 2026: en el celular empieza chiquita (tapaba el título); al tocarla se abre y suena d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Radio Lumi');
     d.innerHTML = `<button class="rf-play" type="button" aria-label="Tocar o pausar la radio">▶</button>
       <a class="rf-t" href="radio/"><small>RADIO LUMI · ラジオ</small><b>Toca ▶ para la música</b></a>
       <button class="rf-b rf-sig" type="button" aria-label="Siguiente canción">⏭</button>

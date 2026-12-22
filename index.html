@@ -32,9 +32,10 @@
   <span class="cinta osc"><i class="punto"></i>Directos en YouTube <small>ライブ</small></span>
   <h1 class="titulo"><span data-t="RETRO &amp;">RETRO &amp;</span><span class="l2" data-t="MODERN GAMING">MODERN GAMING</span></h1>
   <!-- 5 dic 2026: el lema del canal (quién manda: ~/alexnier/studio/estilo.py → LEMA) -->
-  <p class="lema"><b>Retro y moderno, con la única co-presentadora que se acuerda de ti.</b></p>
+  <p class="lema"><b>Retro y moderno, con la única <span class="junto">co-presentadora</span> que se acuerda de ti.</b></p>
   <p>Canal mexicano de videojuegos: directos platicando con el chat y con <b>Lumi</b>, la chica de los 90 que se sabe tu nombre, tu racha y tus apuestas.</p>
-  <a class="boton" href="https://www.youtube.com/@ALEXNIER" rel="me">▶ Ver el canal</a>
+  <!-- 21 dic 2026: en el celular aquí entra #proximo (lo mueve el script de abajo) y el botón de avisos corto -->
+  <div class="hero-botones"><a class="boton" href="https://www.youtube.com/@ALEXNIER" rel="me">▶ Ver el canal</a><button class="boton avisos solo-cel" type="button" data-avisos="corto">🔔 Avísame</button></div>
  </div>
  <img class="lumi" src="img/lumi.webp" alt="Lumi saludando con un beeper de los 90">
 </div>
@@ -45,7 +46,7 @@
 <section id="como">
  <h2><span class="cinta mor">¿Cómo funciona? <small>はじめて</small></span></h2>
  <ol class="pasos3">
-  <li class="papel"><img src="img/stickers/saluda-control-1.webp" alt="" loading="lazy"><b>1 · Entra al directo</b><span>Martes a sábado en YouTube. Escribe en el chat aunque sea un «hola».</span></li>
+  <li class="papel"><img src="img/stickers/saluda-control-1.webp" alt="" loading="lazy"><b>1 · Entra al directo</b><span><i class="dias-txt">Martes, jueves, viernes y sábado</i> en YouTube. Escribe en el chat aunque sea un «hola».</span></li>
   <li class="papel"><img src="img/stickers/senala-1.webp" alt="" loading="lazy"><b>2 · Háblale a Lumi</b><span>Escribe «lumi» y lo que quieras: te contesta en voz y se aprende tu nombre.</span></li>
   <li class="papel"><img src="img/stickers/gameboy-1.webp" alt="" loading="lazy"><b>3 · Gana monedas</b><span>Por platicar, jugar trivias y apostar. Aquí también: juega el reto del día.</span></li>
  </ol>
@@ -85,7 +86,7 @@
    <span class="boton">🌧 Escuchar</span></a>
  </div>
 </section>
- <h2><span class="cinta mor"><span id="dias-t">Martes a sábado</span> · <span id="hora-base">6:00 PM</span> Pacífico</span></h2>
+ <h2><span class="cinta mor"><span id="dias-t">Martes, Jueves, Viernes, Sábado</span> · <span id="hora-base">6:00 PM</span> Pacífico</span></h2>
  <!-- 28 nov 2026: la semana (directo / canal amigo / descanso) sale de horario.json, que arma Lumi Studio (studio/pagina_horario.py)
       con lo que manda: el banner principal de tus overlays. -->
  <!-- 5 dic 2026: PRÓXIMO DIRECTO (horario.json → «proximo»: juego y hora reales de ese día, del plan de la Bandeja) con cuenta regresiva -->
@@ -300,10 +301,15 @@
 /* 28 nov 2026: título y tira de la semana desde horario.json (Lumi Studio, studio/pagina_horario.py) */
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 (async()=>{try{const h=await (await fetch('horario.json',{cache:'no-cache'})).json();
- document.getElementById('dias-t').textContent=h.titulo;const caja=document.getElementById('semana');
+ document.getElementById('dias-t').textContent=h.titulo;
+ /* 21 dic 2026: los días del paso 1 salen del mismo dato («A, B, C» → «A, b y c») */
+ const dt=document.querySelector('.dias-txt');if(dt&&h.titulo)dt.textContent=h.titulo[0]+h.titulo.slice(1).toLowerCase().replace(/, ([^,]+)$/,' y $1');
+ const caja=document.getElementById('semana');
  caja.innerHTML=h.semana.map(d=>`<${d.enlace?'a href="'+d.enlace+'" target="_blank" rel="noopener"':'div'} class="dia papel ${d.tipo}${d.hoy?' hoy':''}"><small>${d.dia}${d.fecha?` <em>${d.fecha}</em>`:''}</small><b>${esc(d.juego||d.texto)}</b>${d.hora_txt?`<i class="${d.cambiada?'otra':''}">${d.hora_txt}</i>`:''}${d.nota?`<i>${d.nota}${d.enlace?' ↗':''}</i>`:''}</${d.enlace?'a':'div'}>`).join('');
  /* 5 dic 2026: próximo directo + cuenta regresiva; los relojes de las ciudades usan la hora REAL de ese día */
  const p=h.proximo;if(p&&p.inicio){const ini=new Date(p.inicio),c=document.getElementById('proximo');
+  /* 21 dic 2026: en el celular el próximo directo va en la primera pantalla (antes quedaba 6 pantallas abajo) */
+  if(matchMedia('(max-width:760px)').matches)document.querySelector('.hero-botones').before(c);
   const dia=ini.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
   document.getElementById('prox-j').textContent=p.juego||'Juego por anunciar';
   document.getElementById('prox-h').textContent=dia[0].toUpperCase()+dia.slice(1)+' · '+p.hora_txt+' Pacífico';
