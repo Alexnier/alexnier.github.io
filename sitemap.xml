@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 21 dic 2026: páginas que Google debe conocer. Página nueva = un renglón aquí y su <link rel="canonical"> -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+ <url><loc>https://alexnier.github.io/</loc></url>
+ <url><loc>https://alexnier.github.io/lumi/</loc></url>
+ <url><loc>https://alexnier.github.io/resenas/</loc></url>
+ <url><loc>https://alexnier.github.io/cartas/</loc></url>
+ <url><loc>https://alexnier.github.io/cartas/duelo.html</loc></url>
+ <url><loc>https://alexnier.github.io/cartas/tutorial.html</loc></url>
+ <url><loc>https://alexnier.github.io/cartas/reglas.html</loc></url>
+ <url><loc>https://alexnier.github.io/playroom/</loc></url>
+ <url><loc>https://alexnier.github.io/radio/</loc></url>
+ <url><loc>https://alexnier.github.io/lofi/</loc></url>
+ <url><loc>https://alexnier.github.io/patrocinios.html</loc></url>
+ <url><loc>https://alexnier.github.io/privacidad.html</loc></url>
+ <url><loc>https://alexnier.github.io/terminos.html</loc></url>
+</urlset>
