@@ -25,6 +25,8 @@ a{color:var(--lav-clara)}
  text-shadow:.02em .02em 0 var(--tinta),.04em .04em 0 #261040,.06em .06em 0 #3a1862,.08em .08em 0 #4c2080,.1em .1em 0 var(--tinta)}
 .titulo .l2{color:var(--lav-clara)}
 .papel{background:var(--papel);color:var(--tinta);border:4px solid var(--tinta);border-radius:14px;box-shadow:8px 8px 0 var(--morado)}
+/* 21 dic 2026: enlaces de texto dentro de una tarjeta clara, en morado (el lila de `a` no se leía); :where = cualquier clase manda */
+:where(.papel) a:where(:not([class])){color:var(--morado)}
 .panel{background:linear-gradient(165deg,#2b1250,#160a2a);border:4px solid var(--tinta);border-radius:14px;box-shadow:inset 0 0 0 2px rgba(196,107,255,.45),7px 7px 0 var(--morado)}
 /* cabecera */
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:relative;z-index:2}
@@ -168,12 +170,15 @@ ol.tabla li span::before{content:counter(t) ". ";font-weight:700;color:var(--mar
 .dia{padding:8px 6px 9px;text-align:center;text-decoration:none;color:inherit}
 .dia small{display:block;font:400 1.15rem/1 var(--f-titulo);letter-spacing:.04em}
 .dia b{display:block;margin-top:4px;font-size:.78rem;line-height:1.15}
-.dia i{display:block;font-style:normal;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
-.dia.directo{background:linear-gradient(180deg,#B565F5,var(--marca));color:#fff}
-.dia.amigo{background:linear-gradient(180deg,#FF8AE2,#E63CC8);color:#fff}
+.dia i{display:block;font-style:normal;font-size:.74rem;line-height:1.3;letter-spacing:.03em;text-transform:uppercase;margin-top:4px}
+.dia.directo{background:linear-gradient(180deg,var(--marca),#7D38C6);color:#fff}
+.dia.amigo{background:linear-gradient(180deg,#FF8AE2,#F062D2);color:var(--tinta)}
 .dia.descanso{opacity:.6}
-@media (max-width:560px){.semana{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.dia small em{font:700 .62rem/1 var(--f-dato,monospace);font-style:normal;opacity:.8;letter-spacing:0}
+.dia small em{font:700 .74rem/1 var(--f-dato,monospace);font-style:normal;letter-spacing:0}
+/* Celular (21 dic 2026): un renglón por día (día y fecha · juego · hora); en 4 columnas la letra quedaba de 10 px */
+@media (max-width:560px){.semana{grid-template-columns:1fr;gap:10px}
+ .dia{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;text-align:left}
+ .dia b{margin:0;font-size:.92rem}.dia i{margin:0;font-size:.8rem;text-align:right;max-width:138px}}
 .dia.hoy{outline:3px solid var(--lav-clara,#E7C2FF);outline-offset:2px}
 a.dia.amigo:hover{filter:brightness(1.08)}
 
@@ -337,7 +342,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
   padding:12px 16px;font-weight:700;box-shadow:6px 6px 0 var(--morado);max-width:92vw;animation:toast404 .3s ease-out}
 @keyframes toast404{from{transform:translate(-50%,30px);opacity:0}}
 @media (max-width:760px){.pasos3,.juega{grid-template-columns:1fr}.pasos3 li{grid-template-columns:80px 1fr;text-align:left;justify-items:start}.pasos3 img{height:80px;grid-row:1/3}.dice img{width:70px}}
-.nota404{font-size:.85rem;color:#3a1566;margin:4px 0 10px}
+.nota404{font-size:.85rem;color:var(--lav-clara);margin:4px 0 10px}.papel .nota404{color:#3a1566}   /* 21 dic 2026: lila sobre la página oscura, morado sobre tarjeta clara */
 /* 12 dic 2026 · PORTADA «Juega con Lumi»: cuadro grande de Playroom + Cartas (index.html #playroom). Canal 404: cel con sombra dura, cintas, kana. */
 .zona-juegos{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .zj{position:relative;display:flex;flex-direction:column;gap:10px;min-height:330px;padding:24px 24px 20px;overflow:hidden;text-decoration:none;color:var(--tinta);transition:transform .15s,box-shadow .15s}
