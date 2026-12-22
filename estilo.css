@@ -400,6 +400,7 @@ body:has(.hero)::after{content:"";position:absolute;z-index:-1;left:0;right:0;to
 body:has(.hero) .envoltura{overflow-x:visible}html:has(.hero){overflow-x:clip}
 .hero{align-items:end}.hero .titulo{font-size:clamp(60px,10.6vw,150px)}.hero .titulo span{-webkit-text-stroke:.05em var(--tinta);text-shadow:.05em .05em 0 #4A1C7C}
 .hero p,.hero p.lema{color:#fff}.hero .lumi{max-height:680px;margin-bottom:0;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(14px 6px 0 var(--tinta))}
+header img{filter:drop-shadow(0 2px 5px #12061Fcc)}
 section h2{flex-wrap:wrap}.pagina-d>img+*{display:block;padding-right:56px}.diario{margin-top:52px}.conoce .lumi,.lumi-gb{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(12px 6px 0 var(--morado))}
 section h2>.cinta,section h2>.cinta.osc,section h2>.cinta.mor{display:inline-block;padding:0;border:0;background:none;box-shadow:none;transform:none;white-space:normal;font-size:clamp(2.5rem,6vw,4.4rem);line-height:1.02;letter-spacing:.005em;
  color:#fff;-webkit-text-stroke:.055em var(--tinta);paint-order:stroke fill;text-shadow:.05em .05em 0 var(--morado)}
@@ -411,3 +412,4 @@ section h2>.cinta small{display:inline-block;vertical-align:.45em;margin-left:.5
  .hero .titulo{font-size:3.5rem}
  .diario{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:46px 0 14px;margin:0 -20px 0 0}
  .diario>*{flex:0 0 82%;scroll-snap-align:start}}
+@media (min-width:761px){#menu{gap:4px 0}#menu a{padding:.22em .42em .12em}} /* 22 dic 2026: que «REC CH-404» no caiga a otro renglón en Inicio */
