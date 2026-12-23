@@ -157,7 +157,7 @@
   function simulador() {
     const caja = $('sim'); if (!caja) return;
     const l = $('sim-l'), msg = (quien, t, lumi) => { const d = document.createElement('div'); d.className = 'm' + (lumi ? ' lumi' : '');
-      d.innerHTML = `<b>${e(quien)}</b> ${e(t)}`; l.append(d); l.scrollTop = l.scrollHeight; };
+      d.innerHTML = `<b>${e(quien)}</b> ${e(t)}`; l.append(d); l.scrollTop = l.scrollHeight; if (lumi && window.lumiViva) try { lumiViva.dice(t, 'feliz'); } catch (x) {} };
     const mandar = t => { t = t.trim(); if (!t) return; const n = mio || 'Visitante'; msg(n, t); stat('simulador');
       const r = RESPUESTAS.find(([re]) => re.test(t)); setTimeout(() => msg('Lumi', r ? r[1](n, t.match(r[0])) : 'Eso no es un comando… ¡pero en el directo platicamos de lo que quieras! Prueba «lumi hola».', true), 650); };
     $('sim-chips').innerHTML = ['lumi hola', '!trivia', 'lumi di: hola chat', '!puntos', '!apuesta', 'lumi quién eres'].map(c => `<button type="button" class="chip404">${e(c)}</button>`).join('');

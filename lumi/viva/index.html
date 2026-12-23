@@ -1,0 +1,155 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Lumi 2D</title>
+<!-- Copia hecha por studio/lumi_pagina.py. No editar aquí. -->
+<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="c"></canvas>
+<script type="module">
+const Q=new URLSearchParams(location.search);if(Q.get('redondo'))document.getElementById('c').style.cssText='border-radius:0 0 '+Q.get('redondo')+'px '+Q.get('redondo')+'px';const _=0,BOT=Q.get('bot')||'',PRUEBA=Q.has('prueba'),FIJO=Q.get('gesto'),MANUAL=Q.has('manual');
+if(Q.get('fondo'))document.body.style.background=Q.get('fondo');
+const ZONA={busto:[90,10,1400,1500],medio:[90,10,1400,1985],camara:[200,-20,1090,2015],cara:[180,10,1240,1190]}[Q.get('encuadre')]||[90,10,1400,1500];   // trozo del dibujo que se ve (px del dibujo de 1600x2000)
+const J=await(await fetch('capas/capas.json')).json(),I={};
+await Promise.all(Object.keys(J.piezas).map(n=>new Promise((ok,no)=>{const i=new Image;i.onload=ok;i.onerror=no;i.src='capas/'+n+'.webp';I[n]=i})));
+const cv=document.getElementById('c'),gl=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:true,preserveDrawingBuffer:true});
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,`attribute vec2 p,u;varying vec2 v;uniform vec4 w;void main(){v=u;gl_Position=vec4((p.x-w.x)/w.z*2.-1.,1.-(p.y-w.y)/w.w*2.,0,1);}`));
+gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec2 v;uniform sampler2D t;void main(){gl_FragColor=texture2D(t,v);}`));gl.linkProgram(P);gl.useProgram(P);
+const aP=gl.getAttribLocation(P,'p'),aU=gl.getAttribLocation(P,'u');gl.enableVertexAttribArray(aP);gl.enableVertexAttribArray(aU);
+const uW=gl.getUniformLocation(P,'w');function acomoda(){const w=cv.width=Math.max(2,innerWidth),h=cv.height=Math.max(2,innerHeight),e=Math.min(w/ZONA[2],h/ZONA[3]),vw=w/e,vh=h/e;gl.uniform4f(uW,ZONA[0]+ZONA[2]/2-vw/2,ZONA[1]+ZONA[3]-vh,vw,vh)}acomoda();addEventListener('resize',acomoda);
+gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+function sube(tx,img){gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.generateMipmap(gl.TEXTURE_2D)}
+function malla([x,y,w,h],img,n=22){const N=n+1,b=new Float32Array(N*N*2),u=new Float32Array(N*N*2),ix=[];
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=(j*N+i)*2;u[k]=i/n;u[k+1]=j/n;b[k]=x+w*i/n;b[k+1]=y+h*j/n;if(i<n&&j<n){const a=j*N+i;ix.push(a,a+1,a+N,a+1,a+N+1,a+N)}}
+  const m={b,s:new Float32Array(b.length),n:ix.length,tx:gl.createTexture(),vb:gl.createBuffer(),ub:gl.createBuffer(),ib:gl.createBuffer()};
+  gl.bindBuffer(gl.ARRAY_BUFFER,m.ub);gl.bufferData(gl.ARRAY_BUFFER,u,gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);sube(m.tx,img);return m}
+function pinta(m,def){for(let i=0;i<m.b.length;i+=2){const r=def(m.b[i],m.b[i+1]);m.s[i]=r[0];m.s[i+1]=r[1]}
+  gl.bindTexture(gl.TEXTURE_2D,m.tx);gl.bindBuffer(gl.ARRAY_BUFFER,m.vb);gl.bufferData(gl.ARRAY_BUFFER,m.s,gl.DYNAMIC_DRAW);gl.vertexAttribPointer(aP,2,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,m.ub);gl.vertexAttribPointer(aU,2,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)}
+const M={};for(const n of['pelo_atras','cuello','cuerpo','gargantilla','orejas','cara','nariz','lentes','pelo'])M[n]=malla(J.piezas[n],I[n],n.startsWith('pelo')?36:20);
+// ── cara viva: ojos, cejas y boca en un lienzo (a 2x) ──
+const F=[560,440,450,370],E=2,fc=document.createElement('canvas');fc.width=F[2]*E;fc.height=F[3]*E;const g=fc.getContext('2d');M.viva=malla(F,fc);
+const FS=[880,250,270,260],sc=document.createElement('canvas');sc.width=FS[2]*2;sc.height=FS[3]*2;const sg=sc.getContext('2d');M.signos=malla(FS,sc,6);
+const oc=document.createElement('canvas');oc.width=oc.height=190*E;const o=oc.getContext('2d');
+const lerp=(a,b,t)=>a+(b-a)*t,lim=(x,a,b)=>Math.min(b,Math.max(a,x)),suave=(x)=>{x=lim(x,0,1);return x*x*(3-2*x)};
+const TINTA='#1d1220',INCL=-.115;                     // la cabeza del dibujo está un poco ladeada
+function estrella(c,x,y,r){c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.47:r;c[i?'lineTo':'moveTo'](x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath()}
+const gotita=(c,r)=>{c.beginPath();c.moveTo(0,-r*1.75);c.bezierCurveTo(r*.25,-r*.95,r,-r*.45,r,r*.12);c.arc(0,r*.12,r,0,Math.PI);c.bezierCurveTo(-r,-r*.45,-r*.25,-r*.95,0,-r*1.75);c.closePath()};
+function lagrima(l,S){                                 // agua en el párpado de abajo y una gota que resbala por la mejilla
+  const B=J.piezas['blanco_'+l],cx=B[0]+B[2]/2,y=B[1]+B[3]*.86,k=S.lagrimas,s=l=='i'?-1:1;g.save();g.globalAlpha=k;g.translate(cx,y);g.rotate(INCL);
+  g.fillStyle='rgba(190,232,255,.85)';g.strokeStyle='#6fb4e6';g.lineWidth=2.5;const o=Math.sin(S.t*7)*1.5;g.beginPath();g.moveTo(-44,-6);g.quadraticCurveTo(-22,12+o,0,5);g.quadraticCurveTo(22,13-o,44,-6);g.quadraticCurveTo(0,-2,-44,-6);g.fill();g.stroke();
+  for(const d of[0,.5]){const u=(S.t*.55+d+(l=='i'?.2:0))%1,v=suave(u*3)*suave((1-u)*4);g.save();g.globalAlpha=k*v;g.translate(s*(26+u*10),6+u*92);gotita(g,11);g.fillStyle='rgba(200,236,255,.95)';g.fill();g.stroke();g.restore()}
+  g.restore()}
+let haySignos=false;function signos(S){                  // gota de sudor y venita: sobre el pelo, a la derecha
+  const a=S.gota,b=S.venita;if(a<.02&&b<.02){haySignos=false;return}haySignos=true;const c=sg;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,sc.width,sc.height);c.lineJoin=c.lineCap='round';
+  if(a>=.02){c.setTransform(2,0,0,2,0,0);c.translate(130,120+Math.sin(S.t*2.2)*5);c.rotate(.12);c.scale(a,a);gotita(c,38);c.lineWidth=15;c.strokeStyle='#fff';c.stroke();c.lineWidth=5;c.strokeStyle='#2c4a86';const f=c.createLinearGradient(0,-60,0,40);f.addColorStop(0,'#e6f7ff');f.addColorStop(1,'#7fc6f5');c.fillStyle=f;c.fill();c.stroke();c.strokeStyle='#fff';c.lineWidth=8;c.beginPath();c.arc(0,4,22,Math.PI*.62,Math.PI*.95);c.stroke()}
+  if(b>=.02){const q=1+Math.sin(S.t*11)*.07;for(const[w,col]of[[30,'#fff'],[14,'#e8304a']]){c.setTransform(2,0,0,2,0,0);c.translate(130,120);c.rotate(.2);c.scale(b*q,b*q);c.lineWidth=w;c.strokeStyle=col;for(let i=0;i<4;i++){c.rotate(Math.PI/2);c.beginPath();c.moveTo(15,52);c.quadraticCurveTo(15,15,52,15);c.stroke()}}}
+  sube(M.signos.tx,sc)}
+function ojo(l,S){
+  const B=J.piezas['blanco_'+l],R=J.piezas['iris_'+l],T=J.piezas['pestana_'+l],cx=B[0]+B[2]/2,ab=lim(S.ojo[l],0,1.1),fel=S.feliz;
+  const cierre=B[1]+B[3]*.80,a=lim(ab*(1-fel),0,1.1),x0=cx-95,y0=B[1]+B[3]/2-95;
+  if(a>.13){                                          // abierto: el blanco se cierra como párpado y el iris queda recortado dentro
+    o.setTransform(E,0,0,E,-x0*E,-y0*E);o.globalCompositeOperation='source-over';o.clearRect(x0,y0,190,190);
+    const k=Math.min(a,1);o.save();o.translate(0,cierre);o.scale(1,k);o.translate(0,-cierre);o.drawImage(I['blanco_'+l],B[0],B[1]);o.restore();
+    o.globalCompositeOperation='source-atop';
+    const ir=S.iris,ix=R[0]+R[2]/2+S.mx*9,iy=R[1]+R[3]/2+S.my*7+(1-k)*5;o.drawImage(I['iris_'+l],ix-R[2]/2*ir,iy-R[3]/2*ir,R[2]*ir,R[3]*ir);
+    if(S.estrellas>.02){o.save();o.translate(ix,iy);o.rotate(INCL+Math.sin(S.t*3)*.08);estrella(o,0,0,(36+Math.sin(S.t*9)*2.5)*S.estrellas);o.fillStyle='#ffd64a';o.fill();o.lineWidth=3.5;o.strokeStyle='#fff7d8';o.lineJoin='round';o.stroke();o.restore()}
+    g.drawImage(oc,x0,y0,190,190);
+    // pestaña de arriba baja con el párpado; la de abajo no se mueve
+    const corte=cierre-2,hs=corte-T[1],kk=lerp(.42,1,k),im=I['pestana_'+l];
+    g.drawImage(im,0,0,T[2],hs,T[0],corte-hs*k-(kk-k)*hs*.35,T[2],hs*kk);
+    g.drawImage(im,0,hs,T[2],T[3]-hs,T[0],corte,T[2],T[3]-hs);
+  }else{                                              // cerrado: ∪ tranquilo o ∩ feliz
+    g.save();g.translate(cx,cierre-(fel>.5?4:4));g.rotate(INCL);const w=58,c=fel>.5?-62:24,s=l=='i'?-1:1;g.strokeStyle=TINTA;g.fillStyle=TINTA;g.lineCap='round';
+    g.beginPath();g.moveTo(-w,0);g.quadraticCurveTo(0,c,w,0);g.quadraticCurveTo(0,c+(c>0?17:24),-w,0);g.fill();
+    g.lineWidth=4;g.beginPath();g.moveTo(s*w,0);g.lineTo(s*(w+11),c>0?-7:9);g.moveTo(s*(w-10),c>0?4:-7);g.lineTo(s*(w+3),c>0?9:-3);g.stroke();g.restore()}
+}
+// Boca (rehecha el 23 dic: la 1.ª era un parche vino con contorno grueso). Una sola forma de cerrada a abierta, con los colores y la línea fina de la
+// boca del dibujo (#b4473d, se afina en las puntas) y su labio de abajo, que baja con ella. No hay cambio de imagen.
+function boca(S){
+  const v=lim(S.boca,0,1),s=S.sonrisa,ab=suave(v*1.6),red=S.redonda;g.save();g.translate(807,740);g.rotate(-.075);g.lineCap=g.lineJoin='round';
+  const w=lerp(23+Math.max(s,0)*7,(17+Math.max(s,0)*11+S.ancho*7)*(1-red*.38),ab),h=v*(30+red*7+Math.max(s,0)*3),
+    com=-s*lerp(5,4,ab),                                  // comisuras: suben al sonreír, bajan al entristecer
+    top=s*lerp(6,5,ab)-ab*(1-Math.max(s,0))*(3+red*4);     // centro del labio de arriba
+  // labio de abajo: sombra suave, como en el dibujo
+  g.fillStyle='rgba(226,140,130,.24)';const ly=h+11+Math.max(s,0)*3,lw=13+w*.12;g.beginPath();g.moveTo(-lw,ly-4);g.quadraticCurveTo(0,ly-7,lw,ly-5);g.quadraticCurveTo(lw*.5,ly+5,0,ly+6);g.quadraticCurveTo(-lw*.6,ly+4,-lw,ly-4);g.fill();
+  if(h>1.5){
+    const p=new Path2D;p.moveTo(-w,com);p.quadraticCurveTo(0,top*2-com,w,com);
+    const q=.58+red*.2;p.bezierCurveTo(w*(1+red*.12),com+(h-com)*.66,w*q,h,0,h);p.bezierCurveTo(-w*q,h,-w*(1+red*.12),com+(h-com)*.66,-w,com);p.closePath();
+    const f=g.createLinearGradient(0,top,0,h);f.addColorStop(0,'#8f3b3f');f.addColorStop(.55,'#a94d4c');f.addColorStop(1,'#c96b66');g.fillStyle=f;g.fill(p);
+    g.save();g.clip(p);
+    g.fillStyle='#e39189';g.beginPath();g.ellipse(-1,h+3,w*.66,h*.42,0,0,7);g.fill();                               // lengua
+    const d=suave((v-.35)*2.2);if(d>0){g.globalAlpha=d*.92;g.fillStyle='#fbeeea';g.beginPath();g.moveTo(-w,com);g.quadraticCurveTo(0,top*2-com,w,com);g.quadraticCurveTo(w*.45,top+h*.27,0,top+h*.25);g.quadraticCurveTo(-w*.45,top+h*.27,-w,com);g.fill()}
+    g.restore();
+    g.globalAlpha=.55;g.strokeStyle='#b4574c';g.lineWidth=1.6;g.beginPath();g.moveTo(-w*.62,h*.86);g.quadraticCurveTo(0,h*1.13,w*.62,h*.86);g.stroke();g.globalAlpha=1}   // borde de abajo, apenas
+  // línea de arriba: gruesa al centro-izquierda, puntas finas
+  const gr=lerp(2.6,3.2,ab);g.fillStyle=ab>.4?'#8c3a36':'#b04a3e';g.beginPath();g.moveTo(-w-2,com-.8);g.quadraticCurveTo(0,top*2-com-gr,w+2,com-.8);g.quadraticCurveTo(0,top*2-com+gr,-w-2,com+1.2);g.closePath();g.fill();
+  g.restore()}
+let uCara='';function carita(S){const q=[S.ojo.i,S.boca,S.sonrisa,S.ceja,S.cejaG,S.rubor,S.iris,S.redonda,S.ancho*S.boca,S.feliz].map(v=>Math.round(v*60)).join()+(S.lagrimas>.02||S.estrellas>.02?S.t:'')+'|'+Math.round(S.mx*18)+','+Math.round(S.my*14);if(q===uCara)return;uCara=q;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,fc.width,fc.height);g.setTransform(E,0,0,E,-F[0]*E,-F[1]*E);g.imageSmoothingQuality='high';
+  if(S.rubor>.02)for(const[x,y]of[[655,690],[925,655]]){const r=g.createRadialGradient(x,y,4,x,y,52);r.addColorStop(0,`rgba(240,96,120,${.42*S.rubor})`);r.addColorStop(1,'rgba(240,96,120,0)');g.fillStyle=r;g.fillRect(x-60,y-60,120,120)}
+  ojo('i',S);ojo('d',S);if(S.lagrimas>.02){lagrima('i',S);lagrima('d',S)}boca(S);
+  for(const l of['i','d']){const c=J.piezas['ceja_'+l],s=l=='i'?1:-1;g.save();g.translate(c[0]+c[2]/2,c[1]+c[3]/2-S.ceja*16);g.rotate(s*S.cejaG*.3);g.drawImage(I['ceja_'+l],-c[2]/2,-c[3]/2);g.restore()}
+  sube(M.viva.tx,fc)}
+// ── deformación ──
+const CX=790,CY=610,PIV=[800,880],BAJO=1500;          // centro de la cabeza, giro del cuello y base del cuerpo
+let S;                                                // estado ya suavizado
+const cuerpoDef=(x,y)=>{const k=lim((BAJO+350-y)/970,0,1),p=S.resp;return[x+(x-800)*p*.006*k+S.lad*30*k*k,y-p*7*k]};
+function cabeza(x,y,z,curva=1){                       // z: 1 = nariz, 0 = orejas, negativo = detrás
+  const nx=(x-CX)/330,ny=(y-CY)/430,q=z+curva*.55*Math.sqrt(Math.max(0,1-nx*nx-ny*ny*.8));
+  let X=x+S.gx*46*q,Y=y+S.gy*34*q;
+  X-=Math.abs(S.gx)*(x-CX)*.045;                      // al girar, la cara se angosta un poco
+  Y+=S.gx*(x-CX)*.018;
+  const r=S.gz*.13,dx=X-PIV[0],dy=Y-PIV[1],co=Math.cos(r),si=Math.sin(r),b=cuerpoDef(PIV[0],PIV[1]);
+  return[b[0]+dx*co-dy*si,b[1]+dx*si+dy*co]}
+const cara=z=>(x,y)=>cabeza(x,y,z);
+const pelo=(z,R)=>(x,y)=>{                            // las puntas cuelgan de resortes: a la izquierda, a la derecha y el fleco
+  const c=suave((y-470)/440),lado=(x-CX)/300,iz=suave(-lado*1.4-.1),de=suave(lado*1.4-.1),fl=suave((y-380)/190)*(1-iz)*(1-de)*(y<640?1:0);
+  const w=c*(iz*R[0].x+de*R[1].x+(1-iz)*(1-de)*(z<0?R[2].x:0))+fl*R[2].x*.22,p=cabeza(x,y,z,z<0?.1:1),on=c*Math.sin(S.t*1.5+x*.012+y*.006)*3.2*(iz+de);
+  return[p[0]+w+on,p[1]-Math.abs(w)*.10*c]};
+const cuello=(x,y)=>{const k=suave((930-y)/170),a=cuerpoDef(x,y),b=cabeza(x,y,-.25,.2);return[lerp(a[0],b[0],k),lerp(a[1],b[1],k)]};
+// ── comportamiento ──
+const EMO={neutral:{},happy:{feliz:1,sonrisa:1,ceja:.5,rubor:1},jitome:{gota:1,parp:.48,ceja:-.45,cejaG:.25,sonrisa:-.4,mirax:.7},sad:{parp:.68,ceja:.2,cejaG:-1,sonrisa:-1,gy:.7,miray:.6},
+  surprised:{parp:1.08,iris:.86,ceja:1,redonda:1},angry:{venita:1,parp:.82,ceja:-.7,cejaG:1,sonrisa:-.8},brillo:{estrellas:1,sonrisa:1,ceja:.8,rubor:.8,parp:1.08},llora:{lagrimas:1,parp:.8,ceja:.35,cejaG:-1,sonrisa:-1,gy:.6,miray:.4},nego:{gota:1,sonrisa:-.3,ceja:.2},relaxed:{sonrisa:.7,parp:.9,rubor:.4},pensando:{parp:.9,ceja:.3,mirax:.8,miray:-.9,sonrisa:-.2}};
+// gestos del bot (avatar_estado.GESTOS): cuánto duran, qué cara ponen y cómo mueven la cabeza (u = segundos desde que empezó)
+const GESTOS={celebra:{s:2.6,e:'brillo',m:u=>({gy:Math.sin(u*13)*.75,gz:Math.sin(u*6.5)*.8})},niega:{s:1.8,e:'nego',m:u=>({gx:Math.sin(u*10)*.95})},saluda:{s:2.4,e:'happy',m:u=>({gz:.8*Math.sin(Math.min(u,1.2)*2.6),gy:Math.sin(u*7)*.35})},
+  pensando:{s:3.5,e:'pensando',m:()=>({gz:.75,gx:.35})},cruzada:{s:3.5,e:'angry',m:()=>({gz:-.5,gx:-.6,gy:-.2})},sorpresa:{s:2.2,e:'surprised',m:u=>({gy:-.6*Math.exp(-u*1.5)})},triste:{s:3.5,e:'llora',m:()=>({gy:.8})}};
+const NOM={feliz:'happy',molesta:'jitome',triste:'sad',sorpresa:'surprised',enojada:'angry'};
+const res=()=>({x:0,v:0}),R=[res(),res(),res()],A={gx:0,gy:0,gz:0,lad:0,mx:0,my:0,feliz:0,sonrisa:0,ceja:0,cejaG:0,rubor:0,parp:1,iris:1,redonda:0,boca:0,ancho:1,gota:0,venita:0,estrellas:0,lagrimas:0,vx:0,vy:0};
+const SIGNOS=['gota','venita','estrellas','lagrimas'],par2=k=>{const v=(Q.get(k)||'').split(',').map(Number);return v.length==2&&v.every(isFinite)?v:null},JUEGO=par2('juego'),CHAT=par2('chat');
+let mira=null,miraT=-1,proxJ=5;window.miraA=(q,seg=1.8)=>{mira=q==='chat'?CHAT:q==='juego'?JUEGO:q;miraT=(yaT||0)+seg};
+
+let est={seq:-1,ts:0,paso:.05,env:[],emocion:'neutral'},desf=0,uSeq=-1,hastaE=0,emo='neutral',prox=2,ini=-9,raton=[0,0],ultR=-1e9,px=0,gest={n:'',t:-99},uG=null,yaT=null;
+if(Q.has('mouse'))addEventListener('mousemove',e=>raton=[e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1]);
+if(Q.has('web')){const f=window.frameElement;let W=window;try{if(parent.document)W=parent}catch{}
+  const ve=(x,y)=>{raton=[lim(x,-1,1),lim(y,-1,1)];ultR=performance.now()};W.addEventListener('pointermove',e=>{const b=f?f.getBoundingClientRect():{left:0,top:0,width:innerWidth,height:innerHeight};ve((e.clientX-b.left-b.width/2)/500,(e.clientY-b.top-b.height*.4)/400)},{passive:true});
+  if(W!==window)addEventListener('pointermove',e=>ve((e.clientX-innerWidth/2)/500,(e.clientY-innerHeight*.4)/400));
+  let ng=0;addEventListener('click',()=>gesto(['saluda','celebra','sorpresa','niega','cruzada'][ng++%5]))}
+const ruido=(t,k)=>Math.sin(t*.61+k)*.5+Math.sin(t*1.07+k*2.3)*.3+Math.sin(t*.23+k*5.1)*.4;
+const GUION=[['neutral',0,3.4],['happy',3.9,7],['jitome',7.6,10.2],['surprised',10.8,13],['sad',13.6,16],['relaxed',16.6,19.4]],DUR=20;
+function volumen(t){if(PRUEBA){const u=t%DUR;for(const[e,a,b]of GUION)if(u>=a&&u<b){emo=e;hastaE=t+.5;return u>a+.35&&u<b-.5?Math.max(0,.55+.5*Math.sin(u*17)*Math.sin(u*5.3+1))*(Math.sin(u*2.6)>-.75?1:0):0}return 0}
+  const i=Math.floor(((MANUAL?t:Date.now()/1000+desf)-est.ts)/(est.paso||.05)),h=i>=0&&i<est.env.length;
+  if(est.seq!==uSeq){uSeq=est.seq;emo=EMO[est.emocion]?est.emocion:NOM[est.emocion]||'neutral'}if(h)hastaE=t+1.2;return h?est.env[i]:0}
+function paso(t,dt){
+  const G=GESTOS[gest.n],ug=t-gest.t,ga=G&&ug<G.s?Math.min(1,ug*5,(G.s-ug)*4):0,v=volumen(t),e=EMO[FIJO||(ga&&G.e)||(t<hastaE?emo:'neutral')]||{},s=(k,b,r)=>A[k]+=(b-A[k])*(1-Math.exp(-dt*r)),hab=A.boca>.05?1:0;
+  const vb=v<.08?0:.16+.84*Math.pow(lim(v,0,1),1.25);s('boca',vb,vb>A.boca?24:15);s('ancho',.5+.5*Math.sin(t*5.3)*Math.sin(t*2.1+1),9);
+  for(const[k,d]of[['feliz',0],['sonrisa',.0],['ceja',0],['cejaG',0],['rubor',0],['iris',1],['parp',1],['redonda',0]])s(k,e[k]??d,k=='feliz'?22:11);
+  for(const k of SIGNOS)s(k,Q.get('signo')===k?1:e[k]||0,9);
+  if(JUEGO&&t>proxJ){if(t>miraT&&!hab)miraA('juego',1.4+1.6*Math.abs(Math.sin(t*37.1)));proxJ=t+6+7*Math.abs(Math.sin(t*53.3))}
+  const vis=t<miraT&&mira;s('vx',vis?mira[0]:0,8);s('vy',vis?mira[1]:0,8);
+  const m=Q.has('mouse')||Q.has('web')&&performance.now()-ultR<3500;let gx=m?raton[0]:ruido(t,1)*.72,gy=(m?raton[1]:ruido(t*.9,4)*.45)+(e.gy||0)-A.boca*.22*hab,gz=m?raton[0]*.35:ruido(t*.8,7)*.55+(e.feliz?.35:0);
+  gx+=A.vx*.75;gy+=A.vy*.6;
+  if(ga){const g=G.m(ug);gx=lerp(gx,g.gx??gx,ga);gy=lerp(gy,g.gy??gy,ga);gz=lerp(gz,g.gz??gz,ga)}
+  const rg=ga?14:5;s('gx',lim(gx,-1,1),rg);s('gy',lim(gy,-1,1),rg+1);s('gz',lim(gz,-1,1),rg-1);s('lad',A.gx*.35+ruido(t*.5,9)*.4,2.5);
+  s('mx',lim((m?raton[0]*1.1:ruido(t*.7,1.4)*.8)+(e.mirax||0)+A.vx*.9,-1,1),14);s('my',lim(m?raton[1]:ruido(t*.6,3)*.5+(e.miray||0)+A.vy*.8,-1,1),14);
+  if(t>prox){ini=t;prox=t+2.2+((Math.sin(t*91.7)+1)/2)*3.2}const u=(t-ini)/.24,par=u<1?Math.abs(1-u*2):1,ab=A.parp*suave(par*1.05);
+  const nx=A.gx*46+A.gz*70+A.lad*30,ac=(nx-px)/dt;px=nx;                                 // el pelo reacciona a la velocidad de la cabeza
+  [[62,6.2,.085],[52,5.4,.10],[95,8,.07]].forEach(([k,c,f],i)=>{const r=R[i];r.v+=(-k*(r.x+lim(ac,-400,400)*f)-c*r.v)*dt;r.x=lim(r.x+r.v*dt,-48,48)});
+  S={...A,t,ojo:{i:ab,d:ab},resp:Math.sin(t*1.75)}}
+function dibuja(){carita(S);signos(S);gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  pinta(M.pelo_atras,pelo(-.55,R));pinta(M.cuello,cuello);pinta(M.cuerpo,cuerpoDef);pinta(M.gargantilla,cuello);pinta(M.orejas,cara(-.12));pinta(M.cara,(x,y)=>cabeza(x,y+S.boca*13*suave((y-715)/105)*suave(1.35-Math.abs(x-806)/150),.1));pinta(M.nariz,cara(.36));pinta(M.viva,cara(.16));pinta(M.lentes,cara(.24));pinta(M.pelo,pelo(.27,R));if(haySignos)pinta(M.signos,cara(.35))}
+function hasta(t){if(yaT===null)yaT=t-1/60;let n=0;while(yaT<t-1e-6&&n++<12){const d=Math.min(1/60,t-yaT);yaT+=d;paso(yaT,d)}if(yaT<t)yaT=t}
+window.cuadro=t=>{hasta(t);dibuja();return 1};window.estado=e=>{est=e};window.bocaAhora=()=>S.boca;window.fija=(o)=>{Object.assign(S,o);dibuja()};window.gesto=n=>{gest={n,t:yaT||0};if(JUEGO&&(n==='celebra'||n==='sorpresa'))miraA('juego',1.1)};window.hablando=()=>est.env.length>0&&Date.now()/1000+desf<est.ts+est.env.length*(est.paso||.05)&&Date.now()/1000+desf>est.ts-.3;
+if(!MANUAL){const f=ms=>{if(!window.pausa)cuadro(ms/1000);requestAnimationFrame(f)};requestAnimationFrame(f);
+  if(!PRUEBA&&!Q.has('web'))setInterval(async()=>{try{const r=await(await fetch(BOT+'/avatar/estado',{cache:'no-store'})).json();if(r.ahora)desf=r.ahora-Date.now()/1000;est=r;
+    if(r.gesto&&r.gesto.seq!==uG&&r.gesto.seq>=0&&r.ahora-(r.gesto.ts||0)<5)gesto(r.gesto.nombre);if(r.gesto)uG=r.gesto.seq}catch{}},150);
+  if(CHAT&&!PRUEBA){let u=null;setInterval(async()=>{try{const l=(await(await fetch(BOT+'/chat',{cache:'no-store'})).json()).mensajes||[],n=l.filter(m=>m.tipo!=='lumi').pop();if(n){if(u!==null&&n.id>u&&!hablando())miraA('chat',2);u=n.id}}catch{}},1500)}}
+window.dice=(tx,emocion='neutral')=>{const env=[];for(const c of String(tx).slice(0,220)){const v=/[aeiouáéíóú]/i.test(c)?.95:/\p{L}/u.test(c)?.45:.05;env.push(v);if(/[.,;:!?…]/.test(c))env.push(0,0,0)}est={seq:est.seq+1,ts:Date.now()/1000+desf,paso:.065,env,emocion}};
+window.lista=1;
+</script></html>

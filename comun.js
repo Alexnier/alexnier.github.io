@@ -133,3 +133,18 @@
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'radio/radio.css?v=2'; document.head.appendChild(css);
   const js = document.createElement('script'); js.src = base + 'radio/radio.js?v=2'; js.defer = true; document.head.appendChild(js);
 })();
+
+/* ── LUMI VIVA (23 dic 2026): cambia el dibujo por Lumi 2D (lumi/viva/, copia de overlays/avatar2d hecha por studio/lumi_pagina.py). Carga cuando
+   falta poco para verla, se pausa al salir de la pantalla, y no sale con «menos movimiento», ahorro de datos o sin WebGL2. ── */
+(() => {
+  const L = document.querySelectorAll('[data-lumi-viva]'); if (!L.length || !('IntersectionObserver' in window)) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData)) return;
+  try { if (!document.createElement('canvas').getContext('webgl2')) return; } catch (e) { return; }
+  L.forEach(c => {
+    let f = null;
+    new IntersectionObserver(es => { const ve = es[es.length - 1].isIntersecting;
+      if (ve && !f) { f = document.createElement('iframe'); f.src = c.dataset.lumiViva; f.title = 'Lumi: tócala'; f.setAttribute('scrolling', 'no'); c.append(f);
+        let n = 0; const t = setInterval(() => { const w = f.contentWindow; if (w && w.lista) { clearInterval(t); c.classList.add('lista'); window.lumiViva = w; setTimeout(() => w.gesto('saluda'), 500); } else if (++n > 150) { clearInterval(t); f.remove(); } }, 100); }
+      if (f && f.contentWindow) f.contentWindow.pausa = !ve; }, { rootMargin: '200px' }).observe(c);
+  });
+})();
