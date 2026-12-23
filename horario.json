@@ -6,16 +6,9 @@
  },
  "semana": [
   {
-   "dia": "MAR",
-   "fecha": "22/12",
-   "hoy": true,
-   "tipo": "descanso",
-   "texto": "Descanso"
-  },
-  {
    "dia": "MIÉ",
    "fecha": "23/12",
-   "hoy": false,
+   "hoy": true,
    "tipo": "amigo",
    "texto": "Game Effect",
    "nota": "Parasite Eve · 5:00 PM (7:00 PM CDMX)",
@@ -69,6 +62,17 @@
    "texto": "Floppy MX",
    "nota": "Canal amigo",
    "enlace": "https://www.youtube.com/@Floppy_geek"
+  },
+  {
+   "dia": "MAR",
+   "fecha": "29/12",
+   "hoy": false,
+   "tipo": "directo",
+   "texto": "Directo",
+   "hora": "18:00",
+   "hora_txt": "6:00 PM",
+   "cambiada": false,
+   "juego": "Dragon Quest VIII"
   }
  ],
  "proximo": {
