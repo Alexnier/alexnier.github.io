@@ -15,12 +15,16 @@
         ronda, mínimo MEMO.SEG_MIN); si se acaba el tiempo, pierdes. Pareja = MEMO.PAREJA × ronda; ronda limpia = MEMO.BONO × los
         segundos que sobraron.
       · paquete, popups y defensa: playroom/flash.js (12 dic 2026; ver su encabezado), se suman aquí desde window.PR_EXTRA.
+      · torre, firewall y gusano: playroom/arcade.js (23 dic 2026; ver su encabezado), también desde window.PR_EXTRA.
+      · Sonidos, fondos dibujados y «+puntos» para todos: playroom/fx.js (23 dic 2026).
       · ritmo «Ritmo de la radio»: playroom/ritmo.js (21 dic 2026; ver su encabezado), también desde window.PR_EXTRA.
    3. PREMIO: al terminar manda {token | nombre, juego, puntos, segundos} a API/juego; el bot decide cuántas monedas (puntos ÷ 25,
       tope diario de 300 vinculado o 40 solo con nombre, sumando los juegos: integrations/canal_fans.py → JUEGOS, JUEGO_TOPE,
       JUEGO_TOPE_VINCULADO; si cambias puntos aquí, cambia allá
       "max", "pps" y "seg", o rechazará las partidas).
    4. RÉCORDS DE LA SEMANA (#pr-records): API/records (lunes a domingo, hora del Pacífico; los 5 mejores por juego).
+   4b. MEDALLAS, MISIÓN DEL DÍA y CAMPEONES (23 dic 2026, Alex: «con mejores recompensas»; solo con la cuenta vinculada): los puntos de
+      cada medalla, cuánto pagan y la misión los manda el bot (API/records y API/logros); aquí solo se pintan (#pr-premios y tarjetas).
    5. MÉTRICAS: eventos «playroom» (entrar) y «juego» (partida) en API/stat (solo se cuentan por día).
    Opciones (aquí): API, RAMPA, VIDAS, ICONOS, PIN, MEMO. Quién manda en las monedas y récords: el bot. */
 (() => {
@@ -29,7 +33,8 @@
   const $ = id => document.getElementById(id);
   const e = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const NOMBRES = { paquete: 'Paquete de datos', popups: 'Revienta los pop-ups', defensa: 'Defiende el cuarto',
-    cartuchos: 'Lluvia de cartuchos', memorama: 'Memorama del 98', pinball: 'Pinball del cuarto', ritmo: 'Ritmo de la radio' };
+    cartuchos: 'Lluvia de cartuchos', memorama: 'Memorama del 98', pinball: 'Pinball del cuarto', ritmo: 'Ritmo de la radio',
+    torre: 'Torre de teles', firewall: 'Rompe el firewall', gusano: 'Gusano de la red' };
   const PIN = { BOLAS: 3, LUMI: 1000, DISQUETE: 200 };   // pinball: bolas, bono L·U·M·I y disquete (el bot: JUEGOS["pinball"])
   let mio = localStorage.getItem('alexnier-fan') || '', fans = null, jugando = null, actual = '';
   const post = (ruta, datos) => fetch(API + ruta, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) })
@@ -58,9 +63,22 @@
   if (mio) ligar(mio); else cargarFans();
 
   /* ── 4. récords ── */
+  const MED = ['🥉', '🥈', '🥇'], NMED = ['bronce', 'plata', 'oro'];
+  async function logros(r) {
+    const tok = window.Vincular ? Vincular.token() : ''; let yo = { medallas: {}, mision: [] };
+    if (tok) try { yo = await (await fetch(API + '/logros?token=' + encodeURIComponent(tok), { cache: 'no-store' })).json(); } catch (_) {}
+    if (!r.medallas) return;
+    document.querySelectorAll('[data-med]').forEach(el => { const m = r.medallas[el.dataset.med] || [], n = (yo.medallas || {})[el.dataset.med] || 0;
+      el.innerHTML = m.map((x, i) => `<span class="${i < n ? 'si' : ''}" title="${NMED[i]}: ${x.toLocaleString('es-MX')} puntos">${MED[i]}</span>`).join('') + (n < 3 && m[n] ? `<small>${NMED[n]}: ${m[n].toLocaleString('es-MX')}</small>` : '<small>¡completo!</small>'); });
+    const h = (yo.mision || []).length, t = r.mision.juegos, tot = Object.values(yo.medallas || {}).reduce((a, b) => a + b, 0), mm = r.medalla_monedas;
+    $('pr-premios').innerHTML = `<div class="papel ficha"><h3>Misión de hoy</h3><p>Juega <b>${t} juegos distintos</b> y gana <b>+${r.mision.monedas} monedas</b>.</p><div class="pr-pasos">${Array.from({ length: t }, (_, i) => `<i class="${i < h ? 'si' : ''}">${i < h ? '✓' : i + 1}</i>`).join('')}</div></div>
+      <div class="papel ficha"><h3>Medallas</h3><p>Bronce <b>+${mm[0]}</b>, plata <b>+${mm[1]}</b> y oro <b>+${mm[2]}</b> monedas en cada juego. Llevas <b>${tot} de ${Object.keys(NOMBRES).length * 3}</b>.</p></div>
+      <div class="papel ficha"><h3>Campeón de la semana</h3><p>El lunes, el #1 de cada juego se lleva un <b>sobre de cartas gratis</b> (con medalla de bronce o más).</p>${(r.campeones || []).length ? `<p>La semana pasada: ${r.campeones.map(x => `<b>${e(x.nombre)}</b> en ${e(NOMBRES[x.juego] || x.juego)}`).join(', ')}.</p>` : ''}</div>
+      ${tok ? '' : '<p class="pr-sub">Los premios extra son con la cuenta vinculada (arriba, en «Tu cuenta»).</p>'}`;
+  }
   async function records() {
     try {
-      const r = await (await fetch(API + '/records', { cache: 'no-store' })).json();
+      const r = await (await fetch(API + '/records', { cache: 'no-store' })).json(); logros(r);
       $('pr-recs').innerHTML = Object.entries(NOMBRES).map(([k, n]) => {
         const xs = (r.juegos || {})[k] || [];
         return `<div class="papel ficha"><h3>${e(n)}</h3>${xs.length ? '<ol>' + xs.map(x =>
@@ -78,12 +96,16 @@
   records();
 
   /* ── 2. marco de juego ── */
+  const FX = window.PR_FX;
+  const bocina = () => { $('pr-son').textContent = FX.mudo ? '🔇' : '🔊'; $('pr-son').setAttribute('aria-label', FX.mudo ? 'Prender los sonidos' : 'Apagar los sonidos'); }; bocina();
+  $('pr-son').onclick = () => { FX.mudo = !FX.mudo; bocina(); FX.sonar('oro'); };
   function abrir(juego) {
     cerrar(); actual = juego;
-    $('pr-tele').hidden = false; $('pr-fin').hidden = true; $('pr-titulo').textContent = NOMBRES[juego];
+    $('pr-tele').hidden = false; $('pr-fin').hidden = true; $('pr-fin').querySelectorAll('.pr-extra').forEach(x => x.remove()); $('pr-titulo').textContent = NOMBRES[juego];
     $('pr-pantalla').innerHTML = ''; $('pr-hud').textContent = '';
     $('pr-tele').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    jugando = JUEGOS[juego]($('pr-pantalla'), t => { $('pr-hud').textContent = t; }, fin);
+    const mira = FX.mirar($('pr-pantalla'), juego);   // 23 dic 2026: «+puntos», sacudida y sonidos para todos
+    jugando = JUEGOS[juego]($('pr-pantalla'), t => { $('pr-hud').textContent = t; mira(t); }, fin);
     post('/stat', { evento: 'juego' }).catch(() => {});
   }
   function cerrar() { if (jugando) { jugando(); jugando = null; } }
@@ -99,6 +121,10 @@
       p.textContent = r.monedas ? `+${r.monedas} monedas para el directo (llevas ${r.hoy} de ${r.tope} hoy). Tu récord de la semana: ${r.record}.`
         : r.hoy >= r.tope ? `Ya ganaste las ${r.tope} monedas de hoy. Tu récord de la semana: ${r.record}. Mañana hay más.`
         : `Necesitas más puntos para ganar monedas. Tu récord de la semana: ${r.record}.`;
+      if ((r.medallas || []).length || r.mision) {
+        FX.sonar('medalla');
+        p.insertAdjacentHTML('afterend', `<p class="pr-extra">${r.medallas.map(i => `${MED[i - 1]} ¡Medalla de ${NMED[i - 1]}!`).join(' ')}${r.mision ? ' ✓ ¡Misión de hoy completa!' : ''}<b>+${r.extra} monedas</b></p>`);
+      }
       records();
     } catch (err) { p.textContent = err.message; }
   }
@@ -137,7 +163,7 @@
         for (const s of [-1, 1]) for (let i = 0; i < 3; i++) g.fillRect(c.x + s * (12 + p), c.y - 6 + i * 6, s * 5, 2);
       }
       function dibujar() {
-        g.fillStyle = C.noche; g.fillRect(0, 0, W, H);
+        PR_FX.fondo(g, 'cartuchos', W, H, .5);
         g.fillStyle = 'rgba(155,77,224,.12)'; for (let y = 40; y < H; y += 60) g.fillRect(0, y, W, 4);
         g.font = '900 64px "Zen Kaku Gothic New",sans-serif'; g.fillStyle = 'rgba(196,107,255,.08)'; g.fillText('カセット', 24, 260);
         for (const c of cosas) c.tipo === 'bicho' ? bicho(c) : cartucho(c);
@@ -290,7 +316,7 @@
         }
       }
       function dibujar() {
-        g.fillStyle = C.noche; g.fillRect(0, 0, W, H);
+        PR_FX.fondo(g, 'pinball', W, H, .55);
         g.font = '900 56px "Zen Kaku Gothic New",sans-serif'; g.fillStyle = 'rgba(196,107,255,.08)'; g.fillText('ピンボール', 30, 330);
         // carril del lanzador y resorte
         g.fillStyle = '#1a0d2e'; g.fillRect(324, 160, 24, 318);

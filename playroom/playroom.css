@@ -60,7 +60,7 @@
 .pr-nuevo{position:absolute;left:10px;top:10px;z-index:2;font:400 .95rem var(--f-titulo)!important;text-transform:uppercase;color:#fff!important;background:var(--rec);
  border:3px solid var(--tinta);padding:1px 8px;transform:rotate(-5deg);box-shadow:3px 3px 0 var(--tinta)}
 .pr-mejor{font:700 .78rem var(--f-dato);font-style:normal;color:var(--tinta);background:var(--lav-clara);border:2px solid var(--tinta);border-radius:6px;padding:2px 8px;width:fit-content}
-/* portadas: dibujos propios en CSS */
+/* portadas viejas en CSS (sin uso desde el 23 dic 2026: ahora son dibujos en playroom/img/portada-<juego>.webp) */
 .pr-p-paquete{background:linear-gradient(180deg,var(--marca) 0 22%,transparent 22% 78%,var(--marca) 78%),linear-gradient(180deg,#2E1650,var(--noche))}
 .pr-p-paquete::before{content:'✉';position:absolute;left:30%;top:36%;font-size:2.6rem;color:var(--papel);text-shadow:3px 3px 0 var(--tinta);animation:pr-paq 1.6s ease-in-out infinite}
 @keyframes pr-paq{50%{transform:translate(18px,-12px) rotate(-12deg)}}
@@ -123,3 +123,19 @@
 .pr-p-ritmo::before{content:'';position:absolute;left:25%;top:18%;width:14%;height:14px;background:var(--marca);border:3px solid var(--tinta);box-shadow:3px 3px 0 var(--tinta),
  76px 34px 0 var(--rec),150px 8px 0 var(--lavanda),112px 62px 0 #5BD1C9;animation:pr-cae 1.4s linear infinite}
 .pr-p-ritmo::after{background:linear-gradient(180deg,transparent 0 76%,rgba(231,194,255,.8) 76% 78%,transparent 78%),repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
+/* 23 dic 2026 · portadas dibujadas, medallas, premios y efectos (fx.js) */
+.pr-carta .pr-portada{height:auto;aspect-ratio:9/5;background-size:cover;background-position:center;transition:transform .35s,filter .2s;transform-origin:50% 100%}
+.pr-carta:hover .pr-portada,.pr-carta:focus-visible .pr-portada{transform:scale(1.06)}
+.pr-carta .pr-portada::before{content:none}.pr-carta .pr-portada::after{background:linear-gradient(180deg,transparent 55%,rgba(13,7,22,.65)),repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
+.pr-carta{transition:transform .15s,box-shadow .15s}.pr-carta .pr-num{top:10px;right:14px}
+.pr-carta .pr-meds{display:flex;align-items:center;gap:4px;min-height:1.6em}.pr-meds span{font-size:1.25rem;filter:grayscale(1) opacity(.35)}.pr-meds span.si{filter:none}
+.pr-meds small{font:700 .74rem var(--f-dato);color:var(--morado);margin-left:4px}
+.pr-premios{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:34px 0 0}.pr-premios:empty{display:none}.pr-premios .ficha{margin:0}.pr-premios p{margin:6px 0 0}.pr-premios .pr-sub{grid-column:1/-1}
+.pr-pasos{display:flex;gap:8px;margin-top:10px}.pr-pasos i{width:38px;height:38px;display:grid;place-items:center;border:3px solid var(--tinta);border-radius:50%;font:400 1.15rem var(--f-titulo);background:#fff;color:var(--tinta)}.pr-pasos i.si{background:var(--marca);color:#fff}
+.pr-barra #pr-son{margin-left:auto}.pr-barra #pr-salir{margin-left:0}
+.pr-mas{position:absolute;top:16%;z-index:2;pointer-events:none;font:400 1.5rem var(--f-titulo);font-style:normal;color:#fff;text-shadow:3px 3px 0 var(--tinta);animation:pr-mas .8s ease-out forwards}.pr-mas.oro{color:#FFD27A;font-size:2.1rem}
+@keyframes pr-mas{0%{opacity:0;transform:translateY(16px) scale(.7)}20%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:translateY(-46px)}}
+.pr-tiembla{animation:pr-tiembla .35s}@keyframes pr-tiembla{20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,3px)}80%{transform:translate(3px,-2px)}}
+.pr-extra{background:var(--tinta);color:#fff!important;border-radius:8px;padding:8px 10px;font:700 .9rem var(--f-dato)}.pr-extra b{display:block;font:400 1.5rem var(--f-titulo);color:#FFD27A}
+@media (max-width:860px){.pr-premios{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pr-mas,.pr-tiembla{animation:none}.pr-mas{display:none}}

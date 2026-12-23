@@ -60,7 +60,7 @@
         return { x, a: centro - hueco / 2, b: centro + hueco / 2 };
       }
       function dibujar() {
-        g.fillStyle = C.noche; g.fillRect(0, 0, W, H);
+        PR_FX.fondo(g, 'paquete', W, H, .45);
         g.font = '900 70px "Zen Kaku Gothic New",sans-serif'; g.fillStyle = 'rgba(196,107,255,.07)'; g.textAlign = 'left'; g.fillText('でんわせん', 10 - (dist * .2 % 400), 270);
         g.fillStyle = 'rgba(155,77,224,.14)'; for (let k = 0; k < 8; k++) g.fillRect((k * 60 - dist * .5) % 480 - 60 + 60, 0, 2, H);
         // paredes del cable (arriba y abajo)
@@ -169,7 +169,7 @@
       }
       function dibujar() {
         g.save(); if (sacude > 0) g.translate((Math.random() - .5) * 8, (Math.random() - .5) * 8);
-        g.fillStyle = '#2E1650'; g.fillRect(0, 0, W, H);
+        PR_FX.fondo(g, 'popups', W, H, .3);
         g.fillStyle = 'rgba(196,107,255,.08)'; for (let y = 0; y < H; y += 24) for (let x = (y / 24 % 2) * 12; x < W; x += 24) g.fillRect(x, y, 3, 3);
         g.font = '900 64px "Zen Kaku Gothic New",sans-serif'; g.fillStyle = 'rgba(231,194,255,.08)'; g.textAlign = 'center'; g.fillText('ポップアップ', W / 2, 250);
         for (const v of vs) ventana(v);
@@ -249,7 +249,7 @@
       }
       function dibujar() {
         g.save(); if (golpe > 0) g.translate((Math.random() - .5) * 6, 0);
-        g.fillStyle = C.noche; g.fillRect(0, 0, W, H);
+        PR_FX.fondo(g, 'defensa', W, H, .5);
         g.fillStyle = '#1C0F33'; g.fillRect(0, 0, W, 300);
         g.font = '900 60px "Zen Kaku Gothic New",sans-serif'; g.fillStyle = 'rgba(196,107,255,.08)'; g.textAlign = 'center'; g.fillText('へやをまもれ', W / 2 + 20, 200);
         g.fillStyle = 'rgba(155,77,224,.15)'; for (let x = 0; x < W; x += 30) g.fillRect(x, PISO, 2, H - PISO);
