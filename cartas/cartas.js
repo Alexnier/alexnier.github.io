@@ -16,6 +16,8 @@
    5b. SOBRE DE SUSCRIPTOR (12 dic 2026, #suscriptor): «Ya me suscribí: dame mi sobre» → API/cartas/suscriptor {token}. El bot
       revisa en YouTube que su canal (el del comentario con que se vinculó) esté suscrito a Alexnier y suma 1 a «gratis» una vez.
       Mensajes por «motivo» en SUB_MSG (privado, no_suscrito, sin_canal, espera, error, ya). Con «sub» = true el botón se oculta.
+   5c. REGALO DE TEMPORADA (23 dic 2026, #ct-regalo): API/cartas/regalo → {regalo: {nombre, sobres, hasta} | null}. Con la cuenta vinculada el
+      bot los suma solo al entrar (una vez); estado.regalo.nuevo = los que acaba de recibir. Manda cartas_fans.REGALO.
    4b. ESPECIALES (18 dic 2026): las cartas que no son de la serie (cartas/especiales.json, las copia studio/cartas_web.py; hoy el
       premio del ranking de duelos del mes, cartas/duelo.html) salen al principio del álbum si las tienes (API/cartas → especiales:
       [{id, mes, p}]), con el mes en que la ganaste. Solo se ven: no se deshacen, fabrican ni cambian.
@@ -53,9 +55,18 @@
   /* ── 2. colección ── */
   async function cargarYo() {
     const tok = Vincular.token();
-    if (!tok) { yo = null; pintarTodo(); return; }
+    if (!tok) { yo = null; dado = 0; pintarTodo(); regalo(); return; }
     try { yo = await pedir('/cartas?token=' + encodeURIComponent(tok)); } catch (err) { yo = null; $('ct-msg').textContent = err.message; }
-    pintarTodo();
+    pintarTodo(); regalo();
+  }
+  let dado = 0;
+  async function regalo() {
+    if (yo && yo.regalo && yo.regalo.nuevo) dado = yo.regalo.nuevo;
+    let r; try { r = (await pedir('/cartas/regalo')).regalo; } catch (_) { return; }
+    const c = $('ct-regalo'); c.hidden = !r; if (!r) return;
+    const [, m, d] = r.hasta.split('-');
+    c.innerHTML = `<div class="papel ficha"><h3>🎁 ${e(r.nombre)}: ${r.sobres} sobres gratis</h3><p>${dado ? `<b>¡Ya son tuyos!</b> Te acabamos de dar ${dado} sobres. Ábrelos aquí abajo.`
+      : yo ? 'Ya recibiste los tuyos. ¡Felices fiestas de parte de Alex y Lumi!' : `Vincula tu cuenta arriba y te llegan solos. Tienes hasta el ${+d} de ${MESES[+m - 1]}.`}</p></div>`;
   }
   function pintarTodo() {
     const tengo = yo ? Object.values(yo.c).filter(n => n > 0).length : 0;
@@ -70,7 +81,7 @@
     $('ct-sub').hidden = !!(yo && yo.sub); $('ct-sub').disabled = !yo;
     if (yo && yo.sub && !$('ct-sub-msg').textContent) $('ct-sub-msg').textContent = SUB_MSG.ya;
     $('ct-msg').textContent = !yo ? 'Vincula tu cuenta arriba para abrir sobres.'
-      : gratis ? '¡Tienes un sobre de regalo! No te cuesta monedas.'
+      : gratis ? `¡Tienes ${gratis === 1 ? 'un sobre' : gratis + ' sobres'} de regalo! No te ${gratis === 1 ? 'cuesta' : 'cuestan'} monedas.`
       : yo.monedas < yo.precio ? `Te faltan ${num(yo.precio - yo.monedas)} monedas para el siguiente sobre.` : `Llevas ${yo.sobres} ${yo.sobres === 1 ? 'sobre abierto' : 'sobres abiertos'}.`;
     if (yo) $('ct-tabla').innerHTML = Object.keys(RAREZA).map(r => `<tr><td>${RAREZA[r]}</td><td>+${yo.chispas_da[r]}</td><td>${yo.chispas_cuesta[r]}</td></tr>`).join('');
     album();
@@ -200,6 +211,6 @@
     try { await cargarCatalogo(); } catch (_) { $('ct-grid').innerHTML = '<p>Las cartas no cargaron. Intenta otra vez.</p>'; return; }
     album();
     Vincular.cambio(cargarYo);
-    if (Vincular.nombre()) cargarYo();
+    if (Vincular.nombre()) cargarYo(); else regalo();
   })();
 })();

@@ -15,7 +15,7 @@
      de la época»). Minijuegos ORIGINALES con el diseño del canal (Canal 404). Se juega con el nombre del chat (localStorage
      «alexnier-fan», el mismo de la Habitación 404 y «Busca tus datos») y cada partida da monedas de verdad del directo, con tope
      diario (lo decide el bot: integrations/canal_fans.py → JUEGOS y JUEGO_TOPE). 12 dic 2026: «Tu cuenta» arriba vincula el
-     navegador con YouTube/Twitch (vincular.js; tope de 300 monedas vinculado, 40 solo con el nombre). Récords de la semana abajo. Lógica y opciones:
+     navegador con YouTube/Twitch (vincular.js; tope de 300 monedas vinculado, 40 solo con el nombre). Récords del mes abajo (por mes desde el 23 dic 2026). Lógica y opciones:
      playroom/playroom.js (ver su encabezado); 12 dic 2026: tres juegos «de la época Flash» en playroom/flash.js y todos sin
      límite de tiempo (hasta que pierdes). Portada con Lumi, marquesina con el líder de cada juego y «Récord» en cada tarjeta
      (los llena records() de playroom.js). Estilo propio: playroom/playroom.css. 21 dic 2026: 7.º juego «Ritmo de la radio»
@@ -28,10 +28,10 @@
 </header>
 <div class="portada-sec pr-hero"><div class="pr-hero-t"><span class="cinta osc"><i class="punto"></i>Cuarto de juegos</span>
  <h1 class="titulo"><span data-t="LUMI'S">LUMI'S</span><span class="l2" data-t="PLAYROOM">PLAYROOM</span></h1>
- <p>Los minijuegos que Lumi tenía en su compu del 98. Ninguno se acaba por tiempo: juegas hasta perder, peleas el récord de la semana y ganas monedas de verdad para canjear en el directo.</p>
+ <p>Los minijuegos que Lumi tenía en su compu del 98. Ninguno se acaba por tiempo: juegas hasta perder, peleas el récord del mes y ganas monedas de verdad para canjear en el directo.</p>
  <div class="pr-chips"><span>10 juegos</span><span>Sin límite de tiempo</span><span>Medallas y sobres gratis</span></div></div>
  <img class="pr-hero-lumi" src="img/chibi-gameboy-2.webp" alt="Lumi jugando con su Game Boy" width="300" height="300"></div>
-<div class="pr-marquesina" aria-label="Récords de la semana"><div class="pr-marq-in" id="pr-marq"><span>★ RÉCORDS DE LA SEMANA ★ ¿Quién le gana a Lumi? ★</span></div></div>
+<div class="pr-marquesina" aria-label="Récords del mes"><div class="pr-marq-in" id="pr-marq"><span>★ RÉCORDS DEL MES ★ ¿Quién le gana a Lumi? ★</span></div></div>
 
 <section id="pr-yo">
  <div class="papel ficha pr-yo"><h3>Tu cuenta</h3>
@@ -42,7 +42,7 @@
   <p id="pr-yo-r"></p></div>
 </section>
 
-<!-- 23 dic 2026: misión del día, medallas y campeón de la semana (los llena playroom.js, parte 4b; manda el bot) -->
+<!-- 23 dic 2026: misión del día, medallas y campeón del mes (los llena playroom.js, parte 4b; manda el bot) -->
 <div class="pr-premios" id="pr-premios"></div>
 
 <section id="pr-juegos">
@@ -78,12 +78,12 @@
 </section>
 
 <section id="pr-records">
- <h2><span class="cinta osc">Récords de la semana <small>ランキング</small></span></h2>
- <p class="pr-sub" id="pr-rec-n">Se reinician cada lunes. Lumi los anuncia en el directo.</p>
+ <h2><span class="cinta osc">Récords del mes <small>ランキング</small></span></h2>
+ <p class="pr-sub" id="pr-rec-n">Se reinician el día 1. Lumi los anuncia en el directo.</p>
  <div class="pr-recs" id="pr-recs"></div>
 </section>
 
 <footer><span>© 2026 ALEXNIER · Retro &amp; Modern Gaming</span><span><button class="instalar" type="button" hidden>⬇ Instalar la app</button><a href="patrocinios.html">Patrocinios</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="https://linktr.ee/Alexnier">Contacto</a></span></footer>
 </div>
-<script src="playroom/fx.js?v=1"></script><script src="playroom/flash.js?v=4"></script><script src="playroom/arcade.js?v=1"></script><script src="playroom/ritmo.js?v=5"></script><script src="playroom/playroom.js?v=6"></script>
+<script src="playroom/fx.js?v=1"></script><script src="playroom/flash.js?v=4"></script><script src="playroom/arcade.js?v=1"></script><script src="playroom/ritmo.js?v=6"></script><script src="playroom/playroom.js?v=7"></script>
 </body></html>

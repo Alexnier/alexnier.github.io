@@ -22,7 +22,7 @@
       tope diario de 300 vinculado o 40 solo con nombre, sumando los juegos: integrations/canal_fans.py → JUEGOS, JUEGO_TOPE,
       JUEGO_TOPE_VINCULADO; si cambias puntos aquí, cambia allá
       "max", "pps" y "seg", o rechazará las partidas).
-   4. RÉCORDS DE LA SEMANA (#pr-records): API/records (lunes a domingo, hora del Pacífico; los 5 mejores por juego).
+   4. RÉCORDS DEL MES (#pr-records; 23 dic 2026, lo pidieron los fans): API/records (del día 1 al último, hora del Pacífico; los 5 mejores por juego).
    4b. MEDALLAS, MISIÓN DEL DÍA y CAMPEONES (23 dic 2026, Alex: «con mejores recompensas»; solo con la cuenta vinculada): los puntos de
       cada medalla, cuánto pagan y la misión los manda el bot (API/records y API/logros); aquí solo se pintan (#pr-premios y tarjetas).
    5. MÉTRICAS: eventos «playroom» (entrar) y «juego» (partida) en API/stat (solo se cuentan por día).
@@ -71,9 +71,9 @@
     document.querySelectorAll('[data-med]').forEach(el => { const m = r.medallas[el.dataset.med] || [], n = (yo.medallas || {})[el.dataset.med] || 0;
       el.innerHTML = m.map((x, i) => `<span class="${i < n ? 'si' : ''}" title="${NMED[i]}: ${x.toLocaleString('es-MX')} puntos">${MED[i]}</span>`).join('') + (n < 3 && m[n] ? `<small>${NMED[n]}: ${m[n].toLocaleString('es-MX')}</small>` : '<small>¡completo!</small>'); });
     const h = (yo.mision || []).length, t = r.mision.juegos, tot = Object.values(yo.medallas || {}).reduce((a, b) => a + b, 0), mm = r.medalla_monedas;
-    $('pr-premios').innerHTML = `<div class="papel ficha"><h3>Misión de hoy</h3><p>Juega <b>${t} juegos distintos</b> y gana <b>+${r.mision.monedas} monedas</b>.</p><div class="pr-pasos">${Array.from({ length: t }, (_, i) => `<i class="${i < h ? 'si' : ''}">${i < h ? '✓' : i + 1}</i>`).join('')}</div></div>
+    $('pr-premios').innerHTML = `<div class="papel ficha"><h3>Misión de hoy</h3><p>Juega <b>${t} juegos distintos</b> y gana <b>${r.mision.sobres ? "un sobre de cartas gratis" : ""}${r.mision.sobres ? " y " : ""}+${r.mision.monedas} monedas</b>. Cada día hay otra.</p><div class="pr-pasos">${Array.from({ length: t }, (_, i) => `<i class="${i < h ? 'si' : ''}">${i < h ? '✓' : i + 1}</i>`).join('')}</div></div>
       <div class="papel ficha"><h3>Medallas</h3><p>Bronce <b>+${mm[0]}</b>, plata <b>+${mm[1]}</b> y oro <b>+${mm[2]}</b> monedas en cada juego. Llevas <b>${tot} de ${Object.keys(NOMBRES).length * 3}</b>.</p></div>
-      <div class="papel ficha"><h3>Campeón de la semana</h3><p>El lunes, el #1 de cada juego se lleva un <b>sobre de cartas gratis</b> (con medalla de bronce o más).</p>${(r.campeones || []).length ? `<p>La semana pasada: ${r.campeones.map(x => `<b>${e(x.nombre)}</b> en ${e(NOMBRES[x.juego] || x.juego)}`).join(', ')}.</p>` : ''}</div>
+      <div class="papel ficha"><h3>Campeón del mes</h3><p>El día 1, el #1 de cada juego se lleva <b>${r.campeon_sobres || 5} sobres de cartas gratis</b> (con medalla de bronce o más).</p>${(r.campeones || []).length ? `<p>El mes pasado: ${r.campeones.map(x => `<b>${e(x.nombre)}</b> en ${e(NOMBRES[x.juego] || x.juego)}`).join(', ')}.</p>` : ''}</div>
       ${tok ? '' : '<p class="pr-sub">Los premios extra son con la cuenta vinculada (arriba, en «Tu cuenta»).</p>'}`;
   }
   async function records() {
@@ -83,14 +83,14 @@
         const xs = (r.juegos || {})[k] || [];
         return `<div class="papel ficha"><h3>${e(n)}</h3>${xs.length ? '<ol>' + xs.map(x =>
           `<li class="${x.nombre.toLowerCase() === (window.Vincular && Vincular.nombre() || mio).toLowerCase() ? 'yo' : ''}">${e(x.nombre)}<span>${x.pts.toLocaleString('es-MX')}</span></li>`).join('') + '</ol>'
-          : '<p>Nadie ha jugado esta semana. El primer récord es tuyo.</p>'}</div>`;
+          : '<p>Nadie ha jugado este mes. El primer récord es tuyo.</p>'}</div>`;
       }).join('');
       // 12 dic 2026: marquesina con el líder de cada juego y el récord en cada tarjeta
       const lideres = Object.entries(NOMBRES).map(([k, n]) => { const x = ((r.juegos || {})[k] || [])[0]; return x ? `★ ${n}: ${x.nombre} · ${x.pts.toLocaleString('es-MX')}` : `★ ${n}: ¡nadie todavía!`; });
       $('pr-marq').innerHTML = [0, 1].map(() => `<span>${e(lideres.join('   '))}   </span>`).join('');
       document.querySelectorAll('[data-rec]').forEach(el => { const x = ((r.juegos || {})[el.dataset.rec] || [])[0];
         el.textContent = x ? `Récord: ${x.nombre} · ${x.pts.toLocaleString('es-MX')}` : 'Récord: ¡el primero es tuyo!'; });
-      $('pr-rec-n').textContent = `Se reinician cada lunes · máximo ${r.tope_vinculado || 300} monedas al día con tu cuenta vinculada (${r.tope || 40} solo con el nombre) · Lumi los anuncia en el directo.`;
+      $('pr-rec-n').textContent = `Récords de ${r.mes_nombre || "este mes"} · se reinician el día 1 · máximo ${r.tope_vinculado || 300} monedas al día con tu cuenta vinculada (${r.tope || 40} solo con el nombre) · Lumi los anuncia en el directo.`;
     } catch (_) { $('pr-recs').innerHTML = '<p>Los récords no cargaron. Lumi debe estar dormida; intenta más tarde.</p>'; }
   }
   records();
@@ -118,12 +118,12 @@
     p.textContent = 'Guardando…';
     try {
       const r = await post('/juego', { ...(tok ? { token: tok } : { nombre: mio }), juego: actual, puntos, segundos: Math.round(segundos * 10) / 10 });
-      p.textContent = r.monedas ? `+${r.monedas} monedas para el directo (llevas ${r.hoy} de ${r.tope} hoy). Tu récord de la semana: ${r.record}.`
-        : r.hoy >= r.tope ? `Ya ganaste las ${r.tope} monedas de hoy. Tu récord de la semana: ${r.record}. Mañana hay más.`
-        : `Necesitas más puntos para ganar monedas. Tu récord de la semana: ${r.record}.`;
+      p.textContent = r.monedas ? `+${r.monedas} monedas para el directo (llevas ${r.hoy} de ${r.tope} hoy). Tu récord del mes: ${r.record}.`
+        : r.hoy >= r.tope ? `Ya ganaste las ${r.tope} monedas de hoy. Tu récord del mes: ${r.record}. Mañana hay más.`
+        : `Necesitas más puntos para ganar monedas. Tu récord del mes: ${r.record}.`;
       if ((r.medallas || []).length || r.mision) {
         FX.sonar('medalla');
-        p.insertAdjacentHTML('afterend', `<p class="pr-extra">${r.medallas.map(i => `${MED[i - 1]} ¡Medalla de ${NMED[i - 1]}!`).join(' ')}${r.mision ? ' ✓ ¡Misión de hoy completa!' : ''}<b>+${r.extra} monedas</b></p>`);
+        p.insertAdjacentHTML('afterend', `<p class="pr-extra">${r.medallas.map(i => `${MED[i - 1]} ¡Medalla de ${NMED[i - 1]}!`).join(' ')}${r.mision ? ' ✓ ¡Misión de hoy completa!' : ''}<b>+${r.extra} monedas</b>${r.mision_sobres ? ' <a class="boton chico" href="cartas/#ct-sobres">🎁 +1 sobre gratis: ábrelo</a>' : ''}</p>`);
       }
       records();
     } catch (err) { p.textContent = err.message; }

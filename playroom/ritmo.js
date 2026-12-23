@@ -6,7 +6,7 @@
    Cómo se juega:
    · Primero el MENÚ dentro de la tele: eliges nivel (Fácil / Normal / Difícil, se recuerda en localStorage «ritmo-nivel») y
      canción. Cada canción enseña su género, año, BPM, cuántas notas tiene en ese nivel y TU mejor puntaje en este aparato
-     (localStorage «ritmo-mejor-<n>-<nivel>»; los récords de la semana de todos siguen saliendo abajo, por juego).
+     (localStorage «ritmo-mejor-<n>-<nivel>»; los récords del mes de todos siguen saliendo abajo, por juego).
    · Los casetes caen por 4 carriles. Teclas: las que elijas en «Tus teclas» (por defecto D F J K); en el celular, toca el carril
      (la pantalla se parte en 4). Puedes tocar varios a la vez (acordes en Difícil).
    · TUS TECLAS (21 dic 2026; Alex: «una sección para poder cambiar de teclas, o varias combinaciones»), en el menú:
