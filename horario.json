@@ -18,12 +18,10 @@
    "dia": "JUE",
    "fecha": "24/12",
    "hoy": false,
-   "tipo": "directo",
-   "texto": "Directo",
-   "hora": "18:00",
-   "hora_txt": "6:00 PM",
-   "cambiada": false,
-   "juego": "Dragon Quest VIII"
+   "tipo": "amigo",
+   "texto": "Game Effect",
+   "nota": "Colaboración",
+   "enlace": "https://www.youtube.com/@GameEffectMX"
   },
   {
    "dia": "VIE",
@@ -76,9 +74,9 @@
   }
  ],
  "proximo": {
-  "fecha": "2026-12-24",
+  "fecha": "2026-12-25",
   "hora_txt": "6:00 PM",
   "juego": "Dragon Quest VIII",
-  "inicio": "2026-12-24T18:00:00-08:00"
+  "inicio": "2026-12-25T18:00:00-08:00"
  }
 }
