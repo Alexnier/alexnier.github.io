@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Alexnier">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="cartas/cartas.css?v=9"><link rel="stylesheet" href="cartas/tutorial.css?v=2"><link rel="stylesheet" href="cartas/duelo.css?v=3"><script src="comun.js?v=8" defer></script>
+<link rel="stylesheet" href="estilo.css?v=8"><link rel="stylesheet" href="cartas/cartas.css?v=11"><link rel="stylesheet" href="cartas/tutorial.css?v=2"><link rel="stylesheet" href="cartas/duelo.css?v=5"><script src="comun.js?v=8" defer></script>
 <script src="vincular.js?v=2"></script>
 <!-- 12 dic 2026 · DUELO CONTRA LUMI (Alex: «dale»). Se juega en el bot (integrations/cartas_duelo.py, motor = studio/cartas_sim.py):
      la página solo manda qué quieres hacer. Pide la cuenta vinculada y un mazo válido de «Mi mazo». Lógica y opciones:
@@ -50,7 +50,7 @@
  <!-- 18 dic 2026 · RANKING DEL MES (Alex: «el que quede en primer lugar se lleva una carta especial de Lumi»). Lo cuenta el bot
       (integrations/cartas_duelo.py, ranking); se ve también sin cuenta. Lógica: cartas/duelo.js parte 6. -->
  <div class="papel ficha du-prep du-rank" id="du-rank">
-  <img class="du-rank-carta" src="cartas/img/chica/lumi-campeona.webp" alt="Carta especial «Lumi, tu rival del mes»" loading="lazy">
+  <span class="du-rank-carta"><img src="cartas/img/lumi-campeona.webp" alt="Carta especial «Lumi, tu rival del mes»" loading="lazy"></span>
   <div><span class="cinta osc">🏆 Ranking de <span id="du-rank-mes">este mes</span></span>
    <p>El #1 del mes se lleva la carta especial <b>«Lumi, tu rival del mes»</b>: no sale en sobres, no se fabrica ni se cambia. Cada victoria suma: contra Lumi <b id="du-pt-n">1</b> en Normal y <b id="du-pt-d">3</b> en Difícil, contra un fan <b id="du-pt-f">2</b> (hasta <span id="du-pt-tope">2</span> al día contra el mismo fan). Empate: gana quien llegó primero.</p></div>
   <ol class="du-rank-lista" id="du-rank-lista"></ol>
@@ -65,6 +65,7 @@
  <div class="du-cambio" id="du-cambio" hidden><div class="papel ficha"><h3>Tu mano inicial</h3><p id="du-cambio-p"></p>
   <div class="du-mano-ini" id="du-mano-ini"></div>
   <button class="boton" type="button" id="du-quedo">Me quedo con esta</button> <button class="boton chico" type="button" id="du-cambiar">Barajar y robar otra (una vez)</button></div></div>
+ <div class="du-campo">
  <div class="tu-mesa" id="tu-mesa">
   <div class="tu-lado riv"><div class="tu-datos"><span class="tu-quien">Lumi</span><span class="tu-fichas" id="tu-fichas-riv" title="Fichas de Lumi"></span><span class="tu-info" id="tu-info-riv"></span></div>
    <div class="tu-fila"><div class="tu-radio" id="tu-radio-riv"></div><div class="tu-pant" id="tu-pant-riv"></div></div></div>
@@ -73,10 +74,12 @@
    <div class="tu-datos"><span class="tu-quien">Tú</span><span class="tu-fichas" id="tu-fichas-yo" title="Tus fichas"></span><span class="tu-info" id="tu-info-yo"></span></div></div>
   <div class="tu-mano" id="tu-mano" aria-label="Tu mano"></div>
  </div>
- <p class="nota404 du-nota">Tu turno: primero juegas cartas y luego atacas (al atacar ya no puedes jugar más ese turno). Toca una carta para ver qué hace. Abajo de cada carta: <b>poder</b> y <b>guardia</b>. 🛡 = Escudo.</p>
+ <aside class="du-lado" aria-label="Habilidades en la mesa"><div class="du-det" id="du-det" aria-live="polite"></div><h3>Habilidades en la mesa</h3><div id="du-act"></div></aside>
+ </div>
+ <p class="nota404 du-nota">Tu turno: primero juegas cartas y luego atacas (al atacar ya no puedes jugar más ese turno). Toca una carta (o pasa el mouse) para leer su habilidad. Abajo de cada carta: <b>poder</b> y <b>guardia</b>. 🛡 = Escudo.</p>
 </section>
 <footer><span>© 2026 ALEXNIER · Retro &amp; Modern Gaming</span><span><button class="instalar" type="button" hidden>⬇ Instalar la app</button><a href="patrocinios.html">Patrocinios</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a><a href="https://linktr.ee/Alexnier">Contacto</a></span></footer>
 </div>
 <div class="ct-modal" id="tu-ventana" hidden><div class="papel ficha tu-v"><h3 id="tu-v-t"></h3><p id="tu-v-p"></p><div id="tu-v-b"></div></div></div>
-<script src="cartas/duelo.js?v=4"></script>
+<script src="cartas/duelo.js?v=6"></script>
 </body></html>

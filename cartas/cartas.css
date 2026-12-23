@@ -174,10 +174,10 @@
 .rg-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-bottom:10px}
 .rg-dl dt{font:400 1rem var(--f-titulo);text-transform:uppercase;color:var(--marca)}.rg-dl dd{margin:0}
 /* color por tipo (igual que el marco de las cartas, studio/html/carta.html → .t-<tipo>; allá manda) */
-.rg-tipos .t-lumi{border-top:10px solid #E63CC8}.rg-tipos .t-amenaza{border-top:10px solid #C8192F}.rg-tipos .t-aliado{border-top:10px solid #7B3BD0}
+.rg-tipos .t-lumi{border-top:10px solid #8B3BE8}.rg-tipos .t-amenaza{border-top:10px solid #C8192F}.rg-tipos .t-aliado{border-top:10px solid #F2C21A}
 .rg-tipos .t-recuerdo{border-top:10px solid #22A65E}.rg-tipos .t-senal{border-top:10px solid #1E8BE6}
 @media (max-width:900px){.rg{grid-template-columns:1fr}.rg-tipos{grid-template-columns:1fr 1fr}.rg-indice{position:static}}
 .rg-botones{display:flex;flex-wrap:wrap;gap:8px}.rg-botones .boton{margin:0}
 /* 18 dic 2026 · cartas especiales en el álbum (cartas.js 4b) */
 .ct-esp .ct-n{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;font-size:.68rem}
-.ct-esp img{filter:drop-shadow(5px 5px 0 var(--rec))}
+.ct-esp img{filter:drop-shadow(5px 5px 0 var(--tinta)) drop-shadow(0 0 9px #F7C948)}

@@ -17,12 +17,22 @@
       el menú (con o sin cuenta) y al terminar un duelo la ventana dice los puntos que ganaste ("ranking_pts").
    7. RACHA Y TOPES (19 dic 2026): el récord trae premios_n {normal, dificil} y premios_dia por nivel (Normal 6, Difícil 4), racha y
       racha_max; al ganar, el duelo trae "racha" y "bono" (monedas extra en la 3.ª, 5.ª, 10.ª… seguidas; lo decide el bot).
+   8. HABILIDADES A LA VISTA (23 dic 2026, Alex: «que se puedan ver las habilidades en la pantalla»): #du-det (arriba de esa lista) enseña en grande la carta
+      que tocas (o por la que pasas el mouse) con su habilidad y sus palabras clave explicadas (PALABRAS; NOTAS = lo que en la página
+      escoge el juego); #du-act lista las habilidades de lo que está en la mesa, tuyo y del rival; al entrar una carta sale el nombre
+      de su habilidad en grande (animar). Los Recuerdos que no harían nada (D.yo.nada, lo dice el bot) avisan antes de gastarse.
    Opciones (aquí): API, PASO_MS (1000), POLL_MS (3000), MENU_MS (10000), OBJETIVO. */
 (() => {
   const API = 'https://lumichan.tail13f4d9.ts.net/canal/fan', PASO_MS = 1000, POLL_MS = 3000, MENU_MS = 10000;
   // Recuerdos que se le dan a alguien: «yo» = a uno de tus personajes; «rival» = a uno de Lumi (igual que studio/cartas_sim.py _recuerdo)
   const OBJETIVO = { 'control-gris': 'yo', 'gyoza-keiko': 'yo', 'casete-city-pop': 'yo', 'arroz-ciruela': 'yo', 'cafe-en-lata': 'yo',
-    'reloj-seiko': 'yo-nuevo', 'pc-koenji': 'rival', 'mascota-virtual': 'rival', 'vhs-yumi': 'rival' };
+    'cable-enlace': 'yo', 'reloj-seiko': 'yo-nuevo', 'pc-koenji': 'rival', 'mascota-virtual': 'rival', 'vhs-yumi': 'rival' };
+  const TIPOS = { lumi: ['光', 'Lumi', '#8B3BE8'], amenaza: ['影', 'Amenaza', '#C8192F'], aliado: ['友', 'Aliado', '#F2C21A'], recuerdo: ['物', 'Recuerdo', '#22A65E'], senal: ['波', 'Señal', '#1E8BE6'] };
+  const PALABRAS = { 'Turbo': 'puede atacar el mismo turno en que entra.', 'Escudo': 'la primera vez que iba a caer, no cae.', 'Pausa': 'no puede atacar en el siguiente turno de su dueño.',
+    'Combo Lumi': 'si ya jugaste otra Lumi este turno, recibe su bono y puede atacar en seguida.', 'Papelera': 'donde van las cartas usadas y los personajes vencidos.' };
+  const NOTAS = { 'disquete': 'El juego toma el de más energía.', 'memory-card': 'El juego toma el de más energía.', 'lumi-entra-a-la-red': 'El juego toma el de más energía.', 'zip-drive': 'El juego se queda con la que más te conviene.',
+    'navegador-bueno': 'El juego se queda con la que más te conviene.', 'manual-tecnico': 'Se tira la más cara de tu mano.', 'takeshi': 'El juego las ordena por ti.', 'lumi-7am': 'El juego decide por ti.', 'melodia-taxi': 'El juego decide por ti.',
+    'rumi-backup': 'Sale tu personaje de más energía.', 'keiko': 'Protege a Lumis de energía 3 o más.', 'cable-enlace': 'Se mueve a una pantalla vacía frente a otra vacía, si hay.' };
   const $ = id => document.getElementById(id);
   const e = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const espera = ms => new Promise(r => setTimeout(r, ms));
@@ -149,7 +159,7 @@
 
   /* ── 2–4. la mesa ── */
   function abrir(frase) {
-    $('du-menu').hidden = true; $('tu-juego').hidden = false; sel = null; aviso = null; enJuego = true;
+    $('du-menu').hidden = true; $('tu-juego').hidden = false; sel = null; aviso = null; enJuego = true; previa = null; fijo = null;
     $('tu-titulo').textContent = D.tipo === 'pvp' ? `Duelo · contra ${D.rival}` : `Duelo · ${D.nivel === 'dificil' ? 'Difícil' : 'Normal'}`;
     document.querySelector('.tu-lado.riv .tu-quien').textContent = D.tipo === 'pvp' ? D.rival : 'Lumi';
     pintar(D); decir(frase);
@@ -164,6 +174,39 @@
       ${u.escudo ? '<span class="tu-esc" title="Escudo">🛡</span>' : ''}${u.pausa ? '<span class="tu-zz" title="Pausa">zz</span>' : ''}
       ${q === 'yo' && u.nuevo && !u.puede ? '<span class="tu-zz" title="Acaba de entrar">nuevo</span>' : ''}</button>`;
   }
+  /* ── 8. habilidades a la vista ── */
+  const partes = c => { const m = /^([^:]{1,28}): (.+)$/.exec(c.habilidad); return m ? [m[1], m[2]] : ['', c.habilidad]; };
+  const mayus = t => t.charAt(0).toUpperCase() + t.slice(1);
+  function ficha(id, u) {
+    const c = C[id], [n, h] = partes(c), t = TIPOS[c.tipo], pal = Object.keys(PALABRAS).filter(p => c.habilidad.includes(p));
+    return `<img src="cartas/img/${id}.webp" alt=""><div style="--t:${t[2]}"><span class="du-tipo">${t[0]} ${t[1]}</span><b>${e(c.nombre)}</b>
+      <span class="du-num"><i>⚡ ${D && D.yo.costos[id] != null && !u ? D.yo.costos[id] : c.energia}</i>${PERS(c.tipo) ? `<i>⚔ ${u ? u.poder : c.poder}</i><i>🛡 ${u ? u.guardia : c.guardia}</i>` : `<i>${c.tipo === 'senal' ? 'Se queda en tu Radio' : 'Se usa y se va'}</i>`}</span>
+      <p>${n ? `<strong>${e(n)}</strong> ` : ''}${e(mayus(h))}</p>${pal.map(p => `<small><b>${p}:</b> ${PALABRAS[p]}</small>`).join('')}${NOTAS[id] ? `<small>${NOTAS[id]}</small>` : ''}</div>`;
+  }
+  let fijo = null;   // la carta que se tocó: el mouse la cambia por un momento y al salir regresa
+  const verFicha = (id, u, fijar) => { if (fijar) fijo = [id, u]; $('du-det').innerHTML = ficha(id, u); };
+  function activas(v) {
+    const fila = (id, u, q) => { const c = C[id], [n, h] = partes(c); return `<button type="button" class="du-hab" data-id="${id}" data-q="${q}" style="--t:${TIPOS[c.tipo][2]}"><b>${e(c.nombre)}</b><span>${n ? `<strong>${e(n)}:</strong> ` : ''}${e(h)}</span></button>`; };
+    const lado = (l, q, t) => { const xs = l.pant.filter(Boolean).map(u => fila(u.id, u, q)); if (l.radio) xs.push(fila(l.radio, null, q)); return `<h4>${e(t)}</h4>${xs.join('') || '<p>Nada en la mesa.</p>'}`; };
+    $('du-act').innerHTML = lado(v.lumi, 'riv', v.tipo === 'pvp' ? v.rival : 'De Lumi') + lado(v.yo, 'yo', 'Tuyas');
+  }
+  let previa = null;
+  function animar(v) {
+    const a = previa; previa = v; if (!a || a.cambio || v.cambio) return;
+    for (const [q, l, m] of [['riv', 'lumi', '#tu-pant-riv'], ['yo', 'yo', '#tu-pant-yo']]) {
+      v[l].pant.forEach((u, i) => {
+        const w = a[l].pant[i], el = document.querySelector(m).children[i];
+        if (u && (!w || w.id !== u.id)) { el.classList.add('entra'); const n = partes(C[u.id])[0]; if (n) flota(n, q); }
+        else if (!u && w) el.classList.add('cayo');
+        else if (u && (u.poder > w.poder || u.guardia > w.guardia || u.escudo && !w.escudo)) el.classList.add('sube');
+        else if (u && (u.poder < w.poder || u.guardia < w.guardia)) el.classList.add('baja');
+      });
+      if (v[l].radio && v[l].radio !== a[l].radio) flota(partes(C[v[l].radio])[0] || C[v[l].radio].nombre, q);
+      if (v[l].fichas < a[l].fichas) { $('tu-mesa').classList.remove('golpe'); void $('tu-mesa').offsetWidth; $('tu-mesa').classList.add('golpe'); flota(`−${a[l].fichas - v[l].fichas} ${a[l].fichas - v[l].fichas === 1 ? 'ficha' : 'fichas'}`, q); }
+    }
+  }
+  function flota(t, q) { const d = document.createElement('div'); d.className = 'tu-flota ' + q; d.textContent = t; $('tu-mesa').appendChild(d); setTimeout(() => d.remove(), 1500); }
+
   function pintar(v) {
     const yo = v.yo, lu = v.lumi, mio = v.turno === 'yo' && !v.fin && !v.cambio;
     const fichas = n => '◆'.repeat(Math.max(0, n)) + '<i>' + '◇'.repeat(Math.max(0, 5 - Math.max(0, n))) + '</i>';
@@ -187,7 +230,8 @@
       $('du-cambio-p').textContent = v.primero === 'yo' ? 'Empiezas tú (no robas en tu primer turno).' : `Empieza ${v.tipo === 'pvp' ? v.rival : 'Lumi'}: tú robaste 6 cartas y tendrás 1 pila extra en tu primer turno.`;
       $('du-mano-ini').innerHTML = yo.mano.map(id => `<img src="${img(id)}" alt="${e(C[id].nombre)}" title="${e(C[id].nombre)}">`).join('');
     }
-    focos(v);
+    activas(v); animar(v); focos(v);
+    if (!fijo) $('du-det').innerHTML = '<p class="du-vacia">Toca cualquier carta para leer su habilidad.</p>';
   }
   function focos(v) {
     document.querySelectorAll('.foco').forEach(x => x.classList.remove('foco'));
@@ -256,21 +300,24 @@
   $('tu-mano').onclick = ev => {
     const b = ev.target.closest('.tu-m'); if (!b || !D || ocupado) return;
     const m = +b.dataset.m, id = D.yo.mano[m], c = C[id], mio = D.turno === 'yo' && !D.fin;
+    verFicha(id, null, true);
     if (!mio || !D.yo.jugables.includes(id)) {
       sel = null; pintar(D);
       return decir(detalle(id) + (!mio ? '' : D.fase !== 'jugar' ? ' Ya atacaste: este turno ya no puedes jugar cartas.' : ` No te alcanzan las pilas (tienes ${D.yo.pilas}).`));
     }
     if (sel === m) {   // segundo toque: usar (Recuerdo/Señal) o soltar (personaje)
       if (PERS(c.tipo)) { sel = null; pintar(D); return decir('Carta soltada.'); }
+      if ((D.yo.nada || []).includes(id) && aviso !== 'nada' + id) { aviso = 'nada' + id; return decir(`Ojo: ahorita «${c.nombre}» no tiene a quién aplicarse y se gastaría en nada. Toca otra vez si aun así la quieres usar.`); }
       return mandar({ t: 'o', carta: id });
     }
     sel = m; aviso = null; pintar(D);
     const o = OBJETIVO[id];
-    decir(detalle(id) + ' ' + (PERS(c.tipo) ? 'Toca una de tus pantallas vacías.' : o ? `Toca ${o === 'rival' ? 'a un personaje de Lumi' : 'a uno de tus personajes'}, o toca la carta otra vez y el juego elige.` : 'Tócala otra vez para usarla.'));
+    decir(`«${c.nombre}»: ` + (PERS(c.tipo) ? 'toca una de tus pantallas vacías.' : o ? `toca ${o === 'rival' ? 'a un personaje de Lumi' : 'a uno de tus personajes'}, o toca la carta otra vez y el juego elige.` : 'tócala otra vez para usarla.'));
   };
   $('tu-pant-yo').onclick = ev => {
     const b = ev.target.closest('[data-i]'); if (!b || !D || ocupado) return;
     const i = +b.dataset.i, u = D.yo.pant[i];
+    if (u) verFicha(u.id, u, true);
     if (sel != null) {
       const id = D.yo.mano[sel], c = C[id], o = OBJETIVO[id];
       if (PERS(c.tipo) && !u) return mandar({ t: 'p', carta: id, pantalla: i });
@@ -287,9 +334,18 @@
   $('tu-pant-riv').onclick = ev => {
     const b = ev.target.closest('.tu-u'); if (!b || !D) return;
     const i = +b.dataset.i;
+    verFicha(D.lumi.pant[i].id, D.lumi.pant[i], true);
     if (sel != null && OBJETIVO[D.yo.mano[sel]] === 'rival') return mandar({ t: 'o', carta: D.yo.mano[sel], obj: i });
     decir(detalle(D.lumi.pant[i].id));
   };
+
+  $('du-act').onclick = ev => { const b = ev.target.closest('.du-hab'); if (b) verFicha(b.dataset.id, null, true); };
+  for (const z of ['tu-radio-yo', 'tu-radio-riv']) $(z).onclick = () => { const id = D && D[z === 'tu-radio-yo' ? 'yo' : 'lumi'].radio; if (id) { verFicha(id, null, true); decir(detalle(id)); } };
+  if (matchMedia('(hover:hover)').matches) $('tu-mesa').addEventListener('mouseover', ev => {
+    const m = ev.target.closest('.tu-m'), u = ev.target.closest('.tu-u'), r = ev.target.closest('.tu-radio'); if (!D) return;
+    if (m) verFicha(m.dataset.id); else if (u) { const l = u.closest('#tu-pant-yo') ? 'yo' : 'lumi', x = D[l].pant[+u.dataset.i]; if (x) verFicha(x.id, x); }
+    else if (r) { const id = D[r.id === 'tu-radio-yo' ? 'yo' : 'lumi'].radio; if (id) verFicha(id); } else if (fijo && !ev.target.closest('.du-det')) verFicha(...fijo);
+  });
 
   (async () => {
     const d = await (await fetch('cartas/serie-1.json', { cache: 'no-cache' })).json();

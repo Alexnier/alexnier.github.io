@@ -490,7 +490,7 @@
 "tipo": "recuerdo",
 "rareza": "epica",
 "energia": 3,
-"habilidad": "Rebobinar: regresa a la mano de su dueño cualquier personaje.",
+"habilidad": "Rebobinar: regresa un personaje rival a la mano de su dueño.",
 "frase": "Cada episodio con su etiqueta de fecha."
 },
 {
@@ -512,7 +512,7 @@
 "tipo": "recuerdo",
 "rareza": "epica",
 "energia": 3,
-"habilidad": "Cada corredor: mueve tus personajes a las pantallas que quieras; uno de ellos tiene +2 de poder este turno.",
+"habilidad": "Cada corredor: reacomoda tus personajes frente a las pantallas vacías del rival; el más fuerte tiene +2 de poder este turno.",
 "frase": "Conozco cada corredor y cada ruta de escape."
 },
 {
@@ -789,7 +789,7 @@
 "tipo": "senal",
 "rareza": "rara",
 "energia": 2,
-"habilidad": "Al empezar tu turno, elige: +1 de poder o +1 de guardia a tus personajes este turno.",
+"habilidad": "Estribillo: al empezar tu turno, tus personajes tienen +1 de poder este turno.",
 "frase": "Fragmentos de canciones de 1987."
 },
 {
