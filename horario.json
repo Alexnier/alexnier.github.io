@@ -9,30 +9,24 @@
    "dia": "MIÉ",
    "fecha": "23/12",
    "hoy": true,
-   "tipo": "amigo",
-   "texto": "Game Effect",
-   "nota": "Parasite Eve · 5:00 PM (7:00 PM CDMX)",
-   "enlace": "https://www.youtube.com/@GameEffectMX"
+   "tipo": "descanso",
+   "texto": "Descanso"
   },
   {
    "dia": "JUE",
    "fecha": "24/12",
    "hoy": false,
-   "tipo": "amigo",
-   "texto": "Game Effect",
-   "nota": "Colaboración",
-   "enlace": "https://www.youtube.com/@GameEffectMX"
+   "tipo": "descanso",
+   "texto": "Descanso"
   },
   {
    "dia": "VIE",
    "fecha": "25/12",
    "hoy": false,
-   "tipo": "directo",
-   "texto": "Directo",
-   "hora": "18:00",
-   "hora_txt": "6:00 PM",
-   "cambiada": false,
-   "juego": "Dragon Quest VIII"
+   "tipo": "amigo",
+   "texto": "Game Effect",
+   "nota": "Por confirmar",
+   "enlace": "https://www.youtube.com/@GameEffectMX"
   },
   {
    "dia": "SÁB",
@@ -74,9 +68,9 @@
   }
  ],
  "proximo": {
-  "fecha": "2026-12-25",
+  "fecha": "2026-12-26",
   "hora_txt": "6:00 PM",
   "juego": "Dragon Quest VIII",
-  "inicio": "2026-12-25T18:00:00-08:00"
+  "inicio": "2026-12-26T18:00:00-08:00"
  }
 }
