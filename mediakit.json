@@ -1,49 +1,49 @@
 {
- "actualizado": "2026-12-21",
+ "actualizado": "2026-12-23",
  "dias": 28,
  "errores": [],
  "alexnier": {
   "nombre": "Alexnier",
   "suscriptores": 600,
-  "videos": 473,
-  "vistas_mes": 10389,
-  "horas_mes": 420,
+  "videos": 474,
+  "vistas_mes": 11503,
+  "horas_mes": 385,
   "paises": [
    {
     "pais": "México",
-    "pct": 89
+    "pct": 91
    },
    {
-    "pais": "JP",
+    "pais": "Japón",
     "pct": 3
    },
    {
-    "pais": "KR",
+    "pais": "Corea del Sur",
     "pct": 3
    },
    {
     "pais": "España",
-    "pct": 1
+    "pct": 2
    }
   ],
   "edades": [
    {
     "rango": "25–34",
-    "pct": 63
+    "pct": 62
    },
    {
     "rango": "35–44",
-    "pct": 36
+    "pct": 37
    }
   ],
-  "hombres_pct": 99
+  "hombres_pct": 97
  },
  "game_effect": {
   "nombre": "Game Effect MX",
   "suscriptores": 1420,
   "videos": 958,
-  "vistas_mes": 14777,
-  "horas_mes": 721,
+  "vistas_mes": 14374,
+  "horas_mes": 747,
   "paises": [
    {
     "pais": "México",

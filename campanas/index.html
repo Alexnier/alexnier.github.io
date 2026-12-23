@@ -144,6 +144,27 @@ html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden
 #c .lumi.con-portada.con-qr{width:1030px}
 #c.on .lumi .portada{animation:cmPortada .6s .35s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes cmPortada{from{opacity:0;transform:rotate(22deg) translateY(30px) scale(.8)}}
+/* ── estilo lumi, DISEÑO V8 (23 dic 2026): manda sobre lo de arriba. El mismo lenguaje de los overlays y banners del directo: rayos morados,
+   corte oscuro con puntos, título blanco con contorno de tinta, etiquetas rosas y la chibi nueva (arte/lumi-festeja-v8.webp). El renglón
+   «CH-404 ▸ COMERCIAL», el kanji y las esquinas de visor se quitan: chocaban con los acentos del título y ensuciaban el logo de la marca. */
+#c .lumi{background:#12061F;color:#fff;border:0;border-radius:0;box-shadow:0 0 0 4px #12061F,12px 12px 0 4px #FF5A8C;padding:30px 24px 34px 172px}
+.lumi .fondo{border-radius:0;background:repeating-conic-gradient(from 3deg at 9% 120%,#8B3FD9 0 7deg,#7A33C6 7deg 14deg)}
+.lumi .fondo::after{content:"";position:absolute;right:0;top:0;bottom:0;width:26%;background:radial-gradient(circle,#4A1C7C 26%,transparent 29%) 0 0/13px 13px,#160A2A;clip-path:polygon(24% 0,100% 0,100% 100%,0 100%)}
+.lumi .trama,.lumi .kana,.lumi .osd,.lumi .visor{display:none}
+.lumi .cinta{left:166px;top:-20px;padding:6px 14px 4px;background:#FF5A8C;color:#12061F;border:0;box-shadow:5px 5px 0 #12061F;text-shadow:none}
+.lumi .cinta small{color:#12061F}
+#c .lumi .chibi{left:-66px;bottom:-4px;height:262px;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(6px 3px 0 #12061F)}
+.lumi .placa{border:4px solid #12061F;border-radius:0;box-shadow:7px 7px 0 #12061F}
+.lumi .placa strong{color:#12061F}
+.lumi .placa.marca{box-shadow:7px 7px 0 #12061F}.lumi .placa.marca .franja{border-radius:0}
+.lumi .tit{font-size:46px;line-height:1.16;color:#fff;-webkit-text-stroke:7px #12061F;paint-order:stroke fill;text-shadow:4px 4px 0 #12061F;padding:2px 6px 2px 4px;overflow:hidden}
+.lumi .msg{font:900 17px/1.3 "Zen Kaku Gothic New",sans-serif;color:#fff;text-shadow:0 1px 0 #12061F,0 0 6px #12061F}
+.lumi .cta{border-radius:0;box-shadow:none;background:#12061F;font:400 20px/1 Anton,sans-serif;letter-spacing:.03em}
+.lumi .cta b{background:#FF5A8C;font-family:sans-serif}
+.lumi .qr{border:4px solid #12061F;border-radius:0;box-shadow:7px 7px 0 #FF5A8C;transform:none}
+.lumi .globo{left:-34px;top:-74px;border-radius:0;box-shadow:4px 4px 0 #FF5A8C;font-size:21px}
+.lumi .barra,.lumi.con-qr .barra{left:0;right:0;bottom:0;height:9px;border-radius:0;background:#12061F}
+.lumi .barra i{background:#FF5A8C}
 /* estilo ge (Game Effect) — 28 nov 2026 rehecho (Alex: «mejóralos… y en Game Effect que esté en tema papel también»).
    Sigue game-effect/animaciones/docs/DISENO.md: tarjeta de esquinas de 14 px con franja naranja de 10 px a la izquierda,
    Barlow Condensed (títulos, etiqueta, botón) y Encode Sans Condensed (mensaje), naranja #F5812B, NUNCA morado, entrada
@@ -312,7 +333,7 @@ function pintar(k) {
     const t = document.createElement('div'); t.className = 'lumi'; t.style.setProperty('--dura', (k.dura_seg || 20) + 's');
     const logo = k.placa_fondo ? (k.logo_oscuro || k.logo_claro) : (k.logo_claro || k.logo_oscuro);   /* placa oscura → logo claro */
     t.innerHTML = '<div class="fondo"><div class="trama"></div><div class="kana">' + tipoDe(k).kana + '</div><div class="brillo"></div></div>'
-      + '<img class="chibi" src="arte/lumi-senala.webp" alt="">'
+      + '<img class="chibi" src="arte/lumi-festeja-v8.webp" alt="">'
       + (k.lumi_dice === '' ? '' : '<div class="globo"></div>')
       + '<div class="cinta">' + (k.etiqueta ? '' : tipoDe(k).corta) + '<small>' + tipoDe(k).jp + '</small></div>'
       + '<div class="osd"><i></i>CH-404 ▸ COMERCIAL</div>'
@@ -340,8 +361,8 @@ function pintar(k) {
     t.querySelector('.msg').textContent = k.mensaje || '';
     if (k.enlace) t.querySelector('.cta em').textContent = k.enlace;
     c.append(t);
-    ajustar(t.querySelector('.tit'));
-    if (document.fonts) document.fonts.ready.then(() => ajustar(t.querySelector('.tit')));
+    ajustar(t.querySelector('.tit'), 46, 26);
+    if (document.fonts) document.fonts.ready.then(() => ajustar(t.querySelector('.tit'), 46, 26));
     return;   /* la cinta ya dice «Patrocina»: sin la etiqueta de abajo */
   }
   else {   /* 28 nov 2026: ge (Game Effect, &tema=papel) y neutral rehechos (ver su CSS) */

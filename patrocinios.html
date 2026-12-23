@@ -1,121 +1,138 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Patrocinios · ALEXNIER</title>
+<title>Media kit y patrocinios · ALEXNIER</title>
 <link rel="canonical" href="https://alexnier.github.io/patrocinios.html">
-<meta name="description" content="Patrocina los directos de Alexnier: videojuegos retro y modernos en español, cuatro días a la semana, con Lumi.">
-<meta property="og:title" content="Patrocinios · ALEXNIER"><meta property="og:description" content="Directos de 4 horas, cuatro días a la semana, con un chat que participa de verdad.">
+<meta name="description" content="Media kit de Alexnier: directos de videojuegos en español, público adulto de México, números reales y formatos para tu marca.">
+<meta property="og:title" content="Media kit · ALEXNIER"><meta property="og:description" content="Directos de 4 horas, cuatro días a la semana, con un chat que participa de verdad.">
 <meta property="og:image" content="https://alexnier.github.io/img/compartir.jpg"><meta name="theme-color" content="#0D0716">
 <link rel="icon" href="img/avatar.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css?v=15">
-<!-- 27 nov 2026 · kit para patrocinadores (Alex: «me gusta todo», punto 5). Números del 27 nov 2026: YouTube Data API
-     (suscriptores, vistas, videos) y la memoria de Lumi (data/memoria_directos.json: 8 directos del 17 al 26 nov).
-     SE ACTUALIZAN SOLOS: el script de abajo los toma de tablero.json → "canal" (bot: integrations/comunidad._canal, YouTube cada
-     6 h; lo sube la PC cada 30 min con el tablero de fieles). Si no carga, quedan los de aquí. Sin precios: se platican.
-     3 dic 2026 · MEDIA KIT DE LAS DOS CASAS (plan de crecimiento, punto 3; Vick aprobó usar los números de Game Effect): secciones
-     «Las dos casas», «Audiencia», «Ya funciona» y «Paquetes». Sus números salen de mediakit.json (studio/media_kit.py: YouTube
-     Analytics de los dos canales con permiso de solo lectura, campañas de OBS y la edición de la revista; se actualiza cada lunes
-     con el reporte semanal). El bloque de Game Effect usa SU marca (revista/DESIGN.md: Barlow Condensed, naranja #F5812B, negro;
-     nunca morado). Lumi solo aparece en lo de Alexnier.
-     3 dic 2026 (junta con Vick y Jacobo) · SE SEPARÓ: esta queda como la página INDIVIDUAL de Alexnier (sus números, su audiencia
-     y sus paquetes). Lo de Game Effect y el paquete «Casa completa» se pasaron a la RED GAME EFFECT (https://game-effect-mx.github.io/red/, antes red/index.html), que junta a
-     todos los aliados con la marca de Game Effect.
-     3 dic 2026 (noche, pedido de Alex) · SOLO EL CANAL, CON SUS COLORES: se quitaron la tarjeta y el paquete de la Red Game Effect
-     (negro/naranja) y el enlace del menú. Quedan: Mi canal (YouTube Analytics) + «Medido de verdad» (conteo de cada aparición en
-     YouTube y Facebook en vivo; bot integrations/red.py medir()), Los números, Ya funciona (campaña real), Paquetes (En el
-     directo · Redes y clips · Directo patrocinado) y Contacto. Todo en la marca de Alexnier (estilo.css). -->
+<!-- MEDIA KIT del canal (rehecho el 23 dic 2026; Alex: «de manera súper pro»). Orden: números y público primero, después cómo se ve, la prueba,
+     los formatos y el contacto. Solo el canal: nada de otras casas (3 dic 2026).
+     QUIÉN MANDA: los textos, esta página. Los números, mediakit.json (YouTube Analytics; studio/media_kit.py, cada lunes) y tablero.json → «canal»
+     (mensajes y horas por directo; bot integrations/comunidad.py). Los escritos aquí solo se ven si esos archivos no cargan.
+     EL PDF (media-kit-alexnier.pdf) SALE DE ESTA MISMA PÁGINA: cada .lam es una hoja de 1280×720 (reglas @media print); lo hace
+     media_kit.pdf() cada vez que cambian los datos. No se edita a mano. Imágenes: img/kit/ (directo = overlay y tarjeta de anuncio reales con «Tu marca»). -->
 <style>
-.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.num{padding:22px 24px}.num b{display:block;font:400 3rem/1 var(--f-titulo)}.num span{font-size:.9rem}
-.ofrece{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.of{padding:22px 26px}.of h3{font:400 1.7rem/1 var(--f-titulo);text-transform:uppercase;margin-bottom:8px}.of p{font-size:.92rem;line-height:1.5}
-.contacto{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
-.casas{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.casa{padding:24px 26px}.casa h3{font:400 2rem/1 var(--f-titulo);text-transform:uppercase;margin-bottom:4px}.casa .sub{font-size:.86rem;opacity:.85;margin-bottom:14px}
-.casa .fila{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}.casa .fila b{display:block;font:400 2.1rem/1 var(--f-titulo)}.casa .fila span{font-size:.78rem}
-.barra{height:12px;border-radius:6px;background:rgba(18,6,31,.15);overflow:hidden;margin:3px 0 9px}.barra i{display:block;height:100%;background:var(--marca)}
-.medido{padding-left:18px;font-size:.92rem;line-height:1.55}.medido li{margin-bottom:6px}
-.aud{font-size:.9rem}.aud b{font-weight:700}
-.paquetes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.paq{padding:22px 24px}.paq h3{font:400 1.6rem/1 var(--f-titulo);text-transform:uppercase;margin-bottom:10px}
-.paq ul{padding-left:18px;font-size:.9rem;line-height:1.55}.paq .tag{display:inline-block;font:700 .72rem var(--f-dato);letter-spacing:.08em;background:var(--tinta);color:#fff;padding:2px 8px;margin-bottom:8px}
-.actualizado{font-size:.8rem;opacity:.75;margin-top:10px}
-@media (max-width:760px){.numeros,.ofrece,.casas,.paquetes{grid-template-columns:1fr}}
+/* 23 dic 2026 · diseño v8 (mismo lenguaje de los overlays): rayos, corte de puntos, etiquetas rosas, sombra dura. Sin tarjetas blancas. */
+.lam{position:relative;margin-top:72px}.lam>*+*{margin-top:26px}
+.lam h2{margin:0}.lam>h2+*{margin-top:26px}.lam>*+h2{margin-top:56px}.lam h2 .cinta{text-align:left}
+.et{display:inline-block;background:var(--rec);color:var(--tinta);font:400 1rem/1 var(--f-titulo);text-transform:uppercase;letter-spacing:.03em;padding:.42em .65em .34em}
+.bajada{max-width:760px;font:900 1.12rem/1.5 var(--f-jp);color:#fff}
+.hero p{font:900 1.12rem/1.5 var(--f-jp)}
+.botones{display:flex;flex-wrap:wrap;gap:14px}.botones .boton{margin:0;font-size:1.25rem;padding:13px 22px 10px}.boton.osc{background:var(--tinta)}
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);background:var(--tinta);box-shadow:10px 10px 0 var(--rec);position:relative;z-index:2}
+.cifras div{padding:26px 24px 22px;border-left:3px solid #2B1546}.cifras div:first-child{border:0}
+.cifras b{display:block;font:400 clamp(2.6rem,5.2vw,4.1rem)/1 var(--f-titulo);color:#fff;white-space:nowrap}.cifras span{display:block;margin-top:8px;font:900 .95rem/1.35 var(--f-jp);color:var(--lav-clara)}
+.nota-d{font-size:.84rem;color:#B9A5D8}
+.publico{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center}
+.publico h3,.caso h3,.pasos h3{font:400 1.7rem/1.05 var(--f-titulo);text-transform:uppercase;color:#fff}
+.fila-p{display:grid;grid-template-columns:8.6em 1fr 3.4em;gap:14px;align-items:center;font:900 1rem/1.2 var(--f-jp);color:#fff;margin-top:12px}
+.fila-p i{display:block;height:24px;background:#2B1546}.fila-p i u{display:block;height:100%;min-width:4px;background:var(--rec)}.fila-p b{font:400 1.5rem/1 var(--f-titulo)}
+.edad{padding:26px 28px;background:radial-gradient(circle,#4A1C7C 26%,transparent 29%) 0 0/14px 14px,#160A2A;box-shadow:10px 10px 0 var(--morado)}
+.edad .g{display:block;font:400 clamp(4.4rem,9vw,7rem)/1 var(--f-titulo);color:#fff;-webkit-text-stroke:.05em var(--tinta);paint-order:stroke fill;text-shadow:.05em .05em 0 var(--morado)}
+.edad p{font:900 1.08rem/1.45 var(--f-jp);color:#fff;margin-top:6px}
+.vistas{display:grid;grid-template-columns:2.05fr .62fr;gap:26px 30px;align-items:start}
+.vistas figure{margin:0}.vistas img{display:block;width:100%;height:auto;border:5px solid var(--tinta);outline:3px solid #fff;box-shadow:10px 10px 0 3px var(--rec)}
+.vistas figcaption{margin-top:20px;font:900 1rem/1.45 var(--f-jp);color:#fff}.vistas figcaption b{display:block;font:400 1.35rem/1.1 var(--f-titulo);text-transform:uppercase}
+.formatos{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.fmt{display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding:26px 24px 28px;background:#7A33C6;box-shadow:9px 9px 0 var(--tinta)}.fmt:nth-child(2){background:#6B2FB0}.fmt:nth-child(3){background:#2B1546;box-shadow:9px 9px 0 var(--rec)}
+.fmt h3{font:400 2.2rem/1 var(--f-titulo);text-transform:uppercase;color:#fff;-webkit-text-stroke:.05em var(--tinta);paint-order:stroke fill;text-shadow:.05em .05em 0 var(--tinta)}
+.fmt p{font:900 1rem/1.45 var(--f-jp);color:var(--lav-clara)}.fmt ul{list-style:none;display:grid;gap:10px}.fmt li{font:900 1rem/1.42 var(--f-jp);color:#fff;padding-left:22px;position:relative}
+.fmt li::before{content:"";position:absolute;left:0;top:.42em;width:11px;height:11px;background:var(--rec)}
+.caso{display:grid;grid-template-columns:auto auto 1fr;gap:16px 40px;align-items:center;padding:26px 30px;background:var(--tinta);box-shadow:9px 9px 0 var(--morado)}
+.caso b.n{display:block;font:400 clamp(3.4rem,6vw,4.8rem)/1 var(--f-titulo);color:#fff}.caso span{font:900 .95rem/1.3 var(--f-jp);color:var(--lav-clara)}.caso p{font:900 1rem/1.5 var(--f-jp);color:#fff;margin-top:8px}
+.ideas{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}.idea{padding:18px 0;border-top:3px solid #3A1862}.idea b{display:block;font:400 1.5rem/1.1 var(--f-titulo);text-transform:uppercase;color:#fff}.idea p{font:900 1rem/1.45 var(--f-jp);color:var(--lav-clara);margin-top:5px}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:p}.pasos div{counter-increment:p;font:900 .98rem/1.45 var(--f-jp);color:var(--lav-clara)}
+.pasos div::before{content:counter(p);display:block;font:400 3.4rem/1 var(--f-titulo);color:var(--rec);margin-bottom:6px}
+.fin{padding:44px 40px 46px;background:repeating-conic-gradient(from 3deg at 84% 80%,#8B3FD9 0 7deg,#7A33C6 7deg 14deg);box-shadow:10px 10px 0 var(--rec);overflow:hidden;position:relative}
+.fin .txt{position:relative;z-index:1;max-width:620px;display:grid;gap:20px;justify-items:start}.fin img{position:absolute;right:18px;top:26px;height:560px;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(12px 6px 0 var(--tinta))}
+@media (max-width:760px){.lam{margin-top:52px}.cifras{grid-template-columns:1fr 1fr}.cifras div{padding:18px 14px 16px;border:0}.cifras div:nth-child(even){border-left:3px solid #2B1546}.cifras div:nth-child(n+3){border-top:3px solid #2B1546}
+ .publico,.vistas,.formatos,.ideas{grid-template-columns:1fr}.vistas .v{max-width:62%}.pasos{grid-template-columns:1fr 1fr}.caso{grid-template-columns:1fr 1fr;padding:22px 20px}.caso>div:last-child{grid-column:1/-1}
+ .fila-p{grid-template-columns:6.8em 1fr 2.6em;gap:10px}.fin{padding:30px 22px 250px}.fin img{height:430px;top:auto;bottom:-190px;right:50%;transform:translateX(50%)}.hero>div>p,.hero p{max-width:none}
+ .hero .lumi{position:absolute;right:-34px;top:34px;height:calc(100% - 34px);max-height:none!important;width:clamp(190px,56vw,260px)}.hero .txt .botones{margin-bottom:10px}.hero .titulo{max-width:62vw}.hero .txt>p{max-width:50vw;font-size:1rem}.hero .titulo .l2 em{display:block}.botones .boton{font-size:1.08rem;padding:11px 16px 9px}}
+.titulo em,.solo-pdf{font-style:normal}.solo-pdf{display:none}
+/* EL PDF: cada lámina, una hoja de 1280×720 */
+@media print{@page{size:1280px 720px;margin:0}
+ html,body{width:1280px;background:#0D0716;-webkit-print-color-adjust:exact;print-color-adjust:exact}body::before,.kana,nav,footer,.no-pdf{display:none!important}body:has(.hero)::after{height:712px;border:0;box-shadow:none}
+ .envoltura{max-width:none;padding:0}.solo-pdf{display:block}
+ .lam{display:flex;flex-direction:column;justify-content:center;width:1280px;height:720px;margin:0;padding:36px 64px;overflow:hidden;break-after:page;break-inside:avoid;background:radial-gradient(ellipse 60% 80% at 100% 0,#3a1566 0,transparent 70%),#0D0716}.lam>*+*{margin-top:22px}
+ .lam.uno{display:block;background:none;padding:0 64px}.uno header{padding-top:34px;margin:0}.uno .hero{margin-top:0;height:452px;align-items:start}.uno .hero .txt{padding:14px 0 0;gap:18px}.uno .hero .titulo{font-size:122px}.uno .hero .lumi{height:640px;max-height:none;margin-top:-56px}.uno .cifras{margin-top:0}
+ .lam h2>.cinta{font-size:62px}.cifras b{font-size:58px}.cifras div{padding:20px 24px 16px}.publico{margin-top:44px!important;gap:56px}.edad{padding:34px 36px}.fila-p i{height:34px}.fila-p{margin-top:20px}
+ .vistas{grid-template-columns:790px 262px;gap:34px;justify-content:space-between}.vistas figcaption{margin-top:18px}.bajada,.edad p,.idea p,.pasos div,.fmt li,.caso p{font-size:19px}.bajada{max-width:none}.lam>*+h2{margin-top:44px}.idea b{font-size:28px}.edad .g{font-size:128px}.formatos .fmt{min-height:300px;padding:22px 22px 24px;gap:12px}.caso{margin-top:32px!important;padding:20px 30px}
+ .fin{position:absolute;inset:0;margin:0!important;box-shadow:none;padding:64px}.fin img{height:860px;right:70px;top:50px}.fin .txt{max-width:640px;gap:26px}.idea{padding:14px 0}.lam .nota-d{font-size:14px}}
 </style>
-<style>@media(max-width:760px){.hero>div>p,.hero p{max-width:none}.hero h1{padding-bottom:74px}.hero .lumi,.hero>img{max-height:330px;object-fit:cover;object-position:top}}</style>
 </head><body><div class="envoltura"><div class="kana">スポンサー</div>
+<div class="lam uno" style="margin-top:0">
 <header><a href="index.html"><img src="img/logo.png" alt="ALEXNIER · Retro & Modern Gaming"></a>
- <nav><a href="index.html">Inicio</a><a href="#casas">Mi canal</a><a href="#numeros">Números</a><a href="#paquetes">Paquetes</a><a href="#contacto">Contacto</a></nav></header>
-
+ <nav><a href="index.html">Inicio</a><a href="#publico">Público</a><a href="#ejemplos">Ejemplos</a><a href="#formatos">Formatos</a><a href="#contacto">Contacto</a></nav></header>
 <div class="hero">
  <div class="txt">
-  <span class="cinta osc"><i class="punto"></i>Patrocinios <small>スポンサー</small></span>
-  <h1 class="titulo"><span data-t="TU MARCA">TU MARCA</span><span class="l2" data-t="EN EL DIRECTO">EN EL DIRECTO</span></h1>
-  <p><b>Alexnier</b>: directos de videojuegos retro y modernos en español, los martes, jueves, viernes y sábados a las 6:00 PM (Pacífico), con <b>Lumi</b>, la co-presentadora de los 90. Un chat que platica de verdad y una Lumi que reacciona, juzga y anima el directo.</p>
-  <a class="boton" href="#contacto">Hablemos</a>
+  <span class="et">Media kit</span>
+  <h1 class="titulo"><span>Tu marca</span><span class="l2">en el directo</span></h1>
+  <p>Directos de videojuegos retro y modernos en español, cuatro días a la semana, para un público adulto que se queda a platicar.</p>
+  <div class="botones no-pdf"><a class="boton" href="#contacto">Hablemos</a><a class="boton osc" href="media-kit-alexnier.pdf" download>Descargar PDF</a></div>
  </div>
- <img class="lumi" src="img/lumi-senala-v8.webp" alt="Lumi señalándote">
+ <img class="lumi" src="img/lumi-senala-v8.webp" alt="Lumi, la co-presentadora del canal, señalándote">
+</div>
+<section class="cifras" style="margin-top:0">
+ <div><b data-k="alexnier.vistas_mes">11,503</b><span>vistas en 28 días</span></div>
+ <div><b data-k="alexnier.horas_mes">385</b><span>horas vistas en 28 días</span></div>
+ <div><b data-n="mensajes_directo">498</b><span>mensajes en el chat por directo, en promedio</span></div>
+ <div><b data-n="horas_directo">3.8 h</b><span>dura cada directo, en promedio</span></div>
+</section>
 </div>
 
-<section id="casas">
- <h2><span class="cinta mor">Mi canal <small>チャンネル</small></span></h2>
- <div class="casas">
-  <div class="papel casa">
-   <h3>Alexnier</h3><div class="sub">Directos con Lumi · martes, jueves, viernes y sábado 6 PM</div>
-   <div class="fila"><div><b data-k="alexnier.suscriptores">597</b><span>suscriptores</span></div><div><b data-k="alexnier.vistas_mes">2,744</b><span>vistas al mes</span></div><div><b data-k="alexnier.horas_mes">354</b><span>horas vistas al mes</span></div></div>
-   <div class="aud" data-aud="alexnier"></div>
-  </div>
-  <div class="papel casa">
-   <h3>Medido de verdad</h3><div class="sub">Sabes exactamente qué recibiste</div>
-   <ul class="medido"><li>Cada vez que tu marca sale en pantalla, se cuenta sola con las <b>personas viendo en ese momento</b>.</li>
-   <li>Se mide en <b>YouTube</b> y en <b>Facebook</b> en vivo; si el directo no está al aire, no cuenta.</li>
-   <li>Al terminar recibes tu reporte: apariciones, personas que la vieron y en qué plataforma.</li></ul>
-  </div>
+<section id="publico" class="lam">
+ <h2><span class="cinta mor">Quién nos ve <small>視聴者</small></span></h2>
+ <p class="bajada">Somos un canal chico, de <span data-k="alexnier.suscriptores">600</span> suscriptores, y lo decimos de frente: aquí no compras alcance masivo, compras la atención de gente que se queda horas y contesta.</p>
+ <div class="publico">
+  <div><h3>De dónde son</h3><div id="paises">
+   <div class="fila-p">México<i><u style="width:91%"></u></i><b>91%</b></div><div class="fila-p">Japón<i><u style="width:3%"></u></i><b>3%</b></div>
+   <div class="fila-p">Corea del Sur<i><u style="width:3%"></u></i><b>3%</b></div><div class="fila-p">España<i><u style="width:2%"></u></i><b>2%</b></div></div></div>
+  <div class="edad"><span class="g" id="edad-n">98%</span><p id="edad-t">tiene entre 25 y 44 años: creció con las consolas que jugamos y hoy decide qué compra.</p></div>
  </div>
- <p class="actualizado">Números de YouTube Analytics de los últimos 28 días · actualizados el <span data-k="actualizado">3 de diciembre de 2026</span>.</p>
+ <p class="nota-d">YouTube Analytics. Vistas y horas: últimos 28 días. Países y edad: últimos 90 días. Actualizado el <span data-k="actualizado">23 de diciembre de 2026</span>.</p>
 </section>
 
-<section id="numeros">
- <h2><span class="cinta mor">Los números <small>数字</small></span></h2>
- <div class="numeros">
-  <div class="papel num"><b data-n="mensajes_directo">836</b><span>mensajes en el chat por directo, en promedio</span></div>
-  <div class="papel num"><b data-n="horas_directo">4 h</b><span>por directo, cuatro días a la semana</span></div>
-  <div class="papel num"><b data-n="personas_mes">43</b><span>personas distintas platicando en el último mes</span></div>
-  <div class="papel num"><b data-n="vistas">110 mil</b><span>vistas en el canal</span></div>
-  <div class="papel num"><b data-n="videos">422</b><span>videos publicados</span></div>
-  <div class="papel num"><b data-n="suscriptores">592</b><span>suscriptores, con membresías activas</span></div>
- </div>
- <p class="intro" style="margin-top:16px">Comunidad chica y muy activa: cada persona escribe decenas de mensajes por directo, juega con Lumi y regresa (ocho seguidos los más fieles). Los clips de cada directo salen también en Facebook, Instagram, TikTok, Threads y YouTube Shorts.</p>
-</section>
-
-<section id="prueba">
- <h2><span class="cinta osc"><i class="punto"></i>Ya funciona <small>実績</small></span></h2>
- <div class="papel of"><h3>La revista en el directo</h3><p>La tarjeta de <b>Game Effect</b> sale en los directos de Alexnier y Lumi la anuncia con su voz.
- Cada aparición se cuenta sola: salió <b data-k="campana.impresiones">51</b> veces y la vieron <b data-k="campana.vistas">248</b> personas en vivo.
- Tu marca tendría el mismo conteo, para que sepas qué recibiste.</p></div>
-</section>
-
-<section id="paquetes">
- <h2><span class="cinta mor">Paquetes <small>パック</small></span></h2>
- <div class="paquetes">
-  <div class="papel paq"><span class="tag">ALEXNIER</span><h3>En el directo</h3><ul><li>Tu tarjeta en pantalla durante los directos de una semana, con conteo de vistas</li><li>Lumi menciona tu marca con su voz (hasta 3 veces por directo)</li><li>Tu enlace en la descripción de los directos</li></ul></div>
-  <div class="papel paq"><span class="tag">REDES</span><h3>Redes y clips</h3><ul><li>Tu marca en los clips del directo: Facebook, Instagram, TikTok, Threads y YouTube Shorts</li><li>En el carrusel y el resumen del directo</li><li>Mención en el anuncio del directo en redes</li></ul></div>
-  <div class="papel paq"><span class="tag">A TU MEDIDA</span><h3>Directo patrocinado</h3><ul><li>Un directo dedicado a tu juego o producto, con reseña honesta y el chat participando</li><li>Un Short del mejor momento</li><li>Clips en Facebook, Instagram, TikTok, Threads y Shorts</li></ul></div>
- </div>
- <p class="actualizado">Los precios se platican según lo que necesites.</p>
-</section>
-
-<!-- 3 dic 2026: «Qué ofrezco» quedó dentro de «Paquetes» -->
-
-<section id="contacto">
- <h2><span class="cinta mor">Contacto <small>連絡</small></span></h2>
- <p class="intro">¿Tienes una marca, tienda o juego y quieres aparecer en mis directos? Escríbeme y armamos algo a tu medida. Busco marcas que vayan con el canal: tiendas de videojuegos, accesorios retro, juegos indie y marcas gamer de México y Latinoamérica.</p>
- <div class="contacto">
-  <a class="boton" href="https://www.instagram.com/alexnier_/">Instagram</a>
-  <a class="boton" href="https://discord.gg/Cs3nYrgDSr">Discord</a>
-  <a class="boton" href="https://ko-fi.com/alexnier">Ko-fi</a>
+<section id="ejemplos" class="lam">
+ <h2><span class="cinta mor">Así se ve <small>見本</small></span></h2>
+ <div class="vistas">
+  <figure><img src="img/kit/directo.webp" width="1600" height="900" alt="Ejemplo: directo de Dragon Quest VIII con la tarjeta de un patrocinador abajo a la derecha"><figcaption><b>En el directo</b>Tu tarjeta sale sobre el juego con tu logo, tu mensaje, tu enlace y un código QR. Lumi, mi co-presentadora, la anuncia con su voz.</figcaption></figure>
+  <figure class="v"><img src="img/kit/short.webp" width="540" height="961" loading="eager" alt="Ejemplo: portada de un Short del canal"><figcaption><b>En los clips</b>Shorts, TikTok, Instagram, Facebook y Threads.</figcaption></figure>
  </div>
 </section>
 
+<section id="formatos" class="lam">
+ <h2><span class="cinta mor">Formatos <small>プラン</small></span></h2>
+ <div class="formatos">
+  <div class="fmt"><span class="et">Una semana</span><h3>En el directo</h3><ul><li>Tu tarjeta en pantalla durante los directos de la semana</li><li>Lumi te menciona con su voz, hasta 3 veces por directo</li><li>Tu enlace en la descripción</li></ul></div>
+  <div class="fmt"><span class="et">Para compartir</span><h3>Redes y clips</h3><ul><li>Tu marca en los clips del directo, en cinco redes</li><li>En el carrusel y el resumen del directo</li><li>Mención en el anuncio de «hoy hay directo»</li></ul></div>
+  <div class="fmt"><span class="et">A tu medida</span><h3>Directo patrocinado</h3><ul><li>Un directo dedicado a tu juego o producto, con opinión honesta</li><li>El chat participa contigo</li><li>Un Short del mejor momento y sus clips en redes</li></ul></div>
+ </div>
+ <div class="caso"><div><b class="n" data-k="campana.impresiones">51</b><span>veces en pantalla</span></div><div><b class="n" data-k="campana.vistas">248</b><span>vistas en vivo contadas</span></div>
+  <div><h3>Ya lo probamos</h3><p>La revista Game Effect usa la misma tarjeta en estos directos. Cada vez que sale se cuenta cuánta gente está conectada en ese momento. Al terminar recibes ese mismo reporte de tu marca.</p></div></div>
+</section>
+
+<section id="ideas" class="lam">
+ <h2><span class="cinta mor">Ideas para empezar <small>企画</small></span></h2>
+ <div class="ideas">
+  <div class="idea"><b>Tienda de videojuegos</b><p>Juego en directo un título que tengas a la venta y el código QR lleva a tu catálogo.</p></div>
+  <div class="idea"><b>Accesorios y consolas retro</b><p>Uso tu producto durante el directo y cuento qué me gustó y qué no.</p></div>
+  <div class="idea"><b>Juego independiente</b><p>Lo pruebo con el chat y te llevas el clip de la primera reacción.</p></div>
+  <div class="idea"><b>Marca que quiere platicar</b><p>Una encuesta o una trivia con tu tema: el chat la contesta en vivo.</p></div>
+ </div>
+ <h2><span class="cinta mor">Cómo trabajamos <small>流れ</small></span></h2>
+ <div class="pasos"><div>Me cuentas qué quieres lograr y con qué presupuesto.</div><div>Te propongo el formato, las fechas y el precio.</div><div>Apruebas cómo se ve y sale al aire, siempre avisado como patrocinio.</div><div>Recibes el reporte con lo que se contó.</div></div>
+</section>
+
+<section id="contacto" class="lam" style="padding-bottom:0"><div class="fin"><div class="txt">
+ <span class="et">Contacto</span><h2 class="titulo" style="font-size:clamp(3.2rem,8vw,6.4rem);display:block"><span>Hablemos</span><span class="l2">de tu marca</span></h2>
+ <p class="bajada">Busco tiendas de videojuegos, accesorios retro, juegos independientes y marcas de México y Latinoamérica. Escríbeme por mensaje directo en Instagram.</p>
+ <div class="botones"><a class="boton osc" href="https://www.instagram.com/alexnier_/">Instagram: @alexnier_</a><a class="boton" href="https://discord.gg/Cs3nYrgDSr">Discord</a><a class="boton" href="https://www.youtube.com/@Alexnier">Ver el canal</a></div>
+ <p class="bajada solo-pdf">Números al día: alexnier.github.io/patrocinios.html</p></div>
+ <img src="img/lumi-v8.webp" alt="Lumi haciendo la V de la victoria" loading="eager"></div></section>
 <footer><span>© 2026 ALEXNIER · Retro &amp; Modern Gaming</span><span><a href="index.html">Inicio</a><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a></span></footer>
 </div>
 <script>
@@ -123,7 +140,7 @@
   try {
     const c = (await (await fetch('tablero.json', { cache: 'no-cache' })).json()).canal || {};
     const fmt = (k, v) => k === 'vistas' ? (v >= 1e6 ? (v / 1e6).toFixed(1).replace('.0', '') + ' mill.' : Math.round(v / 1000) + ' mil')
-                        : k === 'horas_directo' ? Math.round(v) + ' h' : v.toLocaleString('es-MX');
+                        : k === 'horas_directo' ? v.toFixed(1).replace('.0', '') + ' h' : v.toLocaleString('es-MX');
     document.querySelectorAll('[data-n]').forEach(b => { const v = c[b.dataset.n]; if (typeof v === 'number' && v > 0) b.textContent = fmt(b.dataset.n, v); });
   } catch (e) {}
   try {   /* 3 dic 2026: media kit (mediakit.json, studio/media_kit.py; aquí solo se usa lo de Alexnier) */
@@ -135,11 +152,15 @@
       let v = b.dataset.k === 'campana.impresiones' ? (m.campana_ejemplo || {}).impresiones : b.dataset.k === 'campana.vistas' ? (m.campana_ejemplo || {}).vistas : val(b.dataset.k);
       if (b.dataset.k === 'actualizado' && v) { const [y, mo, d] = v.split('-'); v = `${+d} de ${MES[+mo - 1]} de ${y}`; }
       if (v !== undefined && v !== null && v !== '') b.textContent = n(v); });
-    document.querySelectorAll('[data-aud]').forEach(el => { const c = m[el.dataset.aud] || {}; let h = '';
-      (c.paises || []).forEach(p => h += `<div>${p.pais} <b>${p.pct} %</b></div><div class="barra"><i style="width:${p.pct}%"></i></div>`);
-      if ((c.edades || []).length) h += `<div>Edad: ${c.edades.map(e => `<b>${e.rango}</b> (${e.pct} %)`).join(' · ')}` + (c.hombres_pct != null ? ` · ${c.hombres_pct} % hombres` : '') + '</div>';
-      el.innerHTML = h; });
+    const c = m.alexnier || {}, E = c.edades || [];   /* 23 dic 2026: barras de países y la edad en grande */
+    if ((c.paises || []).length) { const caja = document.getElementById('paises'); caja.textContent = '';
+      c.paises.forEach(p => { const f = document.createElement('div'); f.className = 'fila-p'; f.append(p.pais); f.insertAdjacentHTML('beforeend', `<i><u style="width:${+p.pct}%"></u></i><b>${+p.pct}%</b>`); caja.append(f); }); }
+    const r = E.map(e => e.rango.split('–').map(Number)).sort((x, y) => x[0] - y[0]);   /* los dos rangos con más gente, si van seguidos */
+    if (r.length === 2 && r[0][1] + 1 === r[1][0]) { document.getElementById('edad-n').textContent = E.reduce((t, e) => t + e.pct, 0) + '%';
+      document.getElementById('edad-t').textContent = `tiene entre ${r[0][0]} y ${r[1][1]} años` + (r[0][0] === 25 && r[1][1] === 44 ? ': creció con las consolas que jugamos y hoy decide qué compra.' : '.'); }
+    else if (E[0]) { document.getElementById('edad-n').textContent = E[0].pct + '%'; document.getElementById('edad-t').textContent = `tiene entre ${E[0].rango.replace('–', ' y ')} años.`; }
   } catch (e) {}
+  document.documentElement.dataset.listo = 1;   /* media_kit.pdf() espera esto */
 })();
 </script>
 <!-- 22 dic 2026 · v8: el fondo de rayos llega hasta donde acaba la portada (estilo.css → --alto-hero) -->
