@@ -7,13 +7,18 @@ const Q=new URLSearchParams(location.search);if(Q.get('redondo'))document.getEle
 if(Q.get('fondo'))document.body.style.background=Q.get('fondo');
 const ZONA={busto:[90,10,1400,1500],medio:[90,10,1400,1985],camara:[200,-20,1090,2015],cara:[180,10,1240,1190]}[Q.get('encuadre')]||[90,10,1400,1500];   // trozo del dibujo que se ve (px del dibujo de 1600x2000)
 const J=await(await fetch('capas/capas.json')).json(),I={};
-await Promise.all(Object.keys(J.piezas).map(n=>new Promise((ok,no)=>{const i=new Image;i.onload=ok;i.onerror=no;i.src='capas/'+n+'.webp';I[n]=i})));
+// ropa: cambia solo la pieza del cuerpo. Manda el tema del canal (lumi-alerta.json, lo pone studio/tema_canal.py) y, por fecha, kimono el 1-3 ene y yukata en verano
+const ropa=await(async()=>{let r=Q.get('ropa');if(r==='normal'||(!r&&Q.has('web')))return'';const R=await(await fetch('capas/ropa/ropa.json')).json();
+  if(!r){const d=new Date,m=d.getMonth()+1,n=d.getDate();if(m===1&&n<4)r='ano-nuevo';else{let t='';try{t=(await(await fetch('../assets/branding/lumi-alerta.json',{cache:'no-store'})).json()).tema||''}catch(e){}
+    r=/navidad/i.test(t)?'navidad':/halloween/i.test(t)?'halloween':/cumple/i.test(t)?'cumple':(m===7&&n>7||m===8)?'verano':''}}
+  if(!R[r])return'';J.piezas.cuerpo=R[r];return'ropa/'+r})().catch(()=>'');
+await Promise.all(Object.keys(J.piezas).map(n=>new Promise((ok,no)=>{const i=new Image;i.onload=ok;i.onerror=no;i.src='capas/'+(n==='cuerpo'&&ropa||n)+'.webp';I[n]=i})));
 const cv=document.getElementById('c'),gl=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:true,preserveDrawingBuffer:true});
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
 const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,`attribute vec2 p,u;varying vec2 v;uniform vec4 w;void main(){v=u;gl_Position=vec4((p.x-w.x)/w.z*2.-1.,1.-(p.y-w.y)/w.w*2.,0,1);}`));
-gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec2 v;uniform sampler2D t;void main(){gl_FragColor=texture2D(t,v);}`));gl.linkProgram(P);gl.useProgram(P);
+gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec2 v;uniform sampler2D t;uniform float a;void main(){gl_FragColor=texture2D(t,v)*a;}`));gl.linkProgram(P);gl.useProgram(P);
 const aP=gl.getAttribLocation(P,'p'),aU=gl.getAttribLocation(P,'u');gl.enableVertexAttribArray(aP);gl.enableVertexAttribArray(aU);
-const uW=gl.getUniformLocation(P,'w');function acomoda(){const w=cv.width=Math.max(2,innerWidth),h=cv.height=Math.max(2,innerHeight),e=Math.min(w/ZONA[2],h/ZONA[3]),vw=w/e,vh=h/e;gl.uniform4f(uW,ZONA[0]+ZONA[2]/2-vw/2,ZONA[1]+ZONA[3]-vh,vw,vh)}acomoda();addEventListener('resize',acomoda);
+const uA=gl.getUniformLocation(P,'a');gl.uniform1f(uA,1);const uW=gl.getUniformLocation(P,'w');function acomoda(){const w=cv.width=Math.max(2,innerWidth),h=cv.height=Math.max(2,innerHeight),e=Math.min(w/ZONA[2],h/ZONA[3]),vw=w/e,vh=h/e;gl.uniform4f(uW,ZONA[0]+ZONA[2]/2-vw/2,ZONA[1]+ZONA[3]-vh,vw,vh)}acomoda();addEventListener('resize',acomoda);
 gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
 function sube(tx,img){gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.generateMipmap(gl.TEXTURE_2D)}
 function malla([x,y,w,h],img,n=22){const N=n+1,b=new Float32Array(N*N*2),u=new Float32Array(N*N*2),ix=[];
@@ -101,7 +106,7 @@ function cabeza(x,y,z,curva=1){                       // z: 1 = nariz, 0 = oreja
 const cara=z=>(x,y)=>cabeza(x,y,z);
 const pelo=(z,R)=>(x,y)=>{                            // las puntas cuelgan de resortes: a la izquierda, a la derecha y el fleco
   const c=suave((y-470)/440),lado=(x-CX)/300,iz=suave(-lado*1.4-.1),de=suave(lado*1.4-.1),fl=suave((y-380)/190)*(1-iz)*(1-de)*(y<640?1:0);
-  const w=c*(iz*R[0].x+de*R[1].x+(1-iz)*(1-de)*(z<0?R[2].x:0))+fl*R[2].x*.22,p=cabeza(x,y,z,z<0?.1:1),on=c*Math.sin(S.t*1.5+x*.012+y*.006)*3.2*(iz+de);
+  const w=c*(iz*R[0].x+de*R[1].x+(1-iz)*(1-de)*(z<0?R[2].x:0))+fl*R[2].x*.22,p=cabeza(x,y,z,z<0?.1:1),on=c*Math.sin(S.t*fr(1.5)+x*.012+y*.006)*3.2*(iz+de);
   return[p[0]+w+on,p[1]-Math.abs(w)*.10*c]};
 const cuello=(x,y)=>{const k=suave((930-y)/170),a=cuerpoDef(x,y),b=cabeza(x,y,-.25,.2);return[lerp(a[0],b[0],k),lerp(a[1],b[1],k)]};
 // ── comportamiento ──
@@ -120,30 +125,39 @@ if(Q.has('mouse'))addEventListener('mousemove',e=>raton=[e.clientX/innerWidth*2-
 if(Q.has('web')){const f=window.frameElement;let W=window;try{if(parent.document)W=parent}catch{}
   const ve=(x,y)=>{raton=[lim(x,-1,1),lim(y,-1,1)];ultR=performance.now()};W.addEventListener('pointermove',e=>{const b=f?f.getBoundingClientRect():{left:0,top:0,width:innerWidth,height:innerHeight};ve((e.clientX-b.left-b.width/2)/500,(e.clientY-b.top-b.height*.4)/400)},{passive:true});
   if(W!==window)addEventListener('pointermove',e=>ve((e.clientX-innerWidth/2)/500,(e.clientY-innerHeight*.4)/400));
-  let ng=0;addEventListener('click',()=>gesto(['saluda','celebra','sorpresa','niega','cruzada'][ng++%5]))}
-const ruido=(t,k)=>Math.sin(t*.61+k)*.5+Math.sin(t*1.07+k*2.3)*.3+Math.sin(t*.23+k*5.1)*.4;
+  let ng=0;addEventListener('click',()=>gesto(['saluda','celebra','pensando','sorpresa','cruzada','niega'][ng++%6]))}
+const LAZO=+Q.get('lazo')||0,fr=f=>LAZO?Math.max(1,Math.round(f*LAZO/6.283185307))*6.283185307/LAZO:f;let vuelta=0;
+const ruido=(t,k,e=1)=>Math.sin(t*fr(.61*e)+k)*.5+Math.sin(t*fr(1.07*e)+k*2.3)*.3+Math.sin(t*fr(.23*e)+k*5.1)*.4;
 const GUION=[['neutral',0,3.4],['happy',3.9,7],['jitome',7.6,10.2],['surprised',10.8,13],['sad',13.6,16],['relaxed',16.6,19.4]],DUR=20;
 function volumen(t){if(PRUEBA){const u=t%DUR;for(const[e,a,b]of GUION)if(u>=a&&u<b){emo=e;hastaE=t+.5;return u>a+.35&&u<b-.5?Math.max(0,.55+.5*Math.sin(u*17)*Math.sin(u*5.3+1))*(Math.sin(u*2.6)>-.75?1:0):0}return 0}
   const i=Math.floor(((MANUAL?t:Date.now()/1000+desf)-est.ts)/(est.paso||.05)),h=i>=0&&i<est.env.length;
   if(est.seq!==uSeq){uSeq=est.seq;emo=EMO[est.emocion]?est.emocion:NOM[est.emocion]||'neutral'}if(h)hastaE=t+1.2;return h?est.env[i]:0}
 function paso(t,dt){
   const G=GESTOS[gest.n],ug=t-gest.t,ga=G&&ug<G.s?Math.min(1,ug*5,(G.s-ug)*4):0,v=volumen(t),e=EMO[FIJO||(ga&&G.e)||(t<hastaE?emo:'neutral')]||{},s=(k,b,r)=>A[k]+=(b-A[k])*(1-Math.exp(-dt*r)),hab=A.boca>.05?1:0;
-  const vb=v<.08?0:.16+.84*Math.pow(lim(v,0,1),1.25);s('boca',vb,vb>A.boca?24:15);s('ancho',.5+.5*Math.sin(t*5.3)*Math.sin(t*2.1+1),9);
+  const vb=v<.08?0:.16+.84*Math.pow(lim(v,0,1),1.25);s('boca',vb,vb>A.boca?24:15);s('ancho',.5+.5*Math.sin(t*fr(5.3))*Math.sin(t*fr(2.1)+1),9);
   for(const[k,d]of[['feliz',0],['sonrisa',.0],['ceja',0],['cejaG',0],['rubor',0],['iris',1],['parp',1],['redonda',0]])s(k,e[k]??d,k=='feliz'?22:11);
   for(const k of SIGNOS)s(k,Q.get('signo')===k?1:e[k]||0,9);
   if(JUEGO&&t>proxJ){if(t>miraT&&!hab)miraA('juego',1.4+1.6*Math.abs(Math.sin(t*37.1)));proxJ=t+6+7*Math.abs(Math.sin(t*53.3))}
   const vis=t<miraT&&mira;s('vx',vis?mira[0]:0,8);s('vy',vis?mira[1]:0,8);
-  const m=Q.has('mouse')||Q.has('web')&&performance.now()-ultR<3500;let gx=m?raton[0]:ruido(t,1)*.72,gy=(m?raton[1]:ruido(t*.9,4)*.45)+(e.gy||0)-A.boca*.22*hab,gz=m?raton[0]*.35:ruido(t*.8,7)*.55+(e.feliz?.35:0);
+  const m=Q.has('mouse')||Q.has('web')&&performance.now()-ultR<3500;let gx=m?raton[0]:ruido(t,1)*.72,gy=(m?raton[1]:ruido(t,4,.9)*.45)+(e.gy||0)-A.boca*.22*hab,gz=m?raton[0]*.35:ruido(t,7,.8)*.55+(e.feliz?.35:0);
   gx+=A.vx*.75;gy+=A.vy*.6;
   if(ga){const g=G.m(ug);gx=lerp(gx,g.gx??gx,ga);gy=lerp(gy,g.gy??gy,ga);gz=lerp(gz,g.gz??gz,ga)}
-  const rg=ga?14:5;s('gx',lim(gx,-1,1),rg);s('gy',lim(gy,-1,1),rg+1);s('gz',lim(gz,-1,1),rg-1);s('lad',A.gx*.35+ruido(t*.5,9)*.4,2.5);
-  s('mx',lim((m?raton[0]*1.1:ruido(t*.7,1.4)*.8)+(e.mirax||0)+A.vx*.9,-1,1),14);s('my',lim(m?raton[1]:ruido(t*.6,3)*.5+(e.miray||0)+A.vy*.8,-1,1),14);
-  if(t>prox){ini=t;prox=t+2.2+((Math.sin(t*91.7)+1)/2)*3.2}const u=(t-ini)/.24,par=u<1?Math.abs(1-u*2):1,ab=A.parp*suave(par*1.05);
+  const rg=ga?14:5;s('gx',lim(gx,-1,1),rg);s('gy',lim(gy,-1,1),rg+1);s('gz',lim(gz,-1,1),rg-1);s('lad',A.gx*.35+ruido(t,9,.5)*.4,2.5);
+  s('mx',lim((m?raton[0]*1.1:ruido(t,1.4,.7)*.8)+(e.mirax||0)+A.vx*.9,-1,1),14);s('my',lim(m?raton[1]:ruido(t,3,.6)*.5+(e.miray||0)+A.vy*.8,-1,1),14);
+  if(LAZO&&Math.floor(t/LAZO)>vuelta){vuelta=Math.floor(t/LAZO);prox=t+2}
+  if(t>prox){ini=t;prox=t+2.2+((Math.sin((LAZO?Math.round(t%LAZO*60)/60:t)*91.7)+1)/2)*3.2;if(LAZO&&prox%LAZO<prox-t)prox=1e9}const u=(t-ini)/.24,par=u<1?Math.abs(1-u*2):1,ab=A.parp*suave(par*1.05);
   const nx=A.gx*46+A.gz*70+A.lad*30,ac=(nx-px)/dt;px=nx;                                 // el pelo reacciona a la velocidad de la cabeza
   [[62,6.2,.085],[52,5.4,.10],[95,8,.07]].forEach(([k,c,f],i)=>{const r=R[i];r.v+=(-k*(r.x+lim(ac,-400,400)*f)-c*r.v)*dt;r.x=lim(r.x+r.v*dt,-48,48)});
-  S={...A,t,ojo:{i:ab,d:ab},resp:Math.sin(t*1.75)}}
+  pasoPose(t,dt);S={...A,t,ojo:{i:ab,d:ab},resp:Math.sin(t*fr(1.75))}}
 function dibuja(){carita(S);signos(S);gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-  pinta(M.pelo_atras,pelo(-.55,R));pinta(M.cuello,cuello);pinta(M.cuerpo,cuerpoDef);pinta(M.gargantilla,cuello);pinta(M.orejas,cara(-.12));pinta(M.cara,(x,y)=>cabeza(x,y+S.boca*13*suave((y-715)/105)*suave(1.35-Math.abs(x-806)/150),.1));pinta(M.nariz,cara(.36));pinta(M.viva,cara(.16));pinta(M.lentes,cara(.24));pinta(M.pelo,pelo(.27,R));if(haySignos)pinta(M.signos,cara(.35))}
+  pinta(M.pelo_atras,pelo(-.55,R));pinta(M.cuello,cuello);pintaCuerpo();pinta(M.gargantilla,cuello);pinta(M.orejas,cara(-.12));pinta(M.cara,(x,y)=>cabeza(x,y+S.boca*13*suave((y-715)/105)*suave(1.35-Math.abs(x-806)/150),.1));pinta(M.nariz,cara(.36));pinta(M.viva,cara(.16));pinta(M.lentes,cara(.24));pinta(M.pelo,pelo(.27,R));if(haySignos)pinta(M.signos,cara(.35))}
+// ── brazos: otro cuerpo con la misma ropa mientras dura el gesto (capas/poses/, las hace salidas/lumi-2d/poses.py y pose_pieza.py). Si esa ropa no tiene la pose, lo hace solo con la cabeza
+const POSES={};let pose={n:'',a:0};
+if(Q.get('brazos')!=='0')(async()=>{const T=await(await fetch('capas/poses/poses.json')).json(),de=T[ropa.slice(5)||'normal']||{};for(const n in de){const i=new Image;i.src='capas/poses/'+(ropa.slice(5)||'normal')+'-'+n+'.webp';await i.decode();POSES[n]={m:malla(de[n].caja,i,30),...de[n]}}window.brazos=Object.keys(POSES)})().catch(()=>{window.brazos=[]});else window.brazos=[];
+function pasoPose(t,dt){const G=GESTOS[gest.n],u=t-gest.t,fijo=Q.get('pose'),va=fijo||(G&&u<G.s-.14?gest.n:'');if(va&&POSES[va]&&(pose.n===va||pose.a<=0)){if(pose.n!==va)pose={n:va,a:0};pose.a=Math.min(1,pose.a+dt/.13)}else pose.a=Math.max(0,pose.a-dt/.13)}
+function pintaCuerpo(){const p=POSES[pose.n],a=p?pose.a:0;if(a<1){pinta(M.cuerpo,cuerpoDef);if(!a)return}
+  const h=p.mano,sal=Math.sin(a*Math.PI)*16,w=h?Math.sin(S.t*8.5)*.13:0,co=Math.cos(w),si=Math.sin(w);gl.uniform1f(uA,suave(a));     // h=[codo x, codo y, lado]: el antebrazo se mece al saludar
+  pinta(p.m,(x,y)=>{if(h){const k=suave((h[1]-y)/110)*suave((h[2]*(x-h[3])+30)/60),dx=x-h[0],dy=y-h[1];x+=(dx*co-dy*si-dx)*k;y+=(dx*si+dy*co-dy)*k}const q=cuerpoDef(x,y);return[q[0],q[1]+sal]});gl.uniform1f(uA,1)}
 function hasta(t){if(yaT===null)yaT=t-1/60;let n=0;while(yaT<t-1e-6&&n++<12){const d=Math.min(1/60,t-yaT);yaT+=d;paso(yaT,d)}if(yaT<t)yaT=t}
 window.cuadro=t=>{hasta(t);dibuja();return 1};window.estado=e=>{est=e};window.bocaAhora=()=>S.boca;window.fija=(o)=>{Object.assign(S,o);dibuja()};window.gesto=n=>{gest={n,t:yaT||0};if(JUEGO&&(n==='celebra'||n==='sorpresa'))miraA('juego',1.1)};window.hablando=()=>est.env.length>0&&Date.now()/1000+desf<est.ts+est.env.length*(est.paso||.05)&&Date.now()/1000+desf>est.ts-.3;
 if(!MANUAL){const f=ms=>{if(!window.pausa)cuadro(ms/1000);requestAnimationFrame(f)};requestAnimationFrame(f);
