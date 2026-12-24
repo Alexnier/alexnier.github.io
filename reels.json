@@ -1,5 +1,11 @@
 [
  {
+  "id": "Y1VlByf3PIY",
+  "titulo": "Jefe vencido: Cara de Jade · 2 muertes",
+  "juego": "Phantom Blade Zero",
+  "fecha": "2026-12-24"
+ },
+ {
   "id": "zY0ncXBmZBg",
   "titulo": "Jefe vencido: Yucong de Hielo · 3 muertes",
   "juego": "Phantom Blade Zero",
@@ -64,11 +70,5 @@
   "titulo": "Jefe vencido: Carnicero de Hierro, el Saqueador Frenético",
   "juego": "Phantom Blade Zero",
   "fecha": "2026-12-15"
- },
- {
-  "id": "j-xAP9D-_vw",
-  "titulo": "Jefe vencido: Yan Qiansui, la Doncella de la Cítara · 1 muerte",
-  "juego": "Phantom Blade Zero",
-  "fecha": "2026-12-14"
  }
 ]
