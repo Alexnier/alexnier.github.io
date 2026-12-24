@@ -203,3 +203,17 @@
 .retro .pr-ritmo-carga b{font:32px/1 BoldPixels,monospace}.retro .pr-ritmo-carga small{font:16px/1.15 BoldPixels,monospace}
 .retro .pr-ritmo-pausa{border:0;border-radius:0;background:#c0c0c0;box-shadow:inset 2px 2px #fff,inset -2px -2px #000,inset -4px -4px #808080}
 .pr-credito{margin:26px 0 0;text-align:center;font:700 .75rem var(--f-dato);color:var(--lav-clara)}.pr-credito a{color:inherit}
+/* 24 dic 2026 · récords: número, nombre y puntos en columnas; un nombre largo baja a otro renglón SIN empujar los puntos (antes caían sobre el de abajo) */
+.pr-recs .ficha{min-width:0}.pr-recs .ficha ol{list-style:none;margin:8px 0 0;padding:0;counter-reset:lugar}
+.pr-recs .ficha li{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;column-gap:8px;align-items:baseline;padding:6px 0;border-top:2px dashed var(--lav-clara);counter-increment:lugar}
+.pr-recs .ficha li:first-child{border-top:0}.pr-recs .ficha li::before{content:counter(lugar) '.'}
+.pr-recs .ficha li b{font:inherit;font-size:.92rem;line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.pr-recs .ficha li span{float:none;white-space:nowrap}
+.pr-carta em.pr-mejor:has(b){display:flex;gap:8px;max-width:calc(100% - 36px);box-sizing:border-box}.pr-carta .pr-mejor span{min-width:0;font:inherit;color:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pr-mejor b{flex:none;font:inherit!important}
+.pr-premios p{overflow-wrap:anywhere}
+/* 24 dic 2026 · aviso de la carta nueva (la da «Ritmo de la radio»; manda canal_fans.py → RITMO_CARTA) */
+.pr-nueva{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;max-width:820px;margin:0 auto 34px;padding:22px 26px;background:var(--papel);color:var(--tinta);border:4px solid var(--tinta);border-radius:14px;box-shadow:8px 8px 0 var(--marca)}
+.pr-nueva img{display:block;width:150px;height:auto;transform:rotate(-4deg);filter:drop-shadow(5px 5px 0 var(--marca))}
+.pr-nueva h2{margin:10px 0 6px;font:400 clamp(1.7rem,5vw,2.5rem)/1.05 var(--f-titulo);text-transform:uppercase;color:var(--tinta)}.pr-nueva p{margin:0 0 14px;color:#3a1566}
+.pr-nueva div>span:last-child{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:520px){.pr-nueva{grid-template-columns:104px minmax(0,1fr);gap:16px;padding:16px}.pr-nueva img{width:104px}}

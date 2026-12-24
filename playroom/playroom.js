@@ -83,14 +83,14 @@
       $('pr-recs').innerHTML = Object.entries(NOMBRES).map(([k, n]) => {
         const xs = (r.juegos || {})[k] || [];
         return `<div class="papel ficha"><h3>${e(n)}</h3>${xs.length ? '<ol>' + xs.map(x =>
-          `<li class="${x.nombre.toLowerCase() === (window.Vincular && Vincular.nombre() || mio).toLowerCase() ? 'yo' : ''}">${e(x.nombre)}<span>${x.pts.toLocaleString('es-MX')}</span></li>`).join('') + '</ol>'
+          `<li class="${x.nombre.toLowerCase() === (window.Vincular && Vincular.nombre() || mio).toLowerCase() ? 'yo' : ''}"><b title="${e(x.nombre)}">${e(x.nombre)}</b><span>${x.pts.toLocaleString('es-MX')}</span></li>`).join('') + '</ol>'
           : '<p>Nadie ha jugado este mes. El primer récord es tuyo.</p>'}</div>`;
       }).join('');
       // 12 dic 2026: marquesina con el líder de cada juego y el récord en cada tarjeta
       const lideres = Object.entries(NOMBRES).map(([k, n]) => { const x = ((r.juegos || {})[k] || [])[0]; return x ? `★ ${n}: ${x.nombre} · ${x.pts.toLocaleString('es-MX')}` : `★ ${n}: ¡nadie todavía!`; });
       $('pr-marq').innerHTML = [0, 1].map(() => `<span>${e(lideres.join('   '))}   </span>`).join('');
       document.querySelectorAll('[data-rec]').forEach(el => { const x = ((r.juegos || {})[el.dataset.rec] || [])[0];
-        el.textContent = x ? `Récord: ${x.nombre} · ${x.pts.toLocaleString('es-MX')}` : 'Récord: ¡el primero es tuyo!'; });
+        el.innerHTML = x ? `<span>Récord: ${e(x.nombre)}</span><b>${x.pts.toLocaleString('es-MX')}</b>` : 'Récord: ¡el primero es tuyo!'; if (x) el.title = x.nombre; });
       $('pr-rec-n').textContent = `Récords de ${r.mes_nombre || "este mes"} · se reinician el día 1 · máximo ${r.tope_vinculado || 300} monedas al día con tu cuenta vinculada (${r.tope || 40} solo con el nombre) · Lumi los anuncia en el directo.`;
     } catch (_) { $('pr-recs').innerHTML = '<p>Los récords no cargaron. Lumi debe estar dormida; intenta más tarde.</p>'; }
   }
@@ -160,8 +160,7 @@
       function dibujar() {
         R.fondo(r, 'f-tienda');
         if (!ini.ok) { R.titulo(r, tt, 'LLUVIA DE', 'CARTUCHOS', R.GR.agua, R.GR.rosa, () => { R.pon(r, 'lumi-grande', 120, 322); [[26, 0], [58, 2], [196, 1], [220, 3]].forEach(([X, e], i) => R.pon(r, 'cart-' + e, X, 110 + (tt * 40 + i * 61) % 170, { centro: true })); R.pon(r, 'bicho', 214, 272 - (Math.floor(tt * 5) % 2) * 3); R.pon(r, 'cart-oro', 28, 262, { centro: true }); }); pasar(); return; }
-        const X = Math.round(x * k), corre = Math.abs(meta - x) > 3; R.sombra(r, X, PISO + 1, 15); for (const c of cosas) if (c.y < H - 78) pinta(c);
-        R.pon(r, 'lumi', X, PISO - (corre && Math.floor(t * 12) % 2 ? 2 : 0), { luz: golpe > .7, sy: !corre && Math.floor(t * 2.2) % 2 ? .985 : 1 }); for (const c of cosas) if (c.y >= H - 78) pinta(c);
+        const X = Math.round(x * k), corre = Math.abs(meta - x) > 3; R.sombra(r, X, PISO + 1, 15);         R.pon(r, 'lumi', X, PISO - (corre && Math.floor(t * 12) % 2 ? 2 : 0), { luz: golpe > .7, sy: !corre && Math.floor(t * 2.2) % 2 ? .985 : 1 }); for (const c of cosas) pinta(c);   // siempre por delante de Lumi (Alex, 24 dic: su cabeza los tapaba al caer)
         cajaL(X, PISO - 25); fx.paso(r, 1 / 60); R.hudSNES(r, vidas, VIDAS, pts, Math.floor(t) + ' s');
         if (t < 3 && Math.floor(t * 3) % 3) R.T(r, 'Atrapa cartuchos, no virus', 120, 66, { al: 'center', col: '#f8d048' });
         if (vidas <= 0) R.perdio(r, 'FIN DEL', 'JUEGO'); pasar();
@@ -303,7 +302,7 @@
         const v = Math.hypot(bola.vx, bola.vy); if (v > VMAX) { bola.vx *= VMAX / v; bola.vy *= VMAX / v; }
         if (bola.y > H + 20) {
           bolas--; bola = null;
-          if (bolas > 0) { aviso(`Bola perdida… quedan ${bolas}`); setTimeout(() => { if (vivo) nueva(); }, 900); }
+          if (bolas > 0) { aviso(`¡Se fue! ${bolas === 1 ? 'Queda 1' : `Quedan ${bolas}`}`); setTimeout(() => { if (vivo) nueva(); }, 900); }
         }
       }
       const BOLA = ['...####...', '.##wwgg##.', '.#wwwggg#.', '#wwwggggG#', '#wwgggggG#', '#gggggGGG#', '#gggggGGG#', '.#gggGGG#.', '.##GGGG##.', '...####...'];
@@ -322,7 +321,8 @@
         for (const b of bumpers) tope(b.x * k, b.y * k, b.luz > 0);
         for (const a of aletas) { const [tx, ty] = punta(a), q = [a.px * k, a.py * k, tx * k, ty * k]; R.linea(r, ...q, 8, '#180830'); R.linea(r, ...q, 6, '#a01848'); R.linea(r, q[0], q[1] - 1, q[2], q[3] - 1, 4, '#f85070'); R.linea(r, q[0], q[1] - 2, q[2], q[3] - 2, 1, '#f8b0c0'); R.caja(r, q[0] - 1, q[1] - 1, 3, 3, '#f8f8f8'); }
         if (bola) { R.dib(r, 'bolaP', BOLA, bola.x * k, bola.y * k); if (bola.lanz && !cargando && Math.floor(tt * 2.4) % 2 === 0) R.T(r, 'MANTÉN Y SUELTA', 112, 262, { al: 'center', col: '#f8d048' }); }
-        fx.paso(r, 1 / 60); if (msgT > 0) { const n = msg.toUpperCase(); R.bisel(r, 24, 188, 176, 20); R.T(r, n, 112, 202, { al: 'center', col: '#401080', borde: null }); }
+        fx.paso(r, 1 / 60); if (msgT > 0) { const n = msg.toUpperCase(), a = Math.min(206, Math.max(120, R.ancho(n) + 20)); R.bisel(r, 112 - (a >> 1), 188, a, 20);   // el cuadro crece con el texto
+          R.T(r, n, 112, 202, { al: 'center', col: '#401080', borde: null }); }
         if (bolas <= 0) R.dialogo(r, 'Fin del juego', ['Se te fueron', 'las 3 bolas.'], 'Cerrar', 226); pasar();
       }
       function tope(x, y, si) { x = Math.round(x); y = Math.round(y); const aro = (n, c) => { r.fillStyle = c; for (let j = -n; j <= n; j++) { const w = Math.floor(Math.sqrt(n * n + n - j * j)); r.fillRect(x - w, y + j, w * 2 + 1, 1); } }; aro(14, '#180830'); aro(13, si ? '#f8f8f8' : '#a858e8'); aro(11, si ? '#f8d048' : '#401868'); R.pon(r, 'm-tele-chica', x, y, { centro: true, luz: si }); }   // tope: una tele sobre su base
