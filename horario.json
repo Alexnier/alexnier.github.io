@@ -6,16 +6,9 @@
  },
  "semana": [
   {
-   "dia": "MIÉ",
-   "fecha": "23/12",
-   "hoy": true,
-   "tipo": "descanso",
-   "texto": "Descanso"
-  },
-  {
    "dia": "JUE",
    "fecha": "24/12",
-   "hoy": false,
+   "hoy": true,
    "tipo": "descanso",
    "texto": "Descanso"
   },
@@ -65,6 +58,15 @@
    "hora_txt": "6:00 PM",
    "cambiada": false,
    "juego": "Dragon Quest VIII"
+  },
+  {
+   "dia": "MIÉ",
+   "fecha": "30/12",
+   "hoy": false,
+   "tipo": "amigo",
+   "texto": "Game Effect",
+   "nota": "Parasite Eve · 5:00 PM (7:00 PM CDMX)",
+   "enlace": "https://www.youtube.com/@GameEffectMX"
   }
  ],
  "proximo": {
