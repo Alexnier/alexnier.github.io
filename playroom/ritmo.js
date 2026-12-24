@@ -33,6 +33,18 @@
      esperar otra vez en ese navegador (bórralo para volver a intentar el plan A). Cada paso tiene tope de RIT.CARGA_MAX s; si todo falla, regresa
      al menú con aviso.
    · Velocidad de caída por nivel: RIT.VEL (píxeles por segundo en el canvas de 360×480).
+   · 24 dic 2026 (Alex: «métele más canciones y mejora la experiencia»): las 200 canciones de la radio, y además:
+     - BUSCAR por nombre, filtro (nuevas, sin jugar, mis mejores, por género), 🎲 al azar y ♪ para oír un pedazo antes de jugar
+       (RIT.OIR_DESDE s, dura RIT.OIR_SEG). «Nueva» = entró hace menos de RIT.NUEVA_DIAS (campo «desde»; no las primeras del 21 dic).
+     - PAUSA: botón ❚❚, Esc o P (si P no es una de tus teclas), y sola si cambias de pestaña. Al seguir hay cuenta de 3.
+     - AJUSTES (plegable): teclas, velocidad de caída (VELOCIDADES; localStorage «ritmo-vel»), retraso, CALIBRAR (tocas al ritmo de
+       CAL.GOLPES clics y pone el retraso solo) y PRÁCTICA (localStorage «ritmo-practica»: la señal no se corta, pero esa partida no
+       da puntos, monedas ni carta).
+     - Al calificar dice TEMPRANO / TARDE; al terminar, calificación S A B C D (NOTAS, por precisión; se guarda la mejor en
+       localStorage «ritmo-nota-<n>-<nivel>»), «Repetir esta canción» y, si siempre tocas igual de tarde o temprano, un botón que lo corrige.
+     - CARTA ESPECIAL «Reina del ritmo»: terminar cualquier canción en Difícil sin que se corte la señal, con la cuenta vinculada. Aquí
+       solo se avisa (tercer dato de terminar()); la da el bot una vez por fan (canal_fans.py → RITMO_CARTA).
+     - En canciones cuyo tempo se mueve, el mapa trae «tiempos» y la línea pulsa con ellos.
    Mapas: playroom/ritmo/canciones.json y NNN.json; los hace studio/ritmo_lumi.py desde el audio (ver su encabezado). El audio es
    el mismo de la radio (radio/canciones/*.m4a).
    Monedas y récords: igual que los demás (playroom.js → API/juego, clave «ritmo»; el bot valida con integrations/canal_fans.py →
@@ -40,7 +52,7 @@
    Opciones (aquí): RIT. */
 (() => {
   const RIT = { PERFECTO: .045, BIEN: .1, FALLO: .14, PTS_PERFECTO: 300, PTS_BIEN: 100, MULT_CADA: 10, MULT_MAX: 4, FC: .1,
-    CARGA_MAX: 20, DECODIFICAR_MAX: 8, VIDA: 100, VIDA_FALLO: 8, VIDA_BIEN: 1, VIDA_PERFECTO: 2, ESPERA: 2.2, RETRASO_MIN: -200, RETRASO_MAX: 400,
+    CARGA_MAX: 20, DECODIFICAR_MAX: 8, VIDA: 100, VIDA_FALLO: 8, VIDA_BIEN: 1, VIDA_PERFECTO: 2, ESPERA: 2.2, RETRASO_MIN: -200, RETRASO_MAX: 400, OIR_DESDE: 45, OIR_SEG: 15, NUEVA_DIAS: 14,
     VEL: { facil: 250, normal: 320, dificil: 390 } };
   const NIVELES = { facil: 'Fácil', normal: 'Normal', dificil: 'Difícil' };
   const FLECHAS = ['arrowleft', 'arrowdown', 'arrowup', 'arrowright'];
@@ -52,6 +64,9 @@
     try { const t = JSON.parse(localStorage.getItem('ritmo-teclas')); if (Array.isArray(t) && t.length === 4 && t.every(sirve) && new Set(t).size === 4) return t; } catch (_) {}
     return [...COMBOS[0]];
   };
+  const VELOCIDADES = { '0.8': 'Lenta', '1': 'Normal', '1.25': 'Rápida', '1.5': 'Turbo' };
+  const CAL = { GOLPES: 12, CADA: .6 };
+  const NOTAS = [[95, 'S'], [88, 'A'], [78, 'B'], [65, 'C'], [0, 'D']];   // precisión mínima
   const W = 360, H = 480, Z = 3, CAR = 70, X0 = (W - CAR * 4) / 2, LINEA = 412;
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const e = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -68,6 +83,11 @@
     let teclas = leerTeclas(), espera = -1;   // espera: carril que está esperando su tecla nueva (-1 = ninguno)
     // la Radio Lumi flotante del sitio (radio/radio.js) se calla mientras suena una canción del juego y regresa al salir
     const radio = window.RadioLumi && window.RadioLumi.au; let radioSonaba = false;
+    let vel = VELOCIDADES[localStorage.getItem('ritmo-vel')] ? +localStorage.getItem('ritmo-vel') : 1, practica = localStorage.getItem('ritmo-practica') === '1';
+    let buscar = '', filtro = '', ajustes = false, muestra = null, muestraN = 0, muestraT = 0, cal = null;
+    const repite = window.PR_RITMO_REPITE; window.PR_RITMO_REPITE = 0;
+    if (repite) try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) {}   // en el mismo toque de «Repetir»
+    const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
     const callarRadio = () => { if (radio && !radio.paused) { radioSonaba = true; radio.pause(); } };
     const quitar = [];
     const on = (el, ev, f, o) => { el.addEventListener(ev, f, o); quitar.push(() => el.removeEventListener(ev, f, o)); };
@@ -75,22 +95,84 @@
     /* ── menú ── */
     const menu = document.createElement('div'); menu.className = 'pr-ritmo'; caja.appendChild(menu);
     hud('Elige nivel y canción');
-    function pintarMenu(aviso = '') {
-      menu.innerHTML = `<div class="pr-ritmo-cab"><b>Ritmo de la radio</b><span>${teclas.map(k => e(letra(k))).join(' ')} · o toca los carriles</span></div>
-        <div class="pr-ritmo-niv">${Object.entries(NIVELES).map(([k, v]) => `<button type="button" data-nivel="${k}" class="${k === nivel ? 'si' : ''}">${v}</button>`).join('')}</div>
-        <div class="pr-ritmo-tec"><b>Tus teclas</b>
-          <div class="combos">${COMBOS.map((c, i) => `<button type="button" data-combo="${i}" class="${c.join() === teclas.join() ? 'si' : ''}">${c.map(letra).join(' ')}</button>`).join('')}</div>
-          <div class="carriles">${teclas.map((k, l) => `<button type="button" data-carril="${l}" class="${l === espera ? 'si' : ''}" aria-label="Cambiar la tecla del carril ${l + 1}">${l === espera ? '?' : e(letra(k))}</button>`).join('')}</div>
-          <small aria-live="polite">${espera >= 0 ? `Presiona la tecla del carril ${espera + 1} (Esc cancela).` : 'O toca un cuadro para poner la tecla que quieras.'}</small></div>
-        <div class="pr-ritmo-ret">Retraso del audio <button type="button" data-ret="-10">−</button><b>${retraso} ms</b><button type="button" data-ret="10">+</button>
-          <small>Súbelo si el sonido llega tarde (Bluetooth).</small></div>
-        ${aviso ? `<p class="pr-ritmo-aviso">${e(aviso)}</p>` : ''}
-        <ol class="pr-ritmo-lista">${lista.map(c => { const m = +localStorage.getItem(`ritmo-mejor-${c.n}-${nivel}`) || 0;
-          return `<li><button type="button" data-n="${c.n}"><span class="t">${e(c.titulo)}</span><span class="en">${e(c.en)}</span>
+    const plano = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const nueva = c => c.desde > '2026-12-21' && Date.now() - Date.parse(c.desde) < RIT.NUEVA_DIAS * 864e5;
+    const mejor = c => +localStorage.getItem(`ritmo-mejor-${c.n}-${nivel}`) || 0;
+    const visibles = () => {
+      const q = plano(buscar).trim();
+      const xs = lista.filter(c => (!q || plano(`${c.titulo} ${c.en} ${c.genero} ${c.anio}`).includes(q))
+        && (!filtro || (filtro === '+nuevas' ? nueva(c) : filtro === '+sin' ? !mejor(c) : filtro === '+mias' ? mejor(c) : c.genero === filtro)));
+      return filtro === '+mias' ? xs.sort((a, b) => mejor(b) - mejor(a)) : xs;
+    };
+    function pintarLista() {
+      const xs = visibles(), ol = menu.querySelector('.pr-ritmo-lista'); if (!ol) return;
+      menu.querySelector('.pr-ritmo-cuantas').textContent = xs.length === 1 ? '1 canción' : `${xs.length} canciones`;
+      ol.innerHTML = xs.map(c => { const m = mejor(c), nt = localStorage.getItem(`ritmo-nota-${c.n}-${nivel}`) || '';
+        return `<li><button type="button" class="jugar" data-n="${c.n}"><span class="t">${e(c.titulo)}</span><span class="en">${e(c.en)}${nueva(c) ? ' <i>Nueva</i>' : ''}</span>
             <span class="d">${e(c.genero)} · ${c.anio} · ${Math.round(c.bpm)} BPM · ${c.niveles[nivel]} notas</span>
-            <span class="m">${m ? 'Tu mejor: ' + num(m) : '¡Estrénala!'}</span></button></li>`; }).join('')}</ol>`;
+            <span class="m">${m ? 'Tu mejor: ' + num(m) + (nt ? ' · ' + e(nt) : '') : '¡Estrénala!'}</span></button>
+          <button type="button" class="oir ${c.n === muestraN ? 'si' : ''}" data-oir="${c.n}" aria-label="${c.n === muestraN ? 'Parar' : 'Oír un pedazo de'} ${e(c.en || c.titulo)}">${c.n === muestraN ? '■' : '♪'}</button></li>`; }).join('')
+        || '<li class="nada">Ninguna canción con eso. Prueba otra palabra.</li>';
     }
-    const ponerTeclas = t => { teclas = t; localStorage.setItem('ritmo-teclas', JSON.stringify(t)); };
+    function pintarMenu(aviso = '') {
+      const generos = [...new Set(lista.map(c => c.genero))].sort((a, b) => a.localeCompare(b, 'es'));
+      const op = (v, t) => `<option value="${e(v)}"${v === filtro ? ' selected' : ''}>${e(t)}</option>`;
+      menu.innerHTML = `<div class="pr-ritmo-cab"><b>Ritmo de la radio</b><span class="tec">${teclas.map(k => e(letra(k))).join(' ')} · Esc = pausa</span><span class="dedo">Toca los 4 carriles · ❚❚ = pausa</span></div>
+        <div class="pr-ritmo-niv">${Object.entries(NIVELES).map(([k, v]) => `<button type="button" data-nivel="${k}" class="${k === nivel ? 'si' : ''}">${v}</button>`).join('')}</div>
+        ${aviso ? `<p class="pr-ritmo-aviso" role="status">${e(aviso)}</p>` : ''}
+        ${nivel === 'dificil' ? `<p class="pr-ritmo-premio"><img src="cartas/img/chica/lumi-ritmo.webp" alt="" width="52" height="73"><span><b>Carta especial</b>Termina una canción en Difícil sin que se corte la señal y es tuya.${practica ? ' <b>Apaga la práctica para ganarla.</b>' : ''}</span></p>` : ''}
+        <details class="pr-ritmo-aj"${ajustes ? ' open' : ''}><summary>⚙ Ajustes${practica ? ' · práctica' : ''}</summary>
+          <div class="pr-ritmo-tec"><b>Tus teclas</b>
+            <div class="combos">${COMBOS.map((c, i) => `<button type="button" data-combo="${i}" class="${c.join() === teclas.join() ? 'si' : ''}">${c.map(letra).join(' ')}</button>`).join('')}</div>
+            <div class="carriles">${teclas.map((k, l) => `<button type="button" data-carril="${l}" class="${l === espera ? 'si' : ''}" aria-label="Cambiar la tecla del carril ${l + 1}">${l === espera ? '?' : e(letra(k))}</button>`).join('')}</div>
+            <small aria-live="polite">${espera >= 0 ? `Presiona la tecla del carril ${espera + 1} (Esc cancela).` : 'O toca un cuadro para poner la tecla que quieras.'}</small></div>
+          <div class="pr-ritmo-op"><b>Velocidad</b>${Object.entries(VELOCIDADES).map(([k, v]) => `<button type="button" data-vel="${k}" class="${+k === vel ? 'si' : ''}">${v}</button>`).join('')}</div>
+          <div class="pr-ritmo-ret">Retraso del audio <button type="button" data-ret="-10" aria-label="Menos retraso">−</button><b>${retraso} ms</b><button type="button" data-ret="10" aria-label="Más retraso">+</button>
+            <button type="button" data-cal="1">Calibrar</button><small>¿Usas Bluetooth o sientes que no cuadra? Calibra: tocas al ritmo y se ajusta solo.</small></div>
+          <div class="pr-ritmo-op"><b>Práctica</b><button type="button" data-practica="1" class="${practica ? 'si' : ''}" aria-pressed="${practica}">${practica ? 'Prendida' : 'Apagada'}</button><small>La señal no se corta, pero no da puntos ni monedas.</small></div>
+        </details>
+        <div class="pr-ritmo-busca"><input type="search" placeholder="Buscar canción" aria-label="Buscar canción" value="${e(buscar)}" autocomplete="off">
+          <select aria-label="Qué canciones ver">${op('', 'Todas')}${op('+nuevas', '✨ Nuevas')}${op('+sin', 'Sin jugar')}${op('+mias', 'Mis mejores')}<optgroup label="Género">${generos.map(g => op(g, g)).join('')}</optgroup></select>
+          <button type="button" data-azar="1">🎲 Al azar</button></div>
+        <p class="pr-ritmo-cuantas" aria-live="polite"></p><ol class="pr-ritmo-lista"></ol>`;
+      menu.querySelector('details').ontoggle = ev => { ajustes = ev.target.open; };
+      pintarLista();
+    }
+    on(menu, 'input', ev => { if (ev.target.type === 'search') { buscar = ev.target.value; pintarLista(); } });
+    on(menu, 'change', ev => { if (ev.target.tagName === 'SELECT') { filtro = ev.target.value; pintarLista(); } });
+    /* ── oír un pedazo antes de jugar ── */
+    function callarMuestra() { clearTimeout(muestraT); if (muestra) { muestra.pause(); muestra.removeAttribute('src'); muestra.load(); muestra = null; } muestraN = 0; }
+    function oir(n) {
+      const otra = n !== muestraN, c = lista.find(x => x.n === n); callarMuestra();
+      if (otra && c) {
+        callarRadio(); muestraN = n; const au = muestra = new Audio(c.archivo + '#t=' + RIT.OIR_DESDE);
+        const listo = () => { if (au.currentTime < RIT.OIR_DESDE - 1) try { au.currentTime = RIT.OIR_DESDE; } catch (_) {} };
+        au.addEventListener('loadedmetadata', listo, { once: true });
+        au.addEventListener('playing', () => { if (muestra === au) muestraT = setTimeout(() => { callarMuestra(); pintarLista(); }, RIT.OIR_SEG * 1000); }, { once: true });
+        au.play().catch(() => { if (muestra === au) { callarMuestra(); pintarLista(); } });
+      }
+      pintarLista();
+    }
+    /* ── calibrar: clics parejos; la mediana de lo que te tardas es el retraso ── */
+    function calibrar() {
+      callarMuestra(); callarRadio();
+      const ac = new (window.AudioContext || window.webkitAudioContext)(), t0 = ac.currentTime + 1, golpes = [];
+      for (let i = 0; i < CAL.GOLPES; i++) { const o = ac.createOscillator(), g = ac.createGain(), t = t0 + i * CAL.CADA; o.frequency.value = i % 4 ? 880 : 1320;
+        g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + .06); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .08); }
+      const salir = txt => { clearTimeout(cal.fin); cal = null; ac.close().catch(() => {}); ajustes = true; if (vivo) pintarMenu(txt); };
+      cal = { tocar() { const t = ac.currentTime - (ac.outputLatency || 0) - t0, i = Math.round(t / CAL.CADA); if (i < 0 || i >= CAL.GOLPES) return;
+          golpes.push(t - i * CAL.CADA); const c = menu.querySelector('.cuenta'); if (c) c.textContent = `${golpes.length} de ${CAL.GOLPES}`; },
+        salir, fin: setTimeout(() => {
+          const xs = golpes.sort((a, b) => a - b); if (xs.length < 6) return salir('Faltaron toques. Inténtalo otra vez.');
+          const m = xs[xs.length >> 1], disp = xs.map(x => Math.abs(x - m)).sort((a, b) => a - b)[xs.length >> 1];
+          if (disp > .07) return salir('Los toques salieron muy disparejos. Inténtalo otra vez.');
+          retraso = Math.max(RIT.RETRASO_MIN, Math.min(RIT.RETRASO_MAX, Math.round(m * 100) * 10)); guardar('ritmo-retraso', retraso); salir(`¡Listo! Tu retraso quedó en ${retraso} ms.`);
+        }, (1 + CAL.GOLPES * CAL.CADA + .3) * 1000) };
+      menu.innerHTML = `<div class="pr-ritmo-carga"><b>Calibrar</b><span>Toca con cada «tic»</span><button type="button" class="golpe" data-golpe="1">¡Aquí!</button><small>o usa cualquier tecla (Esc cancela)</small><small class="cuenta">0 de ${CAL.GOLPES}</small></div>`;
+    }
+    on(menu, 'pointerdown', ev => { if (cal && ev.target.closest('.golpe')) { ev.preventDefault(); cal.tocar(); } });
+    on(window, 'keydown', ev => { if (!cal || ev.repeat) return; ev.preventDefault(); ev.stopPropagation(); ev.key === 'Escape' ? cal.salir('') : cal.tocar(); }, true);
+    const ponerTeclas = t => { teclas = t; guardar('ritmo-teclas', JSON.stringify(t)); };
     on(window, 'keydown', ev => {   // tecla nueva para el carril que espera
       if (espera < 0) return;
       const k = ev.key.toLowerCase();
@@ -103,18 +185,26 @@
       const b = ev.target.closest('button'); if (!b) return;
       if (b.dataset.carril) { espera = espera === +b.dataset.carril ? -1 : +b.dataset.carril; pintarMenu(); return; }
       espera = -1;
+      if (b.dataset.golpe) return;
+      if (b.dataset.oir) { oir(+b.dataset.oir); return; }
+      if (b.dataset.cal) { calibrar(); return; }
+      if (b.dataset.vel) { vel = +b.dataset.vel; guardar('ritmo-vel', b.dataset.vel); pintarMenu(); return; }
+      if (b.dataset.practica) { practica = !practica; guardar('ritmo-practica', practica ? '1' : ''); pintarMenu(); return; }
+      if (b.dataset.azar) { const xs = visibles(); if (xs.length) empezar(xs[Math.floor(Math.random() * xs.length)]); return; }
       if (b.dataset.combo) { ponerTeclas([...COMBOS[+b.dataset.combo]]); pintarMenu(); return; }
       if (b.dataset.nivel) { nivel = b.dataset.nivel; localStorage.setItem('ritmo-nivel', nivel); pintarMenu(); }
       else if (b.dataset.ret) { retraso = Math.max(RIT.RETRASO_MIN, Math.min(RIT.RETRASO_MAX, retraso + +b.dataset.ret)); localStorage.setItem('ritmo-retraso', retraso); pintarMenu(); }
       else if (b.dataset.n) empezar(lista.find(c => c.n === +b.dataset.n));
     });
-    fetch('playroom/ritmo/canciones.json', { cache: 'no-store' }).then(r => r.json()).then(j => { lista = j.canciones || []; if (vivo) pintarMenu(); })
+    fetch('playroom/ritmo/canciones.json', { cache: 'no-store' }).then(r => r.json()).then(j => { lista = j.canciones || []; if (!vivo) return; const c = repite && lista.find(x => x.n === repite); c ? empezar(c) : pintarMenu(); })
       .catch(() => { menu.innerHTML = '<p class="pr-ritmo-aviso">No cargó la lista de canciones. Intenta otra vez.</p>'; });
 
     /* ── partida ── */
     async function empezar(c) {
       // el AudioContext se crea en el mismo toque (el navegador no deja sonar sin un toque)
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      callarMuestra(); callarRadio();
+      ctx = ctx && ctx.state !== 'closed' ? ctx : new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
       const au = new Audio(); au.preload = 'auto';   // plan B (el mismo método de la radio), creado en el toque
       const carga = txt => { if (vivo) menu.innerHTML = `<div class="pr-ritmo-carga"><b>Sintonizando…</b><span>${e(c.titulo)}</span><small>${e(c.en)}</small><small>${e(txt)}</small></div>`; };
       carga('Bajando la canción…'); hud('Cargando la canción…');
@@ -152,14 +242,16 @@
         fuente = ctx.createBufferSource(); fuente.buffer = buf;
         const gan = ctx.createGain(); fuente.connect(gan).connect(ctx.destination);
         const inicio = ctx.currentTime + RIT.ESPERA; fuente.start(inicio);
-        return { dur: buf.duration, ahora: () => ctx.currentTime - inicio - retraso / 1000 - (ctx.outputLatency || 0),
+        return { dur: buf.duration, pausar: () => ctx.suspend().catch(() => {}), seguir: () => ctx.resume().catch(() => {}), ahora: () => ctx.currentTime - inicio - retraso / 1000 - (ctx.outputLatency || 0),
           callar: () => { try { gan.gain.setTargetAtTime(0, ctx.currentTime, .15); fuente.stop(ctx.currentTime + .6); } catch (_) {} } };
       }
       fuente = { stop: () => au.pause() };
-      const t0 = performance.now() + RIT.ESPERA * 1000; let sono = false, base = 0, baseT = 0;
+      let t0 = performance.now() + RIT.ESPERA * 1000, parado = 0, sono = false, base = 0, baseT = 0;
       return { dur: au.duration || Infinity,
+        pausar: () => { parado = performance.now(); if (sono) { base = au.currentTime; au.pause(); } },
+        seguir: () => { const now = performance.now(); if (!sono) t0 += now - parado; parado = 0; baseT = now; if (sono) au.play().catch(() => {}); },
         ahora: () => {
-          const now = performance.now();
+          const now = parado || performance.now();
           if (!sono) { if (now < t0) return (now - t0) / 1000 - retraso / 1000; sono = true; au.currentTime = 0; au.play().catch(() => {}); baseT = now; }
           if (au.currentTime !== base) { base = au.currentTime; baseT = now; }
           return (au.paused ? base : base + (now - baseT) / 1000) - retraso / 1000;
@@ -171,14 +263,21 @@
       const cv = document.createElement('canvas'); cv.width = W * Z; cv.height = H * Z; caja.appendChild(cv);
       const g = cv.getContext('2d'); g.scale(Z, Z);
       const notas = (mapa.notas[nivel] || []).map(([t, l]) => ({ t, l, ok: 0 }));   // ok: 0 pendiente, 1 tocada, -1 fallada
-      const R = reloj(buf, au), vel = RIT.VEL[nivel], beat = 60 / mapa.bpm, fin = Math.min(mapa.seg, R.dur);
+      const R = reloj(buf, au), cae = RIT.VEL[nivel] * vel, tiempos = mapa.tiempos || null, beat = 60 / mapa.bpm, fin = Math.min(mapa.seg, R.dur);
       let pts = 0, combo = 0, maxCombo = 0, vida = RIT.VIDA, perf = 0, bien = 0, fallo = 0, juicio = null, frase = null, terminado = false;
       const apretado = [0, 0, 0, 0], brillo = [0, 0, 0, 0], chispas = [];
       const ahora = R.ahora;
       const mult = () => Math.min(RIT.MULT_MAX, 1 + Math.floor(combo / RIT.MULT_CADA));
+      const difs = []; let itiempo = 0;   // difs: cuánto antes (−) o después (+) tocaste cada nota
+      let pausa = false, cuenta = 0;       // cuenta: hora en que termina el 3-2-1 al seguir
+      const pausar = () => { if (terminado) return; cuenta = 0; if (!pausa) { pausa = true; R.pausar(); } bp.textContent = '▶'; };
+      const seguir = () => { if (pausa && !cuenta) { cuenta = performance.now() + 3000; bp.textContent = '❚❚'; } };
+      const bp = document.createElement('button'); bp.type = 'button'; bp.className = 'pr-ritmo-pausa'; bp.textContent = '❚❚'; bp.setAttribute('aria-label', 'Pausa');
+      caja.appendChild(bp); on(bp, 'click', () => { bp.blur(); pausa && !cuenta ? seguir() : pausar(); });
+      on(document, 'visibilitychange', () => { if (document.hidden) pausar(); });
       let sig = 0;   // primera nota aún no resuelta (las notas vienen en orden)
 
-      function calificar(n, tipo) {
+      function calificar(n, tipo, dif = 0) {
         n.ok = tipo === 'fallo' ? -1 : 1;
         if (tipo === 'fallo') { fallo++; combo = 0; vida -= RIT.VIDA_FALLO; }
         else {
@@ -189,10 +288,10 @@
           if (FRASES[combo]) frase = { t: 0, txt: FRASES[combo] };
         }
         vida = Math.max(0, Math.min(RIT.VIDA, vida));
-        juicio = { tipo, t: 0, l: n.l };
+        juicio = { tipo, t: 0, l: n.l, lado: tipo === 'perfecto' || !dif ? '' : dif < 0 ? 'TEMPRANO' : 'TARDE' };
       }
       function tocar(l) {
-        if (terminado) return;
+        if (terminado || pausa) return;
         apretado[l] = 1; brillo[l] = 1;
         const t = ahora(); let mejor = null;
         for (let i = sig; i < notas.length && notas[i].t <= t + RIT.FALLO; i++) {
@@ -201,18 +300,20 @@
           if (!mejor || Math.abs(n.t - t) < Math.abs(mejor.t - t)) mejor = n;
         }
         if (!mejor) return;
-        const d = Math.abs(mejor.t - t);
-        calificar(mejor, d <= RIT.PERFECTO ? 'perfecto' : d <= RIT.BIEN ? 'bien' : 'fallo');
+        const d = Math.abs(mejor.t - t); difs.push(t - mejor.t);
+        calificar(mejor, d <= RIT.PERFECTO ? 'perfecto' : d <= RIT.BIEN ? 'bien' : 'fallo', t - mejor.t);
       }
       const mano = teclas.some(k => FLECHAS.includes(k)) ? [teclas] : [teclas, FLECHAS];   // las flechas también valen si no las usas tú
       const cual = ev => { const k = ev.key.toLowerCase(); for (const t of mano) if (t.includes(k)) return t.indexOf(k); return -1; };
       // al terminar, o si escribes en un campo (tu nombre) o usas Ctrl/Alt/Meta, las teclas vuelven a ser normales
       const kd = ev => { if (terminado || ev.ctrlKey || ev.altKey || ev.metaKey || ev.target.closest?.('input,textarea')) return;
-        const l = cual(ev); if (l < 0) return; ev.preventDefault(); if (!ev.repeat) tocar(l); };
+        const l = cual(ev);
+        if (ev.key === 'Escape' || (l < 0 && ev.key.toLowerCase() === 'p')) { ev.preventDefault(); if (!ev.repeat) pausa && !cuenta ? seguir() : pausar(); return; }
+        if (l < 0) return; ev.preventDefault(); if (!ev.repeat) tocar(l); };
       const ku = ev => { const l = cual(ev); if (l >= 0) apretado[l] = 0; };
       const dedos = new Map();
       const carril = ev => { const r = cv.getBoundingClientRect(); return Math.max(0, Math.min(3, Math.floor(((ev.clientX - r.left) / r.width * W - X0) / CAR))); };
-      const pd = ev => { ev.preventDefault(); const l = carril(ev); dedos.set(ev.pointerId, l); tocar(l); };
+      const pd = ev => { ev.preventDefault(); if (pausa) { seguir(); return; } const l = carril(ev); dedos.set(ev.pointerId, l); tocar(l); };
       const pu = ev => { const l = dedos.get(ev.pointerId); if (l !== undefined) { apretado[l] = 0; dedos.delete(ev.pointerId); } };
       on(window, 'keydown', kd); on(window, 'keyup', ku);
       on(cv, 'pointerdown', pd); on(window, 'pointerup', pu); on(window, 'pointercancel', pu);
@@ -230,10 +331,11 @@
         g.lineWidth = Math.max(3, tam / 6); g.strokeStyle = C.tinta; g.strokeText(t, x, y); g.fillStyle = color; g.fillText(t, x, y);
       }
       function dibujar(t, dt) {
-        g.fillStyle = C.noche; g.fillRect(0, 0, W, H);
+        if (window.PR_FX) PR_FX.fondo(g, 'cartuchos', W, H, .72); else { g.fillStyle = C.noche; g.fillRect(0, 0, W, H); }   // el cuarto de Lumi, oscurecido
         g.font = '900 78px "Zen Kaku Gothic New",sans-serif'; g.fillStyle = 'rgba(196,107,255,.07)'; g.textAlign = 'center'; g.fillText('リズム', W / 2, 250);
         // pulso del tiempo en la línea
-        const fase = t > 0 ? ((t - mapa.fase) / beat) % 1 : 1, pulso = Math.max(0, 1 - Math.abs(fase < .5 ? fase : fase - 1) * 6);
+        if (tiempos) while (itiempo < tiempos.length - 2 && tiempos[itiempo + 1] <= t) itiempo++;
+        const fase = t <= 0 ? 1 : tiempos ? Math.max(0, Math.min(1, (t - tiempos[itiempo]) / (tiempos[itiempo + 1] - tiempos[itiempo]))) : ((t - mapa.fase) / beat) % 1, pulso = Math.max(0, 1 - Math.abs(fase < .5 ? fase : fase - 1) * 6);
         for (let l = 0; l < 4; l++) {
           const x = X0 + l * CAR;
           g.fillStyle = l % 2 ? 'rgba(46,22,80,.55)' : 'rgba(36,18,63,.55)'; g.fillRect(x, 0, CAR, H);
@@ -253,7 +355,7 @@
         }
         // casetes
         for (let i = sig; i < notas.length; i++) {
-          const n = notas[i], y = LINEA - (n.t - t) * vel;
+          const n = notas[i], y = LINEA - (n.t - t) * cae;
           if (y < -20) break;
           if (n.ok === 1) continue;
           casete(X0 + n.l * CAR + CAR / 2, y, n.ok === -1 ? '#4a3a66' : COLOR[n.l], n.ok === -1 ? .5 : 1);
@@ -264,7 +366,7 @@
         if (juicio && juicio.t < .5) {
           const s = 1 + Math.max(0, .15 - juicio.t) * 2, col = { perfecto: C.oro, bien: C.clara, fallo: C.rosa }[juicio.tipo];
           g.save(); g.translate(W / 2, 300); g.scale(s, s); g.globalAlpha = Math.min(1, (.5 - juicio.t) * 4);
-          texto({ perfecto: '¡PERFECTO!', bien: 'BIEN', fallo: 'FALLO' }[juicio.tipo], 0, 0, 30, col); g.restore(); g.globalAlpha = 1;
+          texto({ perfecto: '¡PERFECTO!', bien: 'BIEN', fallo: 'FALLO' }[juicio.tipo], 0, 0, 30, col); if (juicio.lado) texto(juicio.lado, 0, 20, 13, C.papel); g.restore(); g.globalAlpha = 1;
         }
         if (frase && frase.t < 2.2) {
           g.globalAlpha = Math.min(1, (2.2 - frase.t) * 2, frase.t * 6);
@@ -274,7 +376,7 @@
         }
         // señal (vida) y avance de la canción
         g.fillStyle = C.tinta; g.fillRect(0, 0, W, 26);
-        g.font = '700 9px "Space Mono",monospace'; g.textAlign = 'left'; g.fillStyle = C.clara; g.fillText('SEÑAL', 8, 17);
+        g.font = '700 9px "Space Mono",monospace'; g.textAlign = 'left'; g.fillStyle = C.clara; g.fillText(practica ? 'PRÁCT' : 'SEÑAL', 8, 17);
         g.fillStyle = '#3a2a55'; g.fillRect(50, 8, 150, 11);
         g.fillStyle = vida > 50 ? C.verde : vida > 25 ? C.oro : C.rosa; g.fillRect(50, 8, 150 * vida / RIT.VIDA, 11);
         g.textAlign = 'right'; g.fillStyle = C.oro; g.font = '400 15px Anton,Impact,sans-serif'; g.fillText(num(pts), W - 8, 19);
@@ -287,20 +389,48 @@
         const total = perf + bien + fallo, fc = !corte && fallo === 0 && total > 0 && total === notas.length;
         if (fc) pts = Math.round(pts * (1 + RIT.FC));
         const prec = total ? Math.round((perf + bien * .5) / total * 100) : 0;
-        const clave = `ritmo-mejor-${c.n}-${nivel}`; if (pts > (+localStorage.getItem(clave) || 0)) localStorage.setItem(clave, pts);
+        const nota = corte ? '' : NOTAS.find(x => prec >= x[0])[1], completa = !corte && !practica;
+        if (!practica) {
+          const clave = `ritmo-mejor-${c.n}-${nivel}`; if (pts > (+localStorage.getItem(clave) || 0)) guardar(clave, pts);
+          const kn = `ritmo-nota-${c.n}-${nivel}`, orden = 'DCBAS'; if (nota && orden.indexOf(nota) > orden.indexOf(localStorage.getItem(kn) || '?')) guardar(kn, nota);
+        }
+        bp.remove();
         g.fillStyle = 'rgba(18,6,31,.78)'; g.fillRect(0, 0, W, H);
         // arriba, porque la tarjeta de puntos del Playroom (#pr-fin) tapa el centro
         texto(corte ? '¡SE CORTÓ LA SEÑAL!' : fc ? '¡FULL COMBO!' : '¡CANCIÓN COMPLETA!', W / 2, 62, 28, corte ? C.rosa : C.oro);
         g.font = '700 12px "Space Mono",monospace'; g.textAlign = 'center'; g.fillStyle = C.papel;
+        const cx = nota ? 206 : W / 2;
         [`${NIVELES[nivel]} · ${c.en || c.titulo}`, `Perfecto ${perf} · Bien ${bien} · Fallo ${fallo}`, `Combo máximo ${maxCombo} · Precisión ${prec}%`]
-          .forEach((x, i) => g.fillText(x, W / 2, 86 + i * 18));
+          .forEach((x, i) => g.fillText(x, cx, 86 + i * 18, 250));
+        if (nota) texto(nota, 44, 122, 58, nota === 'S' ? C.oro : nota === 'D' ? C.rosa : C.clara);
         hud(`${num(pts)} pts · ${NIVELES[nivel]} · precisión ${prec}%`);
-        terminar(pts, Math.max(0, Math.min(ahora(), fin)));
+        const seg = Math.max(0, Math.min(ahora(), fin));
+        if (practica) {   // sin puntos ni monedas: solo la tarjeta
+          document.getElementById('pr-fin').hidden = false; document.getElementById('pr-fin-t').textContent = 'Práctica';
+          document.getElementById('pr-fin-p').textContent = `Precisión ${prec}%. Apaga la práctica en Ajustes para ganar puntos y monedas.`;
+        } else terminar(pts, seg, { cancion: c.n, nivel, completa });
+        extras();
+        setTimeout(limpiar, 900);   // después de que baja la música
+      }
+      function extras() {   // botones en la tarjeta final (playroom.js los quita con .pr-extra al abrir otra partida)
+        const otra = document.getElementById('pr-otra'); if (!otra) return;
+        const boton = (txt, f) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'boton chico pr-extra pr-ritmo-otra'; b.textContent = txt; b.onclick = () => f(b); otra.before(b); };
+        const xs = [...difs].sort((a, b) => a - b), m = xs.length >= 40 ? Math.round(xs[xs.length >> 1] * 100) * 10 : 0;
+        if (Math.abs(m) >= 20) boton(`Tocas ${Math.abs(m)} ms ${m > 0 ? 'tarde' : 'temprano'}: corregir`, b => {
+          retraso = Math.max(RIT.RETRASO_MIN, Math.min(RIT.RETRASO_MAX, retraso + m)); guardar('ritmo-retraso', retraso); b.disabled = true; b.textContent = `Retraso: ${retraso} ms ✓`; });
+        boton('🔁 Repetir esta canción', () => { window.PR_RITMO_REPITE = c.n; otra.click(); });
       }
       {
         let ult = 0;
         const f = a => {
           if (!vivo || terminado) return;
+          if (pausa) {
+            if (cuenta && performance.now() >= cuenta) { pausa = false; cuenta = 0; ult = 0; R.seguir(); requestAnimationFrame(f); return; }
+            dibujar(ahora(), 0); g.fillStyle = 'rgba(18,6,31,.72)'; g.fillRect(0, 30, W, H - 30);
+            if (cuenta) texto(String(Math.ceil((cuenta - performance.now()) / 1000)), W / 2, 260, 84, C.oro);
+            else { texto('PAUSA', W / 2, 230, 58, C.oro); texto('TOCA PARA SEGUIR', W / 2, 264, 18, C.papel); }
+            requestAnimationFrame(f); return;
+          }
           const dt = ult ? Math.min(.05, (a - ult) / 1000) : 0; ult = a;
           const t = ahora();
           callarRadio();
@@ -312,7 +442,7 @@
           if (juicio) juicio.t += dt; if (frase) frase.t += dt;
           hud(`${num(pts)} pts · combo ${combo} · ×${mult()} · ${NIVELES[nivel]}`);
           dibujar(t, dt);
-          if (vida <= 0) return acabar(true);
+          if (vida <= 0 && !practica) return acabar(true);
           if (t > fin - .3 || (sig >= notas.length && t > (notas.at(-1)?.t || 0) + 2.5)) return acabar(false);
           requestAnimationFrame(f);
         };
@@ -320,12 +450,14 @@
       }
     }
 
-    return () => {
-      vivo = false; quitar.forEach(f => f());
+    function limpiar() {
+      if (!vivo) return;
+      vivo = false; if (cal) { clearTimeout(cal.fin); cal = null; } callarMuestra(); quitar.forEach(f => f());
       try { fuente && fuente.stop(); } catch (_) {}
       try { ctx && ctx.close(); } catch (_) {}
       if (radioSonaba && radio) radio.play().catch(() => {});
-    };
+    }
+    return limpiar;
   }
 
   window.PR_EXTRA = Object.assign(window.PR_EXTRA || {}, { ritmo });

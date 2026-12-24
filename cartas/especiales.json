@@ -13,6 +13,19 @@
 "guardia": 6,
 "habilidad": "Trofeo: solo la tiene quien quedó #1 en el ranking de duelos del mes. No se vende, no se cambia y no se fabrica.",
 "frase": "Me ganaste limpio. ¿Revancha el próximo mes?"
+},
+{
+"id": "lumi-ritmo",
+"num": 2,
+"nombre": "Reina del ritmo",
+"kana": "リズムの女王",
+"tipo": "lumi",
+"rareza": "legendaria",
+"energia": 4,
+"poder": 7,
+"guardia": 7,
+"habilidad": "Trofeo: solo la tiene quien pasó una canción de Ritmo de la radio en Difícil. No se vende, no se cambia y no se fabrica.",
+"frase": "¿Escuchaste? Ese aplauso es para ti."
 }
 ]
 }

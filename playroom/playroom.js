@@ -18,6 +18,7 @@
       · torre, firewall y gusano: playroom/arcade.js (23 dic 2026; ver su encabezado), también desde window.PR_EXTRA.
       · Sonidos, fondos dibujados y «+puntos» para todos: playroom/fx.js (23 dic 2026).
       · ritmo «Ritmo de la radio»: playroom/ritmo.js (21 dic 2026; ver su encabezado), también desde window.PR_EXTRA.
+      24 dic 2026: terminar una canción en Difícil da la carta especial lumi-ritmo (una por fan, cuenta vinculada).
    3. PREMIO: al terminar manda {token | nombre, juego, puntos, segundos} a API/juego; el bot decide cuántas monedas (puntos ÷ 25,
       tope diario de 300 vinculado o 40 solo con nombre, sumando los juegos: integrations/canal_fans.py → JUEGOS, JUEGO_TOPE,
       JUEGO_TOPE_VINCULADO; si cambias puntos aquí, cambia allá
@@ -102,6 +103,7 @@
   function abrir(juego) {
     cerrar(); actual = juego;
     $('pr-tele').hidden = false; $('pr-fin').hidden = true; $('pr-fin').querySelectorAll('.pr-extra').forEach(x => x.remove()); $('pr-titulo').textContent = NOMBRES[juego];
+    $('pr-otra').textContent = juego === 'ritmo' ? '♪ Elegir otra' : '▶ Otra vez';   // 24 dic 2026: en el de ritmo regresa a la lista
     $('pr-pantalla').innerHTML = ''; $('pr-hud').textContent = '';
     $('pr-tele').scrollIntoView({ behavior: 'smooth', block: 'center' });
     const mira = FX.mirar($('pr-pantalla'), juego);   // 23 dic 2026: «+puntos», sacudida y sonidos para todos
@@ -109,21 +111,27 @@
     post('/stat', { evento: 'juego' }).catch(() => {});
   }
   function cerrar() { if (jugando) { jugando(); jugando = null; } }
-  async function fin(puntos, segundos) {
+  async function fin(puntos, segundos, mas) {   // mas (24 dic 2026): solo «ritmo»: {cancion, nivel, completa} → el bot da la carta especial
     jugando = null;
     $('pr-fin').hidden = false; $('pr-fin-t').textContent = `${puntos.toLocaleString('es-MX')} puntos`;
     const p = $('pr-fin-p');
     const tok = window.Vincular ? Vincular.token() : '';
-    if (!mio && !tok) { p.textContent = 'Vincula tu cuenta arriba para que tus partidas den monedas.'; return; }
+    const sinCarta = mas && mas.completa && mas.nivel === 'dificil' && !tok;   // pasó una en Difícil sin cuenta vinculada
+    if (!mio && !tok) { p.textContent = sinCarta ? '¡La pasaste en Difícil! Vincula tu cuenta arriba y pásala otra vez para llevarte la carta especial y monedas.' : 'Vincula tu cuenta arriba para que tus partidas den monedas.'; return; }
     p.textContent = 'Guardando…';
     try {
-      const r = await post('/juego', { ...(tok ? { token: tok } : { nombre: mio }), juego: actual, puntos, segundos: Math.round(segundos * 10) / 10 });
+      const r = await post('/juego', { ...(tok ? { token: tok } : { nombre: mio }), juego: actual, puntos, segundos: Math.round(segundos * 10) / 10, ...(mas || {}) });
       p.textContent = r.monedas ? `+${r.monedas} monedas para el directo (llevas ${r.hoy} de ${r.tope} hoy). Tu récord del mes: ${r.record}.`
         : r.hoy >= r.tope ? `Ya ganaste las ${r.tope} monedas de hoy. Tu récord del mes: ${r.record}. Mañana hay más.`
         : `Necesitas más puntos para ganar monedas. Tu récord del mes: ${r.record}.`;
       if ((r.medallas || []).length || r.mision) {
         FX.sonar('medalla');
         p.insertAdjacentHTML('afterend', `<p class="pr-extra">${r.medallas.map(i => `${MED[i - 1]} ¡Medalla de ${NMED[i - 1]}!`).join(' ')}${r.mision ? ' ✓ ¡Misión de hoy completa!' : ''}<b>+${r.extra} monedas</b>${r.mision_sobres ? ' <a class="boton chico" href="cartas/#ct-sobres">🎁 +1 sobre gratis: ábrelo</a>' : ''}</p>`);
+      }
+      if (sinCarta) p.insertAdjacentHTML('afterend', '<p class="pr-extra">Con tu cuenta vinculada también te llevas la <b>carta especial</b>.</p>');
+      if (r.carta) {   // 24 dic 2026: carta especial (canal_fans.py → RITMO_CARTA)
+        FX.sonar('medalla');
+        p.insertAdjacentHTML('beforebegin', `<a class="pr-extra pr-carta-g" href="cartas/"><img src="cartas/img/${e(r.carta.id)}.webp" alt="Carta especial ${e(r.carta.nombre)}" width="560" height="782"><b>¡Carta especial para tu álbum!</b></a>`);
       }
       records();
     } catch (err) { p.textContent = err.message; }

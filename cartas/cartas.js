@@ -20,7 +20,7 @@
       bot los suma solo al entrar (una vez); estado.regalo.nuevo = los que acaba de recibir. Manda cartas_fans.REGALO.
    4b. ESPECIALES (18 dic 2026): las cartas que no son de la serie (cartas/especiales.json, las copia studio/cartas_web.py; hoy el
       premio del ranking de duelos del mes, cartas/duelo.html) salen al principio del álbum si las tienes (API/cartas → especiales:
-      [{id, mes, p}]), con el mes en que la ganaste; «creador»: true = la de Alex, que no es de campeón (23 dic 2026). Solo se ven: no se deshacen, fabrican ni cambian.
+      [{id, mes, p}]), con el mes en que la ganaste; «creador»: true = la de Alex, que no es de campeón (23 dic 2026); «ritmo»: número de canción = premio de Ritmo de la radio en Difícil (24 dic 2026). Solo se ven: no se deshacen, fabrican ni cambian.
    6. window.Cartas: lo comparte con cartas/mazo.js (la pestaña «Mi mazo»): yo(), cat(), porId(id), cambio(fn), poner(estado), pedir, img.
    Opciones (aquí): API, SERIE. */
 (() => {
@@ -96,7 +96,7 @@
     const tipo = $('ct-tipo').value;
     const mias = (yo && yo.especiales || []).filter(x => esp[x.id] && !tipo && (filtro === 'todas' || filtro === 'tengo'));
     $('ct-grid').innerHTML = mias.map((x, i) => `<button type="button" class="ct-celda ct-esp" data-esp="${i}" aria-label="${e(esp[x.id].nombre)}, ${e(mesN(x.mes))}">
-        <img src="${img(x.id, true)}" alt="" loading="lazy"><span class="ct-n">${x.creador ? '⭐ Creador' : '🏆 ' + e(mesN(x.mes))}</span></button>`).join('') + cat.filter(c => {
+        <img src="${img(x.id, true)}" alt="" loading="lazy"><span class="ct-n">${x.creador ? '⭐ Creador' : x.ritmo ? '🎧 Ritmo' : '🏆 ' + e(mesN(x.mes))}</span></button>`).join('') + cat.filter(c => {
       const n = yo ? (yo.c[c.id] || 0) : 0;
       return (!tipo || c.tipo === tipo) && (filtro === 'todas' || (filtro === 'tengo' && n) || (filtro === 'faltan' && !n) || (filtro === 'rep' && n > 1));
     }).map(c => {
@@ -113,8 +113,8 @@
   function especial(i) {
     const x = (yo.especiales || []).filter(x => esp[x.id])[+i], c = esp[x.id], g = $('ct-grande');
     g.className = 'ct-grande holo legendaria'; g.innerHTML = `<img src="${img(x.id)}" alt="${e(c.nombre)}">`; holo(g);
-    $('ct-info').innerHTML = `<h3>${e(c.nombre)}</h3><p><b>Carta especial</b> · ${x.creador ? '⭐ Edición del creador del canal.' : `🏆 Campeón del ranking de duelos de ${e(mesN(x.mes))} con ${x.p} puntos.`}</p>
-      <p>${e(c.habilidad)}</p><p class="nota404"><a href="cartas/duelo.html">Ver el ranking de este mes</a></p>`;
+    $('ct-info').innerHTML = `<h3>${e(c.nombre)}</h3><p><b>Carta especial</b> · ${x.ritmo ? '🎧 Pasaste una canción de «Ritmo de la radio» en Difícil.' : x.creador ? '⭐ Edición del creador del canal.' : `🏆 Campeón del ranking de duelos de ${e(mesN(x.mes))} con ${x.p} puntos.`}</p>
+      <p>${e(c.habilidad)}</p><p class="nota404">${x.ritmo ? '<a href="playroom/">Jugar «Ritmo de la radio»</a>' : '<a href="cartas/duelo.html">Ver el ranking de este mes</a>'}</p>`;
     $('ct-modal').hidden = false;
   }
 
