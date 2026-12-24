@@ -163,3 +163,43 @@
 .pr-carta-g{display:block;margin:0 0 8px;text-decoration:none}.pr-carta-g img{display:block;width:min(46%,150px);height:auto;margin:0 auto 6px;animation:pr-carta-g .7s cubic-bezier(.2,1.6,.4,1)}.pr-carta-g b{font-size:1.15rem}
 @keyframes pr-carta-g{from{transform:scale(.2) rotate(-30deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pr-carta-g img{animation:none}}
+/* 24 dic 2026 · «juegos de los 90» (playroom/retro.js; Alex: «una estética más como juego de los 90»). La clase .retro la pone cada juego en
+   la pantalla. Aquí va solo lo que no es canvas: la ventana de Windows 95 del Memorama (.m95) y el menú de «Ritmo de la radio».
+   Letra: BoldPixels, de Yūki (YukiPixels, CC BY 4.0), con crédito al pie de la página. */
+@font-face{font-family:BoldPixels;src:url(img/retro/boldpixels.ttf);font-display:swap}
+.retro .pr-mas{display:none}
+.retro{border-radius:0;--gris:#c0c0c0}
+.retro canvas,.retro img{image-rendering:pixelated}
+.m95,.m95-aviso{background:var(--gris);box-shadow:inset 2px 2px #fff,inset -2px -2px #000,inset -4px -4px #808080,inset 4px 4px #dfdfdf;color:#000;font:16px/1.15 BoldPixels,monospace}
+.m95{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:6px}
+.m95-t{flex:none;display:flex;align-items:center;justify-content:space-between;height:26px;padding:0 4px 0 8px;color:#fff;font:16px/1 BoldPixels,monospace;background:linear-gradient(90deg,#280868,#a858e8)}
+.m95-t i{display:grid;place-items:center;width:20px;height:18px;color:#000;font-style:normal;background:var(--gris);box-shadow:inset 1px 1px #fff,inset -1px -1px #000,inset -2px -2px #808080}
+.m95 .pr-memo{position:static;flex:1;min-height:0;gap:8px;padding:10px;background:#280850 url(img/retro/f-mesa.png) center/cover;image-rendering:pixelated;box-shadow:inset 2px 2px #808080,inset -2px -2px #fff}
+.m95 .pr-memo button{border:0;border-radius:0;padding:6px;box-shadow:inset 2px 2px #fff,inset -2px -2px #000,inset -4px -4px #808080!important;
+ background:var(--gris) url(img/retro/m-dorso.png) center/calc(100% - 14px) calc(100% - 14px) no-repeat;image-rendering:pixelated;opacity:1}
+.m95 .pr-memo button::before{content:none}
+.m95 .pr-memo button img{display:none;width:auto;height:min(100%,72px);max-width:100%;object-fit:contain}
+.m95 .pr-memo button.ver,.m95 .pr-memo button.ok{background:#fff;box-shadow:inset 2px 2px #808080,inset -2px -2px #dfdfdf!important}
+.m95 .pr-memo button.ver img,.m95 .pr-memo button.ok img{display:block}
+.m95 .pr-memo button.ok{background:#d8a8f8}
+.m95 .pr-memo button:focus-visible{outline:2px dotted #000;outline-offset:-8px}
+.m95 .pr-memo-t{position:relative;inset:auto;flex:none;height:20px;border-radius:0;background:#fff;box-shadow:inset 2px 2px #808080,inset -2px -2px #dfdfdf}
+.m95 .pr-memo-t::before{inset:4px;transform:none;width:calc((100% - 8px)*var(--p,1));right:auto;background:repeating-linear-gradient(90deg,#5020a0 0 10px,transparent 10px 13px)}
+.m95-aviso{position:absolute;left:8%;right:8%;top:30%;z-index:2;padding:6px 6px 14px;text-align:center;filter:drop-shadow(8px 8px 0 rgba(0,0,0,.45))}
+.m95-aviso p{display:flex;align-items:center;gap:12px;margin:14px 10px;text-align:left;color:#000;font:16px/1.25 BoldPixels,monospace}.m95-aviso img{width:76px;height:auto}
+.m95-aviso button,.retro .pr-ritmo button{cursor:pointer;color:#000;border:0;border-radius:0;background:#c0c0c0;box-shadow:inset 2px 2px #fff,inset -2px -2px #000,inset -4px -4px #808080}
+.m95-aviso button{min-width:120px;padding:9px 16px;font:16px/1 BoldPixels,monospace}
+/* menú de «Ritmo de la radio»: ventana azul de RPG de Super Nintendo */
+.retro .pr-ritmo{font-family:BoldPixels,monospace;background:linear-gradient(180deg,rgba(16,4,40,.72),rgba(16,4,40,.9)),url(img/retro/f-estudio.png) center/cover;image-rendering:pixelated}
+.retro .pr-ritmo-cab b{font:32px/1 BoldPixels,monospace;-webkit-text-stroke:0;text-shadow:2px 0 #180830,-2px 0 #180830,0 2px #180830,0 -2px #180830,2px 4px #a04818}
+.retro .pr-ritmo-cab span,.retro .pr-ritmo-ret,.retro .pr-ritmo-ret small,.retro .pr-ritmo-tec,.retro .pr-ritmo-tec small,.retro .pr-ritmo-op,.retro .pr-ritmo-op small,.retro .pr-ritmo-aj summary,.retro .pr-ritmo-aviso,.retro .pr-ritmo-cuantas,.retro .pr-ritmo-premio{font:16px/1.15 BoldPixels,monospace}
+.retro .pr-ritmo-niv button,.retro .pr-ritmo-ret button,.retro .pr-ritmo-tec button,.retro .pr-ritmo-op button,.retro .pr-ritmo-busca button{font:16px/1 BoldPixels,monospace;padding:9px 11px;transform:none}
+.retro .pr-ritmo-niv button.si,.retro .pr-ritmo-tec button.si,.retro .pr-ritmo-op button.si{background:#f8d048;box-shadow:inset 2px 2px #808080,inset -2px -2px #fff;transform:none}
+.retro .pr-ritmo-busca input,.retro .pr-ritmo-busca select{font:16px/1 BoldPixels,monospace;color:#000;background:#fff;border:0;border-radius:0;box-shadow:inset 2px 2px #808080,inset -2px -2px #dfdfdf}
+.retro .pr-ritmo-lista button{color:#fff;background:linear-gradient(180deg,#4830a0,#201058);box-shadow:inset 0 0 0 2px #f8f8f8,inset 0 0 0 4px #180830;padding:11px 12px}
+.retro .pr-ritmo-lista button:hover,.retro .pr-ritmo-lista button:focus-visible{transform:none;background:linear-gradient(180deg,#8048d0,#401880)}
+.retro .pr-ritmo-lista .en{font:16px/1.15 BoldPixels,monospace;color:#f8d048}
+.retro .pr-ritmo-lista .d,.retro .pr-ritmo-lista .m{font:16px/1.1 BoldPixels,monospace;color:#d8a8f8}.retro .pr-ritmo-lista .m{color:#58d8d0}
+.retro .pr-ritmo-carga b{font:32px/1 BoldPixels,monospace}.retro .pr-ritmo-carga small{font:16px/1.15 BoldPixels,monospace}
+.retro .pr-ritmo-pausa{border:0;border-radius:0;background:#c0c0c0;box-shadow:inset 2px 2px #fff,inset -2px -2px #000,inset -4px -4px #808080}
+.pr-credito{margin:26px 0 0;text-align:center;font:700 .75rem var(--f-dato);color:var(--lav-clara)}.pr-credito a{color:inherit}

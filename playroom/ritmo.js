@@ -93,7 +93,7 @@
     const on = (el, ev, f, o) => { el.addEventListener(ev, f, o); quitar.push(() => el.removeEventListener(ev, f, o)); };
 
     /* ── menú ── */
-    const menu = document.createElement('div'); menu.className = 'pr-ritmo'; caja.appendChild(menu);
+    caja.classList.add('retro'); const menu = document.createElement('div'); menu.className = 'pr-ritmo'; caja.appendChild(menu);
     hud('Elige nivel y canción');
     const plano = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     const nueva = c => c.desde > '2026-12-21' && Date.now() - Date.parse(c.desde) < RIT.NUEVA_DIAS * 864e5;
@@ -261,7 +261,7 @@
 
     function jugar(c, mapa, buf, au) {
       const cv = document.createElement('canvas'); cv.width = W * Z; cv.height = H * Z; caja.appendChild(cv);
-      const g = cv.getContext('2d'); g.scale(Z, Z);
+      const g = cv.getContext('2d'), V = PR_RETRO, { r, fin: pasar } = V.pantalla(cv, g), k = V.K; let tt = 0; ['f-estudio', 'lumi-cara'].forEach(V.sprite);   // 24 dic 2026: dibujado con retro.js (Super Nintendo)
       const notas = (mapa.notas[nivel] || []).map(([t, l]) => ({ t, l, ok: 0 }));   // ok: 0 pendiente, 1 tocada, -1 fallada
       const R = reloj(buf, au), cae = RIT.VEL[nivel] * vel, tiempos = mapa.tiempos || null, beat = 60 / mapa.bpm, fin = Math.min(mapa.seg, R.dur);
       let pts = 0, combo = 0, maxCombo = 0, vida = RIT.VIDA, perf = 0, bien = 0, fallo = 0, juicio = null, frase = null, terminado = false;
@@ -318,70 +318,42 @@
       on(window, 'keydown', kd); on(window, 'keyup', ku);
       on(cv, 'pointerdown', pd); on(window, 'pointerup', pu); on(window, 'pointercancel', pu);
 
-      function casete(x, y, col, a = 1) {
-        g.globalAlpha = a;
-        g.fillStyle = C.tinta; g.fillRect(x - 27 + 3, y - 9 + 3, 54, 18);            // sombra dura (cel)
-        g.fillStyle = col; g.fillRect(x - 27, y - 9, 54, 18); g.strokeStyle = C.tinta; g.lineWidth = 2.5; g.strokeRect(x - 27, y - 9, 54, 18);
-        g.fillStyle = C.papel; g.fillRect(x - 18, y - 5, 36, 6);
-        g.fillStyle = C.tinta; g.beginPath(); g.arc(x - 9, y - 2, 2.2, 0, 7); g.arc(x + 9, y - 2, 2.2, 0, 7); g.fill();
-        g.globalAlpha = 1;
+      // cada carril: cara, luz, sombra
+      const TONO = [['#9048d0', '#d8a8f8', '#482078'], ['#d068f8', '#f8d0f8', '#7030a0'], ['#f85080', '#f8b8c8', '#981840'], ['#48c8c0', '#c0f8f0', '#187078']];
+      function casete(l, y, roto) {
+        const x = Math.round((X0 + l * CAR + CAR / 2) * k) - 18, Y = Math.round(y * k) - 6, [c, h, o] = roto ? ['#584870', '#786890', '#302040'] : TONO[l];
+        V.dado(r, x + 2, Y + 3, 36, 12, '#000000'); V.caja(r, x, Y, 36, 13, '#180830'); V.caja(r, x + 1, Y + 1, 34, 11, o); V.caja(r, x + 1, Y + 1, 33, 10, h); V.caja(r, x + 2, Y + 2, 32, 9, c); V.caja(r, x + 7, Y + 3, 22, 6, roto ? '#a090b0' : '#f8f8e8'); V.caja(r, x + 7, Y + 3, 22, 1, o);
+        const g2 = Math.floor(tt * 8) % 2; for (const q of [11, 21]) { V.caja(r, x + q, Y + 4, 4, 4, '#180830'); V.caja(r, x + q + 1 + g2, Y + 5 + g2, 1, 1, '#f8f8f8'); } V.caja(r, x + 12, Y + 10, 12, 1, o);
       }
-      function texto(t, x, y, tam, color, al = 'center') {
-        g.font = `400 ${tam}px Anton,Impact,sans-serif`; g.textAlign = al; g.lineJoin = 'round';
-        g.lineWidth = Math.max(3, tam / 6); g.strokeStyle = C.tinta; g.strokeText(t, x, y); g.fillStyle = color; g.fillText(t, x, y);
-      }
+      const texto = (t, x, y, tam, col, al = 'center') => V.T(r, t, x * k, y * k, { col, al, e: tam >= 40 ? 3 : tam >= 26 ? 2 : 1 });
       function dibujar(t, dt) {
-        if (window.PR_FX) PR_FX.fondo(g, 'cartuchos', W, H, .72); else { g.fillStyle = C.noche; g.fillRect(0, 0, W, H); }   // el cuarto de Lumi, oscurecido
-        g.font = '900 78px "Zen Kaku Gothic New",sans-serif'; g.fillStyle = 'rgba(196,107,255,.07)'; g.textAlign = 'center'; g.fillText('リズム', W / 2, 250);
+        tt += dt; V.fondo(r, 'f-estudio');
         // pulso del tiempo en la línea
         if (tiempos) while (itiempo < tiempos.length - 2 && tiempos[itiempo + 1] <= t) itiempo++;
         const fase = t <= 0 ? 1 : tiempos ? Math.max(0, Math.min(1, (t - tiempos[itiempo]) / (tiempos[itiempo + 1] - tiempos[itiempo]))) : ((t - mapa.fase) / beat) % 1, pulso = Math.max(0, 1 - Math.abs(fase < .5 ? fase : fase - 1) * 6);
+        const LX = Math.round(X0 * k), LW = Math.round(CAR * 4 * k), LY = Math.round(LINEA * k); r.fillStyle = 'rgba(16,4,40,.86)'; r.fillRect(LX, 0, LW, 320);
         for (let l = 0; l < 4; l++) {
-          const x = X0 + l * CAR;
-          g.fillStyle = l % 2 ? 'rgba(46,22,80,.55)' : 'rgba(36,18,63,.55)'; g.fillRect(x, 0, CAR, H);
-          if (brillo[l] > 0) { const gr = g.createLinearGradient(0, LINEA, 0, LINEA - 220); gr.addColorStop(0, COLOR[l] + '88'); gr.addColorStop(1, COLOR[l] + '00');
-            g.globalAlpha = brillo[l]; g.fillStyle = gr; g.fillRect(x, LINEA - 220, CAR, 220); g.globalAlpha = 1; }
-          g.fillStyle = 'rgba(155,77,224,.35)'; g.fillRect(x, 0, 1, H);
+          const x = Math.round((X0 + l * CAR) * k), w = Math.round((X0 + (l + 1) * CAR) * k) - x, [c, h, o] = TONO[l]; if (l % 2) V.dado(r, x, 0, w, 320, '#280850');
+          for (let j = 0; j < 8; j++) V.caja(r, x + (w >> 1), ((j * 48 + tt * 40) % 384) - 40, 1, 14, '#482078');
+          if (brillo[l] > 0) { V.dado(r, x + 1, LY - Math.round(130 * brillo[l]), w - 1, Math.round(130 * brillo[l]), o); V.dado(r, x + 5, LY - Math.round(70 * brillo[l]), w - 9, Math.round(70 * brillo[l]), c); }
+          V.caja(r, x, 0, 1, 320, '#8038c0');
         }
-        g.fillStyle = 'rgba(155,77,224,.35)'; g.fillRect(X0 + CAR * 4, 0, 1, H);
-        // línea de golpe y botones
-        g.fillStyle = `rgba(231,194,255,${.35 + pulso * .5})`; g.fillRect(X0, LINEA - 1, CAR * 4, 3);
-        for (let l = 0; l < 4; l++) {
-          const x = X0 + l * CAR + CAR / 2, a = apretado[l];
-          g.fillStyle = C.tinta; g.fillRect(x - 28 + 3, LINEA + 14 + 3, 56, 40);
-          g.fillStyle = a ? COLOR[l] : '#2E1650'; g.fillRect(x - 28, LINEA + 14 + (a ? 2 : 0), 56, 40);
-          g.strokeStyle = a ? C.papel : COLOR[l]; g.lineWidth = 3; g.strokeRect(x - 28, LINEA + 14 + (a ? 2 : 0), 56, 40);
-          texto(letra(teclas[l]), x, LINEA + 44 + (a ? 2 : 0), 20, a ? C.papel : C.clara);
+        V.caja(r, LX + LW, 0, 1, 320, '#8038c0'); V.caja(r, LX - 3, 0, 3, 320, '#180830'); V.caja(r, LX - 2, 0, 1, 320, '#d8a8f8'); V.caja(r, LX + LW + 1, 0, 3, 320, '#180830'); V.caja(r, LX + LW + 2, 0, 1, 320, '#d8a8f8');
+        V.caja(r, LX, LY - 2, LW, 4, '#180830'); V.caja(r, LX, LY - 1, LW, 2, pulso > .35 ? '#f8f8f8' : '#d8a8f8');
+        for (let l = 0; l < 4; l++) {   // botones de consola
+          const x = Math.round((X0 + l * CAR + CAR / 2) * k) - 18, a = apretado[l] ? 3 : 0, y = LY + 10 + a, [c, h, o] = TONO[l]; V.caja(r, x - 1, LY + 9, 38, 31, '#180830'); V.caja(r, x, y, 36, 29 - a, o); V.caja(r, x, y, 36, 24, h); V.caja(r, x + 1, y + 1, 34, 22, a ? '#f8f8f8' : c); V.dado(r, x + 1, y + 16, 34, 7, a ? h : o); V.T(r, letra(teclas[l]), x + 18, y + 16, { al: 'center', col: a ? '#401080' : '#f8f8f8', borde: a ? null : '#180830' });
         }
-        // casetes
-        for (let i = sig; i < notas.length; i++) {
-          const n = notas[i], y = LINEA - (n.t - t) * cae;
-          if (y < -20) break;
-          if (n.ok === 1) continue;
-          casete(X0 + n.l * CAR + CAR / 2, y, n.ok === -1 ? '#4a3a66' : COLOR[n.l], n.ok === -1 ? .5 : 1);
-        }
-        for (const p of chispas) { g.fillStyle = p.c; g.globalAlpha = Math.max(0, p.v); g.fillRect(p.x - 2, p.y - 2, 4, 4); } g.globalAlpha = 1;
+        for (let i = sig; i < notas.length; i++) { const n = notas[i], y = LINEA - (n.t - t) * cae; if (y < -20) break; if (n.ok !== 1) casete(n.l, y, n.ok === -1); }
+        for (const p of chispas) V.caja(r, p.x * k - 1, p.y * k - 1, p.v > .5 ? 3 : 2, p.v > .5 ? 3 : 2, p.v > .7 ? '#f8f8f8' : p.c);
         // combo y juicio
-        if (combo >= 5) { g.globalAlpha = .9; texto(String(combo), W / 2, 150, 46, C.clara); texto(`COMBO ×${mult()}`, W / 2, 172, 15, C.oro); g.globalAlpha = 1; }
-        if (juicio && juicio.t < .5) {
-          const s = 1 + Math.max(0, .15 - juicio.t) * 2, col = { perfecto: C.oro, bien: C.clara, fallo: C.rosa }[juicio.tipo];
-          g.save(); g.translate(W / 2, 300); g.scale(s, s); g.globalAlpha = Math.min(1, (.5 - juicio.t) * 4);
-          texto({ perfecto: '¡PERFECTO!', bien: 'BIEN', fallo: 'FALLO' }[juicio.tipo], 0, 0, 30, col); if (juicio.lado) texto(juicio.lado, 0, 20, 13, C.papel); g.restore(); g.globalAlpha = 1;
-        }
-        if (frase && frase.t < 2.2) {
-          g.globalAlpha = Math.min(1, (2.2 - frase.t) * 2, frase.t * 6);
-          g.fillStyle = C.tinta; g.fillRect(W / 2 - 132 + 4, 196 + 4, 264, 34); g.fillStyle = C.papel; g.fillRect(W / 2 - 132, 196, 264, 34);
-          g.strokeStyle = C.tinta; g.lineWidth = 3; g.strokeRect(W / 2 - 132, 196, 264, 34);
-          g.font = '700 12px "Space Mono",monospace'; g.textAlign = 'center'; g.fillStyle = C.tinta; g.fillText('LUMI: ' + frase.txt, W / 2, 218); g.globalAlpha = 1;
-        }
+        if (combo >= 5) { V.T(r, String(combo), 120, 100, { al: 'center', e: 3, grad: combo >= 50 ? V.GR.oro : V.GR.lila }); V.T(r, `COMBO ×${mult()}`, 120, 115, { al: 'center', col: '#f8d048' }); }
+        if (juicio && juicio.t < .5) { const y = 204 - (juicio.t < .06 ? 3 : 0); V.T(r, { perfecto: '¡PERFECTO!', bien: 'BIEN', fallo: 'FALLO' }[juicio.tipo], 120, y, { al: 'center', e: 2, grad: { perfecto: V.GR.oro, bien: V.GR.agua, fallo: V.GR.rosa }[juicio.tipo] }); if (juicio.lado) V.T(r, juicio.lado, 120, y + 15, { al: 'center' }); }
+        if (frase && frase.t < 2.2) { V.caja(r, 14, 126, 212, 34, '#f8f8f8'); V.caja(r, 15, 127, 210, 32, '#180830'); V.caja(r, 16, 128, 208, 30, '#382070'); V.caja(r, 18, 130, 38, 26, '#a858e8'); V.pon(r, 'lumi-cara', 37, 156); const ps = frase.txt.split(' '), m = Math.ceil(ps.length / 2), n = frase.txt.length > 20 ? [ps.slice(0, m).join(' '), ps.slice(m).join(' ')] : [frase.txt]; n.forEach((q, i) => V.T(r, q, 62, (n.length > 1 ? 140 : 147) + i * 13, { borde: null })); }   // globo de diálogo de RPG
         // señal (vida) y avance de la canción
-        g.fillStyle = C.tinta; g.fillRect(0, 0, W, 26);
-        g.font = '700 9px "Space Mono",monospace'; g.textAlign = 'left'; g.fillStyle = C.clara; g.fillText(practica ? 'PRÁCT' : 'SEÑAL', 8, 17);
-        g.fillStyle = '#3a2a55'; g.fillRect(50, 8, 150, 11);
-        g.fillStyle = vida > 50 ? C.verde : vida > 25 ? C.oro : C.rosa; g.fillRect(50, 8, 150 * vida / RIT.VIDA, 11);
-        g.textAlign = 'right'; g.fillStyle = C.oro; g.font = '400 15px Anton,Impact,sans-serif'; g.fillText(num(pts), W - 8, 19);
-        g.fillStyle = C.marca; g.fillRect(0, 26, W * Math.max(0, Math.min(1, t / fin)), 3);
-        if (t < 0) { texto(Math.ceil(-t) > 0 ? String(Math.ceil(-t)) : '', W / 2, 270, 64, C.papel); texto(c.titulo, W / 2, 320, 18, C.clara); }
+        V.caja(r, 0, 0, 240, 20, '#180830'); V.T(r, practica ? 'PRÁCT' : 'SEÑAL', 4, 14, { col: '#d8a8f8' }); V.caja(r, 53, 4, 92, 11, '#f8f8f8'); V.caja(r, 54, 5, 90, 9, '#401048');
+        for (let i = 0; i < 15; i++) if (i < vida / RIT.VIDA * 15) { const c = vida > 50 ? ['#a0f8b8', '#40c878'] : vida > 25 ? ['#f8f098', '#f8c030'] : ['#f8a8b0', '#f85070']; V.caja(r, 55 + i * 6, 6, 5, 3, c[0]); V.caja(r, 55 + i * 6, 9, 5, 4, c[1]); }
+        V.T(r, String(Math.round(pts)).padStart(6, '0'), 236, 14, { al: 'right', col: '#f8d048' }); V.caja(r, 0, 20, 240, 3, '#401868'); V.caja(r, 0, 20, 240 * Math.max(0, Math.min(1, t / fin)), 2, '#f85070');
+        if (t < 0) { if (Math.ceil(-t) > 0) V.T(r, String(Math.ceil(-t)), 120, 180, { al: 'center', e: 4, grad: V.GR.oro }); V.T(r, c.titulo, 120, 212, { al: 'center' }); }
       }
       function acabar(corte) {
         if (terminado) return; terminado = true;
@@ -395,14 +367,12 @@
           const kn = `ritmo-nota-${c.n}-${nivel}`, orden = 'DCBAS'; if (nota && orden.indexOf(nota) > orden.indexOf(localStorage.getItem(kn) || '?')) guardar(kn, nota);
         }
         bp.remove();
-        g.fillStyle = 'rgba(18,6,31,.78)'; g.fillRect(0, 0, W, H);
-        // arriba, porque la tarjeta de puntos del Playroom (#pr-fin) tapa el centro
-        texto(corte ? '¡SE CORTÓ LA SEÑAL!' : fc ? '¡FULL COMBO!' : '¡CANCIÓN COMPLETA!', W / 2, 62, 28, corte ? C.rosa : C.oro);
-        g.font = '700 12px "Space Mono",monospace'; g.textAlign = 'center'; g.fillStyle = C.papel;
-        const cx = nota ? 206 : W / 2;
-        [`${NIVELES[nivel]} · ${c.en || c.titulo}`, `Perfecto ${perf} · Bien ${bien} · Fallo ${fallo}`, `Combo máximo ${maxCombo} · Precisión ${prec}%`]
-          .forEach((x, i) => g.fillText(x, cx, 86 + i * 18, 250));
-        if (nota) texto(nota, 44, 122, 58, nota === 'S' ? C.oro : nota === 'D' ? C.rosa : C.clara);
+        dibujar(Math.min(ahora(), fin), 0); for (let i = 0; i < 2; i++) V.dado(r, 0, 0, 240, 320, '#180830'); V.caja(r, 0, 218, 240, 102, '#180830'); V.caja(r, 0, 218, 240, 1, '#d8a8f8');
+        // abajo, porque la tarjeta de puntos del Playroom (#pr-fin) tapa el centro
+        V.rotulo(r, corte ? 'SE CORTÓ LA SEÑAL' : fc ? '¡FULL COMBO!' : '¡COMPLETA!', 250, corte ? V.GR.rosa : V.GR.oro, 2);
+        const cx = nota ? 134 : 120, corto = x => x.length > 25 ? x.slice(0, 24) + '…' : x;
+        [corto(`${NIVELES[nivel]} · ${c.en || c.titulo}`), `Perf ${perf} · Bien ${bien} · Fallo ${fallo}`, `Combo ${maxCombo} · Precisión ${prec}%`].forEach((x, i) => V.T(r, x, cx, 270 + i * 15, { al: 'center', col: i ? '#d8a8f8' : '#f8f8f8' }));
+        if (nota) V.T(r, nota, 24, 304, { al: 'center', e: 3, grad: nota === 'S' ? V.GR.oro : nota === 'D' ? V.GR.rosa : V.GR.lila }); pasar();
         hud(`${num(pts)} pts · ${NIVELES[nivel]} · precisión ${prec}%`);
         const seg = Math.max(0, Math.min(ahora(), fin));
         if (practica) {   // sin puntos ni monedas: solo la tarjeta
@@ -426,9 +396,9 @@
           if (!vivo || terminado) return;
           if (pausa) {
             if (cuenta && performance.now() >= cuenta) { pausa = false; cuenta = 0; ult = 0; R.seguir(); requestAnimationFrame(f); return; }
-            dibujar(ahora(), 0); g.fillStyle = 'rgba(18,6,31,.72)'; g.fillRect(0, 30, W, H - 30);
-            if (cuenta) texto(String(Math.ceil((cuenta - performance.now()) / 1000)), W / 2, 260, 84, C.oro);
-            else { texto('PAUSA', W / 2, 230, 58, C.oro); texto('TOCA PARA SEGUIR', W / 2, 264, 18, C.papel); }
+            dibujar(ahora(), 0); V.dado(r, 0, 23, 240, 297, '#180830');
+            if (cuenta) V.T(r, String(Math.ceil((cuenta - performance.now()) / 1000)), 120, 176, { al: 'center', e: 4, grad: V.GR.oro });
+            else { V.T(r, 'PAUSA', 120, 160, { al: 'center', e: 3, grad: V.GR.oro }); V.T(r, 'TOCA PARA SEGUIR', 120, 180, { al: 'center' }); } pasar();
             requestAnimationFrame(f); return;
           }
           const dt = ult ? Math.min(.05, (a - ult) / 1000) : 0; ult = a;
@@ -441,7 +411,7 @@
           for (let i = chispas.length - 1; i >= 0; i--) if (chispas[i].v <= 0) chispas.splice(i, 1);
           if (juicio) juicio.t += dt; if (frase) frase.t += dt;
           hud(`${num(pts)} pts · combo ${combo} · ×${mult()} · ${NIVELES[nivel]}`);
-          dibujar(t, dt);
+          dibujar(t, dt); pasar();
           if (vida <= 0 && !practica) return acabar(true);
           if (t > fin - .3 || (sig >= notas.length && t > (notas.at(-1)?.t || 0) + 2.5)) return acabar(false);
           requestAnimationFrame(f);

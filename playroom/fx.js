@@ -4,6 +4,7 @@
      (localStorage «alexnier-pr-mudo»). «Ritmo de la radio» no los usa: ahí manda la canción.
    · fondo(g, clave, W, H, velo): dibuja playroom/img/fondo-<clave>.webp detrás del juego, oscurecido (velo 0–1) para que se lea lo
      importante. Mientras carga, el negro morado de siempre.
+     Sin uso desde el 24 dic 2026: los fondos de los juegos son los de retro.js (img/retro/f-*.png).
    · particulas(): chispas de colores (las usan los juegos de arcade.js).
    · mirar(caja, juego): lee el texto del marcador de cada juego y agrega «+puntos» flotante, sacudida y sonido al perder una vida. Así
      los juegos viejos ganan efectos sin tocarlos por dentro. */

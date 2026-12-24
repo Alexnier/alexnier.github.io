@@ -145,46 +145,31 @@
   const JUEGOS = window.PR_EXTRA ? { ...window.PR_EXTRA } : {};
   Object.assign(JUEGOS, {
     cartuchos(caja, hud, terminar) {
-      const W = 360, H = 480, Z = 3, cv = document.createElement('canvas'); cv.width = W * Z; cv.height = H * Z; caja.appendChild(cv);
-      const g = cv.getContext('2d'); g.scale(Z, Z); g.imageSmoothingQuality = 'high'; const lumi = new Image(); lumi.src = 'img/chibi-gameboy-2.webp';
-      const C = { noche: css('--noche') || '#0D0716', tinta: css('--tinta') || '#12061F', marca: css('--marca') || '#9B4DE0',
-        lav: css('--lavanda') || '#C46BFF', papel: css('--papel') || '#FFF3FC', rosa: css('--rec') || '#FF5A8A', oro: '#FFD27A' };
-      const ETIQUETAS = [C.marca, C.lav, C.rosa, '#5BD1C9'];
+      const W = 360, H = 480, cv = document.createElement('canvas'); caja.appendChild(cv); cv.style.touchAction = 'none';   // 24 dic 2026: dibujado con retro.js (Super Nintendo)
+      const g = cv.getContext('2d'), R = PR_RETRO, { r, fin: pasar } = R.pantalla(cv, g), k = R.K, ini = R.inicio(cv), fx = R.flota(), ETIQUETAS = [0, 1, 2, 3]; let tt = 0;
+      ['f-tienda', 'lumi', 'lumi-cara', 'cart-0', 'cart-1', 'cart-2', 'cart-3', 'cart-oro', 'bicho'].forEach(R.sprite);
       let x = W / 2, meta = W / 2, cosas = [], pts = 0, vidas = VIDAS, t = 0, prox = 0, vivo = true, ult = performance.now(), golpe = 0;
       const teclas = {};
       const kd = ev => { if (['ArrowLeft', 'ArrowRight', 'a', 'd', 'A', 'D'].includes(ev.key)) { teclas[ev.key.toLowerCase()] = true; ev.preventDefault(); } };
       const ku = ev => { teclas[ev.key.toLowerCase()] = false; };
       const pm = ev => { const r = cv.getBoundingClientRect(); meta = (ev.clientX - r.left) / r.width * W; };
       addEventListener('keydown', kd); addEventListener('keyup', ku); cv.addEventListener('pointermove', pm); cv.addEventListener('pointerdown', pm);
-      function cartucho(c) {
-        const col = c.tipo === 'oro' ? C.oro : '#8E86A0';
-        g.fillStyle = C.tinta; g.fillRect(c.x - 15, c.y - 18, 30, 36);
-        g.fillStyle = col; g.fillRect(c.x - 12, c.y - 15, 24, 30);
-        g.fillStyle = c.tipo === 'oro' ? '#FFF1C2' : c.et; g.fillRect(c.x - 9, c.y - 11, 18, 13);
-        g.fillStyle = C.tinta; for (let i = -9; i <= 7; i += 4) g.fillRect(c.x + i, c.y + 9, 2, 5);
-      }
-      function bicho(c) {
-        g.fillStyle = C.tinta; g.fillRect(c.x - 13, c.y - 9, 26, 20);
-        g.fillStyle = '#E8344E'; g.fillRect(c.x - 10, c.y - 6, 20, 14);
-        g.fillStyle = C.papel; g.fillRect(c.x - 6, c.y - 3, 4, 4); g.fillRect(c.x + 2, c.y - 3, 4, 4);
-        g.fillStyle = C.tinta; const p = Math.floor(t * 8) % 2 ? 2 : 0;
-        for (const s of [-1, 1]) for (let i = 0; i < 3; i++) g.fillRect(c.x + s * (12 + p), c.y - 6 + i * 6, s * 5, 2);
-      }
+      const PISO = 306;
+      const pinta = c => { const X = c.x * k, Y = c.y * k; if (c.tipo === 'bicho') R.pon(r, 'bicho', X, Y + (Math.floor(t * 8 + c.x) % 2 ? 1 : -1), { centro: true }); else { R.pon(r, c.tipo === 'oro' ? 'cart-oro' : 'cart-' + c.et, X, Y, { centro: true }); if (c.tipo === 'oro') { const q = Math.floor(tt * 8 + c.x) % 4; R.caja(r, X - 11 + q * 7, Y - 12 + q % 2 * 9, 1, 3, '#f8f8f8'); R.caja(r, X - 12 + q * 7, Y - 11 + q % 2 * 9, 3, 1, '#f8f8f8'); } } };
+      function cajaL(X, Y) { R.caja(r, X - 18, Y - 1, 36, 16, '#180830'); R.caja(r, X - 17, Y, 34, 14, '#a86830'); R.caja(r, X - 17, Y, 34, 2, '#f0b878'); R.caja(r, X - 17, Y + 11, 34, 3, '#784018'); R.dado(r, X - 17, Y + 9, 34, 2, '#784018'); R.caja(r, X - 5, Y + 4, 10, 4, '#401808'); R.caja(r, X - 4, Y + 5, 8, 2, '#180830'); }   // la caja de cartón donde los atrapa
       function dibujar() {
-        PR_FX.fondo(g, 'cartuchos', W, H, .5);
-        g.fillStyle = 'rgba(155,77,224,.12)'; for (let y = 40; y < H; y += 60) g.fillRect(0, y, W, 4);
-        g.font = '900 64px "Zen Kaku Gothic New",sans-serif'; g.fillStyle = 'rgba(196,107,255,.08)'; g.fillText('カセット', 24, 260);
-        for (const c of cosas) c.tipo === 'bicho' ? bicho(c) : cartucho(c);
-        const lw = 74, lh = lumi.naturalWidth ? lw * lumi.naturalHeight / lumi.naturalWidth : 74;
-        if (!(golpe > 0 && Math.floor(golpe * 12) % 2)) {
-          if (lumi.complete && lumi.naturalWidth) g.drawImage(lumi, x - lw / 2, H - lh - 8, lw, lh);
-          else { g.fillStyle = C.lav; g.fillRect(x - 28, H - 70, 56, 60); }
-        }
-        g.fillStyle = C.tinta; g.fillRect(0, H - 8, W, 8);
+        R.fondo(r, 'f-tienda');
+        if (!ini.ok) { R.titulo(r, tt, 'LLUVIA DE', 'CARTUCHOS', R.GR.agua, R.GR.rosa, () => { R.pon(r, 'lumi-grande', 120, 322); [[26, 0], [58, 2], [196, 1], [220, 3]].forEach(([X, e], i) => R.pon(r, 'cart-' + e, X, 110 + (tt * 40 + i * 61) % 170, { centro: true })); R.pon(r, 'bicho', 214, 272 - (Math.floor(tt * 5) % 2) * 3); R.pon(r, 'cart-oro', 28, 262, { centro: true }); }); pasar(); return; }
+        const X = Math.round(x * k), corre = Math.abs(meta - x) > 3; R.sombra(r, X, PISO + 1, 15); for (const c of cosas) if (c.y < H - 78) pinta(c);
+        R.pon(r, 'lumi', X, PISO - (corre && Math.floor(t * 12) % 2 ? 2 : 0), { luz: golpe > .7, sy: !corre && Math.floor(t * 2.2) % 2 ? .985 : 1 }); for (const c of cosas) if (c.y >= H - 78) pinta(c);
+        cajaL(X, PISO - 25); fx.paso(r, 1 / 60); R.hudSNES(r, vidas, VIDAS, pts, Math.floor(t) + ' s');
+        if (t < 3 && Math.floor(t * 3) % 3) R.T(r, 'Atrapa cartuchos, no virus', 120, 66, { al: 'center', col: '#f8d048' });
+        if (vidas <= 0) R.perdio(r, 'FIN DEL', 'JUEGO'); pasar();
       }
       function paso(ahora) {
         if (!vivo) return;
-        const dt = Math.min(.05, (ahora - ult) / 1000); ult = ahora; t += dt; golpe = Math.max(0, golpe - dt);
+        const dt = Math.min(.05, (ahora - ult) / 1000); ult = ahora; tt += dt; if (!ini.ok) { hud('Toca la pantalla para empezar'); dibujar(); requestAnimationFrame(paso); return; }
+        t += dt; golpe = Math.max(0, golpe - dt);
         const avance = Math.min(1, t / RAMPA) + Math.max(0, t - RAMPA) / (RAMPA * 4), vel = 130 + 150 * avance;
         if (teclas.arrowleft || teclas.a) meta = x - 400 * dt;
         if (teclas.arrowright || teclas.d) meta = x + 400 * dt;
@@ -199,7 +184,7 @@
         for (const c of cosas) c.y += c.v * dt;
         cosas = cosas.filter(c => {
           if (c.y > H - 70 && c.y < H - 20 && Math.abs(c.x - x) < 34) {
-            if (c.tipo === 'bicho') { if (!golpe) { vidas--; golpe = 1; } } else pts += c.tipo === 'oro' ? 40 : 10;
+            if (c.tipo === 'bicho') { if (!golpe) { vidas--; golpe = 1; fx.bum(c.x * k, c.y * k); } } else { const n = c.tipo === 'oro' ? 40 : 10; pts += n; fx.mas(c.x * k, 262, n); }
             return false;
           }
           return c.y < H + 30;
@@ -209,7 +194,7 @@
         if (vidas <= 0) { parar(); terminar(pts, t); return; }
         requestAnimationFrame(paso);
       }
-      function parar() { vivo = false; removeEventListener('keydown', kd); removeEventListener('keyup', ku); }
+      function parar() { vivo = false; ini.quitar(); removeEventListener('keydown', kd); removeEventListener('keyup', ku); }
       requestAnimationFrame(a => { ult = a; paso(a); });
       return parar;
     },
@@ -220,11 +205,9 @@
        cuadro; las aletas giran sobre su eje y empujan la bola con su velocidad. Controles: ← / Z aleta izquierda, → / M derecha,
        Espacio o ↓ lanza; en el celular, toca la mitad izquierda o derecha de la mesa (y cualquier lado para lanzar). */
     pinball(caja, hud, terminar) {
-      const W = 360, H = 480, Z = 3, SUB = 8, cv = document.createElement('canvas'); cv.width = W * Z; cv.height = H * Z; caja.appendChild(cv);
-      const g = cv.getContext('2d'); g.scale(Z, Z);
-      const C = { noche: css('--noche') || '#0D0716', tinta: css('--tinta') || '#12061F', marca: css('--marca') || '#9B4DE0',
-        lav: css('--lavanda') || '#C46BFF', clara: css('--lav-clara') || '#E7C2FF', papel: css('--papel') || '#FFF3FC', rosa: css('--rec') || '#FF5A8A', oro: '#FFD27A' };
-      const GRAV = 620, R = 7, E = .45, VMAX = 1100;
+      const W = 360, H = 480, SUB = 8, cv = document.createElement('canvas'); caja.appendChild(cv);   // 24 dic 2026: dibujado con retro.js (pinball de Windows 95)
+      const g = cv.getContext('2d'), R = PR_RETRO, P0 = R.pantalla(cv, g), pasar = P0.fin, k = R.K, ini = R.inicio(cv), fx = R.flota(); let tt = 0, r = P0.r, capa = null; ['f-pinball', 'm-tele-chica', 'lumi-cara'].forEach(R.sprite);
+      const GRAV = 620, RB = 7, E = .45, VMAX = 1100;
       // paredes: [x1, y1, x2, y2, rebote extra]
       const paredes = [];
       const P = (a, b, c, d, k = 0, tipo = '') => paredes.push({ a: [a, b], b: [c, d], k, tipo });
@@ -251,8 +234,8 @@
         const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
         let u = ((bola.x - ax) * dx + (bola.y - ay) * dy) / L2; u = Math.max(0, Math.min(1, u));
         const qx = ax + u * dx, qy = ay + u * dy, ex = bola.x - qx, ey = bola.y - qy, d = Math.hypot(ex, ey);
-        if (d >= R + rad || d === 0) return false;
-        const nx = ex / d, ny = ey / d; bola.x = qx + nx * (R + rad); bola.y = qy + ny * (R + rad);
+        if (d >= RB + rad || d === 0) return false;
+        const nx = ex / d, ny = ey / d; bola.x = qx + nx * (RB + rad); bola.y = qy + ny * (RB + rad);
         const vs = typeof vsx === 'function' ? vsx(qx, qy) : [vsx, vsy];
         const rx = bola.vx - vs[0], ry = bola.vy - vs[1], vn = rx * nx + ry * ny;
         if (vn < 0) { bola.vx = rx - (1 + E) * vn * nx + vs[0] + nx * extra; bola.vy = ry - (1 + E) * vn * ny + vs[1] + ny * extra; return true; }
@@ -302,11 +285,11 @@
         }
         for (const b of bumpers) {
           const dx = bola.x - b.x, dy = bola.y - b.y, d = Math.hypot(dx, dy);
-          if (d < R + b.r && d > 0) {
-            const nx = dx / d, ny = dy / d; bola.x = b.x + nx * (R + b.r); bola.y = b.y + ny * (R + b.r);
+          if (d < RB + b.r && d > 0) {
+            const nx = dx / d, ny = dy / d; bola.x = b.x + nx * (RB + b.r); bola.y = b.y + ny * (RB + b.r);
             const vn = bola.vx * nx + bola.vy * ny;
             if (vn < 0) { bola.vx -= 2 * vn * nx; bola.vy -= 2 * vn * ny; }
-            bola.vx += nx * 230; bola.vy += ny * 230; puntos(50); b.luz = .2;
+            bola.vx += nx * 230; bola.vy += ny * 230; puntos(50); b.luz = .2; fx.mas(b.x * k, b.y * k - 16, 50 * mult);
           }
         }
         for (const a of aletas) {
@@ -323,49 +306,30 @@
           if (bolas > 0) { aviso(`Bola perdida… quedan ${bolas}`); setTimeout(() => { if (vivo) nueva(); }, 900); }
         }
       }
+      const BOLA = ['...####...', '.##wwgg##.', '.#wwwggg#.', '#wwwggggG#', '#wwgggggG#', '#gggggGGG#', '#gggggGGG#', '.#gggGGG#.', '.##GGGG##.', '...####...'];
+      const riel = (a, b, luz, c, o) => { const [x0, y0, x1, y1] = [a[0] * k, a[1] * k, b[0] * k, b[1] * k]; R.linea(r, x0, y0, x1, y1, 5, '#180830'); R.linea(r, x0, y0, x1, y1, 3, luz ? '#f8f8f8' : o); R.linea(r, x0 - .5, y0 - .5, x1 - .5, y1 - .5, 2, luz ? '#f8f8f8' : c); };
       function dibujar() {
-        PR_FX.fondo(g, 'pinball', W, H, .55);
-        g.font = '900 56px "Zen Kaku Gothic New",sans-serif'; g.fillStyle = 'rgba(196,107,255,.08)'; g.fillText('ピンボール', 30, 330);
-        // carril del lanzador y resorte
-        g.fillStyle = '#1a0d2e'; g.fillRect(324, 160, 24, 318);
-        g.fillStyle = C.rosa; g.fillRect(328, 462 + carga * 10, 16, 16 - carga * 10);
-        g.lineCap = 'round';
-        for (const p of paredes) {
-          g.strokeStyle = p.tipo === 'sling' ? (luz.sling > 0 ? C.papel : C.rosa) : p.tipo === 'disquete' ? (luz.disquete > 0 ? C.papel : C.oro) : C.lav;
-          g.lineWidth = p.tipo ? 5 : 3; g.beginPath(); g.moveTo(...p.a); g.lineTo(...p.b); g.stroke();
-        }
-        for (const c of carriles) {
-          g.fillStyle = c.on ? C.oro : '#2b1250'; g.strokeStyle = C.tinta; g.lineWidth = 2;
-          g.beginPath(); g.arc(c.x, c.y, 10, 0, 7); g.fill(); g.stroke();
-          g.fillStyle = c.on ? C.tinta : C.clara; g.font = '700 12px "Space Mono",monospace'; g.textAlign = 'center'; g.fillText(c.l, c.x, c.y + 4);
-        }
-        for (const b of bumpers) {   // teles CRT
-          g.fillStyle = C.tinta; g.beginPath(); g.arc(b.x, b.y, b.r + 3, 0, 7); g.fill();
-          g.fillStyle = b.luz > 0 ? C.papel : C.marca; g.beginPath(); g.arc(b.x, b.y, b.r, 0, 7); g.fill();
-          g.fillStyle = b.luz > 0 ? C.marca : '#2b1250'; g.fillRect(b.x - 9, b.y - 7, 18, 14);
-          g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(b.x - 7, b.y - 5, 6, 3);
-        }
-        for (const a of aletas) {
-          const [tx, ty] = punta(a);
-          g.strokeStyle = C.tinta; g.lineWidth = 13; g.beginPath(); g.moveTo(a.px, a.py); g.lineTo(tx, ty); g.stroke();
-          g.strokeStyle = C.rosa; g.lineWidth = 9; g.beginPath(); g.moveTo(a.px, a.py); g.lineTo(tx, ty); g.stroke();
-        }
-        if (bola) {
-          g.fillStyle = C.tinta; g.beginPath(); g.arc(bola.x + 1.5, bola.y + 1.5, R, 0, 7); g.fill();
-          g.fillStyle = '#E6E2EE'; g.beginPath(); g.arc(bola.x, bola.y, R, 0, 7); g.fill();
-          g.fillStyle = '#fff'; g.beginPath(); g.arc(bola.x - 2, bola.y - 2, 2.2, 0, 7); g.fill();
-          if (bola.lanz) { g.fillStyle = C.clara; g.font = '700 10px "Space Mono",monospace'; g.textAlign = 'center'; g.fillText('LANZA', 336, 150); }
-        }
-        if (msgT > 0) {
-          g.globalAlpha = Math.min(1, msgT * 2); g.fillStyle = C.tinta; g.fillRect(60, 280, 240, 34);
-          g.strokeStyle = C.lav; g.lineWidth = 2; g.strokeRect(60, 280, 240, 34);
-          g.fillStyle = C.papel; g.font = '400 20px Anton,Impact,sans-serif'; g.textAlign = 'center'; g.fillText(msg.toUpperCase(), 180, 305); g.globalAlpha = 1;
-        }
-        g.textAlign = 'left';
+        R.fondo(r, 'f-pinball'); R.dado(r, 0, 0, 240, 320, '#180830');
+        if (!ini.ok) { R.marco95(r, 'PINBALL.EXE'); r.save(); r.beginPath(); r.rect(4, 18, 232, 298); r.clip(); R.fondo(r, 'f-pinball'); r.restore(); R.dado(r, 4, 18, 232, 298, '#180830'); const d = Math.round(Math.sin(tt * 2) * 1.5); R.rotulo(r, 'PINBALL', 62 + d, R.GR.agua); R.rotulo(r, 'DEL CUARTO', 100 + d, R.GR.rosa);
+          [[60, 0], [120, 1], [180, 2]].forEach(([x, i]) => tope(x, 142, Math.floor(tt * 4) % 3 === i)); R.dialogo(r, 'Lumi 98', ['3 bolas. Que no', 'se te caigan.'], 'Aceptar', 184); R.pon(r, 'lumi-cara', 192, 230); if (Math.floor(tt * 2.4) % 2 === 0) R.T(r, 'PRESIONA PARA EMPEZAR', 120, 294, { al: 'center', col: '#f8d048' }); pasar(); return; }
+        R.caja(r, 216, 107, 16, 213, '#180830'); R.dado(r, 216, 107, 16, 213, '#401868'); for (let i = 0; i < 5; i++) if (Math.floor(tt * 8) % 5 === i) R.caja(r, 222, 270 - i * 30, 4, 4, '#f8d048');
+        const mu = 308 + carga * 7; for (let i = 0; i < 4; i++) R.caja(r, 219, mu + i * 3, 10, 1, '#c0c0c8'); R.caja(r, 218, mu - 2, 12, 3, '#f85070');   // resorte
+        // esquinas de abajo: marcador rojo y multiplicador
+        const rieles = q => { for (const p of paredes) { const si = !q && p.tipo && luz[p.tipo] > 0; if (!q && !si) continue; if (p.tipo === 'sling') riel(p.a, p.b, si, '#f85070', '#a01848'); else if (p.tipo === 'disquete') riel(p.a, p.b, si, '#f8d048', '#a05810'); else riel(p.a, p.b, 0, '#e0d8f0', '#8878a8'); } };
+        if (!capa) { capa = document.createElement('canvas'); capa.width = 240; capa.height = 320; const r0 = r; r = capa.getContext('2d'); rieles(true); r = r0; } r.drawImage(capa, 0, 0); rieles(false);   // los rieles se dibujan una sola vez; encima, los que están prendidos
+        R.disco(r, 17, 150, luz.disquete > 0 || Math.floor(tt * 2) % 2 === 0); R.led(r, pts, 5, 297, 6); R.bisel(r, 176, 297, 36, 19); R.T(r, '×' + mult, 194, 311, { al: 'center', col: '#a01848', borde: null }); for (let i = 0; i < PIN.BOLAS; i++) R.dib(r, i < bolas ? 'bolaP' : 'bola0', i < bolas ? BOLA : BOLA.map(f => f.replace(/[wgG]/g, 'P')), 182 + i * 12, 288);
+        for (const c of carriles) { const x = Math.round(c.x * k), y = Math.round(c.y * k); R.caja(r, x - 6, y - 7, 12, 14, '#180830'); R.caja(r, x - 7, y - 6, 14, 12, '#180830'); R.caja(r, x - 5, y - 6, 10, 12, c.on ? '#f8d048' : '#401868'); R.caja(r, x - 6, y - 5, 12, 10, c.on ? '#f8d048' : '#401868'); R.T(r, c.l, x + .5, y + 5, { al: 'center', col: c.on ? '#180830' : '#d8a8f8', borde: null }); }
+        for (const b of bumpers) tope(b.x * k, b.y * k, b.luz > 0);
+        for (const a of aletas) { const [tx, ty] = punta(a), q = [a.px * k, a.py * k, tx * k, ty * k]; R.linea(r, ...q, 8, '#180830'); R.linea(r, ...q, 6, '#a01848'); R.linea(r, q[0], q[1] - 1, q[2], q[3] - 1, 4, '#f85070'); R.linea(r, q[0], q[1] - 2, q[2], q[3] - 2, 1, '#f8b0c0'); R.caja(r, q[0] - 1, q[1] - 1, 3, 3, '#f8f8f8'); }
+        if (bola) { R.dib(r, 'bolaP', BOLA, bola.x * k, bola.y * k); if (bola.lanz && !cargando && Math.floor(tt * 2.4) % 2 === 0) R.T(r, 'MANTÉN Y SUELTA', 112, 262, { al: 'center', col: '#f8d048' }); }
+        fx.paso(r, 1 / 60); if (msgT > 0) { const n = msg.toUpperCase(); R.bisel(r, 24, 188, 176, 20); R.T(r, n, 112, 202, { al: 'center', col: '#401080', borde: null }); }
+        if (bolas <= 0) R.dialogo(r, 'Fin del juego', ['Se te fueron', 'las 3 bolas.'], 'Cerrar', 226); pasar();
       }
+      function tope(x, y, si) { x = Math.round(x); y = Math.round(y); const aro = (n, c) => { r.fillStyle = c; for (let j = -n; j <= n; j++) { const w = Math.floor(Math.sqrt(n * n + n - j * j)); r.fillRect(x - w, y + j, w * 2 + 1, 1); } }; aro(14, '#180830'); aro(13, si ? '#f8f8f8' : '#a858e8'); aro(11, si ? '#f8d048' : '#401868'); R.pon(r, 'm-tele-chica', x, y, { centro: true, luz: si }); }   // tope: una tele sobre su base
       function paso(ahora) {
         if (!vivo) return;
-        const dt = Math.min(.033, (ahora - ult) / 1000); ult = ahora; t += dt; msgT = Math.max(0, msgT - dt);
+        const dt = Math.min(.033, (ahora - ult) / 1000); ult = ahora; tt += dt; if (!ini.ok) { hud('Toca la pantalla para empezar'); dibujar(); requestAnimationFrame(paso); return; }
+        t += dt; msgT = Math.max(0, msgT - dt);
         for (const k in luz) luz[k] -= dt; for (const b of bumpers) b.luz = (b.luz || 0) - dt;
         for (let i = 0; i < SUB; i++) fisica(dt / SUB);
         dibujar();
@@ -374,15 +338,19 @@
         requestAnimationFrame(paso);
       }
       function parar() {
-        vivo = false; removeEventListener('keydown', kd); removeEventListener('keyup', ku);
+        vivo = false; ini.quitar(); removeEventListener('keydown', kd); removeEventListener('keyup', ku);
       }
       requestAnimationFrame(a => { ult = a; paso(a); });
       return parar;
     },
 
     memorama(caja, hud, terminar) {
-      const red = document.createElement('div'); red.className = 'pr-memo'; caja.appendChild(red);
-      const barra = document.createElement('div'); barra.className = 'pr-memo-t'; caja.appendChild(barra);
+      caja.classList.add('retro');   // 24 dic 2026: ventana de Windows 95 (playroom.css → .m95) con sprites de playroom/img/retro
+      const marco = document.createElement('div'); marco.className = 'm95'; marco.innerHTML = '<div class="m95-t"><span>MEMORAMA.EXE</span><i aria-hidden="true">×</i></div>'; caja.appendChild(marco);
+      const red = document.createElement('div'); red.className = 'pr-memo'; marco.appendChild(red);
+      const barra = document.createElement('div'); barra.className = 'pr-memo-t'; marco.appendChild(barra);
+      const aviso = document.createElement('div'); aviso.className = 'm95-aviso'; aviso.innerHTML = '<div class="m95-t"><span>Lumi 98</span><i aria-hidden="true">×</i></div><p><img src="playroom/img/retro/lumi-cara.png" alt="">¿Encuentras los 6 pares antes de que se acabe el tiempo?</p><button type="button">Aceptar</button>'; marco.appendChild(aviso);
+      aviso.querySelector('button').onclick = () => { aviso.remove(); FX.sonar('medalla'); red.querySelector('button')?.focus({ preventScroll: true }); };
       let ronda = 0, abiertas = [], ok = 0, pts = 0, vivo = true, reloj = 0, limite = 0, resta = 0, ini = performance.now(), corre = false;
       const pinta = () => { hud(`Ronda ${ronda} · ${ok}/6 · ${pts.toLocaleString('es-MX')} pts · ${Math.ceil(resta)} s`); barra.style.setProperty('--p', Math.max(0, resta / limite)); };
       function nueva() {
@@ -420,15 +388,6 @@
     }
   });
 
-  /* Cosas del cuarto de Lumi (1998): dibujos propios en SVG, con los colores del canal. */
-  const s = c => `<svg viewBox="0 0 64 64" aria-hidden="true">${c}</svg>`;
-  const T = '#12061F', M = '#9B4DE0', L = '#C46BFF', P = '#FFF3FC', R = '#FF5A8A';
-  const ICONOS = new Map([
-    ['cartucho', s(`<rect x="14" y="8" width="36" height="46" rx="3" fill="#8E86A0" stroke="${T}" stroke-width="4"/><rect x="20" y="15" width="24" height="18" fill="${M}" stroke="${T}" stroke-width="3"/><path d="M20 46h4M28 46h4M36 46h4" stroke="${T}" stroke-width="4"/>`)],
-    ['disquete', s(`<rect x="10" y="10" width="44" height="44" rx="3" fill="${L}" stroke="${T}" stroke-width="4"/><rect x="20" y="10" width="22" height="14" fill="${P}" stroke="${T}" stroke-width="3"/><rect x="18" y="34" width="28" height="20" fill="${P}" stroke="${T}" stroke-width="3"/>`)],
-    ['casete', s(`<rect x="6" y="16" width="52" height="34" rx="4" fill="${R}" stroke="${T}" stroke-width="4"/><rect x="14" y="22" width="36" height="14" fill="${P}" stroke="${T}" stroke-width="3"/><circle cx="23" cy="29" r="4" fill="${T}"/><circle cx="41" cy="29" r="4" fill="${T}"/>`)],
-    ['tele', s(`<rect x="8" y="14" width="48" height="36" rx="5" fill="${M}" stroke="${T}" stroke-width="4"/><rect x="14" y="20" width="30" height="24" rx="3" fill="${T}"/><path d="M24 14 16 4M40 14l8-10" stroke="${T}" stroke-width="3"/><circle cx="50" cy="28" r="2.5" fill="${P}"/><circle cx="50" cy="37" r="2.5" fill="${P}"/>`)],
-    ['control', s(`<path d="M8 26q0-8 8-8h32q8 0 8 8v10q0 10-8 10-5 0-8-6H24q-3 6-8 6-8 0-8-10z" fill="${P}" stroke="${T}" stroke-width="4"/><path d="M18 27v10M13 32h10" stroke="${T}" stroke-width="4"/><circle cx="42" cy="29" r="3.5" fill="${R}"/><circle cx="49" cy="35" r="3.5" fill="${M}"/>`)],
-    ['beeper', s(`<rect x="12" y="12" width="40" height="40" rx="6" fill="${T}" stroke="${T}" stroke-width="4"/><rect x="18" y="18" width="28" height="14" rx="2" fill="#7FE0B0"/><path d="M21 25h4M28 25h10" stroke="${T}" stroke-width="3"/><circle cx="24" cy="42" r="3" fill="${L}"/><circle cx="40" cy="42" r="3" fill="${L}"/>`)]
-  ]);
+  /* Cosas del cuarto de Lumi (1998): sprites de playroom/img/retro (24 dic 2026; antes eran dibujos en SVG). */
+  const ICONOS = new Map(['cartucho', 'disquete', 'casete', 'tele', 'control', 'beeper'].map(n => [n, `<img src="playroom/img/retro/m-${n}.png" alt="${n}" draggable="false">`]));
 })();
