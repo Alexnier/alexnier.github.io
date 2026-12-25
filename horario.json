@@ -6,16 +6,9 @@
  },
  "semana": [
   {
-   "dia": "JUE",
-   "fecha": "24/12",
-   "hoy": true,
-   "tipo": "descanso",
-   "texto": "Descanso"
-  },
-  {
    "dia": "VIE",
    "fecha": "25/12",
-   "hoy": false,
+   "hoy": true,
    "tipo": "amigo",
    "texto": "Game Effect",
    "nota": "Por confirmar",
@@ -67,6 +60,13 @@
    "texto": "Game Effect",
    "nota": "Parasite Eve · 5:00 PM (7:00 PM CDMX)",
    "enlace": "https://www.youtube.com/@GameEffectMX"
+  },
+  {
+   "dia": "JUE",
+   "fecha": "31/12",
+   "hoy": false,
+   "tipo": "descanso",
+   "texto": "Descanso"
   }
  ],
  "proximo": {
