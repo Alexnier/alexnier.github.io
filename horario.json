@@ -18,12 +18,8 @@
    "dia": "SÁB",
    "fecha": "26/12",
    "hoy": false,
-   "tipo": "directo",
-   "texto": "Directo",
-   "hora": "18:00",
-   "hora_txt": "6:00 PM",
-   "cambiada": false,
-   "juego": "Dragon Quest VIII"
+   "tipo": "descanso",
+   "texto": "Descanso"
   },
   {
    "dia": "DOM",
@@ -70,9 +66,9 @@
   }
  ],
  "proximo": {
-  "fecha": "2026-12-26",
+  "fecha": "2026-12-29",
   "hora_txt": "6:00 PM",
   "juego": "Dragon Quest VIII",
-  "inicio": "2026-12-26T18:00:00-08:00"
+  "inicio": "2026-12-29T18:00:00-08:00"
  }
 }
