@@ -1,5 +1,11 @@
 [
  {
+  "id": "Fdcu16wQ7oI",
+  "titulo": "Primer combate y diálogo con Trode",
+  "juego": "Dragon Quest VIII",
+  "fecha": "2026-12-26"
+ },
+ {
   "id": "1l9lAD6mmcU",
   "titulo": "Jefe vencido: Yuding, Marioneta del Guandao Núm. 12",
   "juego": "Phantom Blade Zero",
@@ -64,11 +70,5 @@
   "titulo": "Jefe vencido: Huangxing, el Verdugo Giratorio",
   "juego": "Phantom Blade Zero",
   "fecha": "2026-12-16"
- },
- {
-  "id": "3fPzQ6ANEu0",
-  "titulo": "Jefe vencido: Kui Yanyan, la Trastornada",
-  "juego": "Phantom Blade Zero",
-  "fecha": "2026-12-15"
  }
 ]
