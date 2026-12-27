@@ -6,16 +6,9 @@
  },
  "semana": [
   {
-   "dia": "SÁB",
-   "fecha": "26/12",
-   "hoy": true,
-   "tipo": "descanso",
-   "texto": "Descanso"
-  },
-  {
    "dia": "DOM",
    "fecha": "27/12",
-   "hoy": false,
+   "hoy": true,
    "tipo": "descanso",
    "texto": "Descanso"
   },
@@ -61,6 +54,17 @@
    "hoy": false,
    "tipo": "descanso",
    "texto": "Descanso"
+  },
+  {
+   "dia": "SÁB",
+   "fecha": "2/1",
+   "hoy": false,
+   "tipo": "directo",
+   "texto": "Directo",
+   "hora": "18:00",
+   "hora_txt": "6:00 PM",
+   "cambiada": false,
+   "juego": "Dragon Quest VIII"
   }
  ],
  "proximo": {
