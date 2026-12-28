@@ -1,17 +1,17 @@
 {
- "actualizado": "2026-12-23",
+ "actualizado": "2026-12-28",
  "dias": 28,
  "errores": [],
  "alexnier": {
   "nombre": "Alexnier",
-  "suscriptores": 600,
-  "videos": 474,
-  "vistas_mes": 11503,
-  "horas_mes": 385,
+  "suscriptores": 601,
+  "videos": 478,
+  "vistas_mes": 11046,
+  "horas_mes": 260,
   "paises": [
    {
     "pais": "México",
-    "pct": 91
+    "pct": 90
    },
    {
     "pais": "Japón",
@@ -29,50 +29,50 @@
   "edades": [
    {
     "rango": "25–34",
-    "pct": 62
+    "pct": 63
    },
    {
     "rango": "35–44",
-    "pct": 37
+    "pct": 36
    }
   ],
-  "hombres_pct": 97
+  "hombres_pct": 98
  },
  "game_effect": {
   "nombre": "Game Effect MX",
   "suscriptores": 1420,
-  "videos": 958,
-  "vistas_mes": 14374,
-  "horas_mes": 747,
+  "videos": 971,
+  "vistas_mes": 16440,
+  "horas_mes": 629,
   "paises": [
    {
     "pais": "México",
-    "pct": 79
+    "pct": 77
    },
    {
     "pais": "Argentina",
     "pct": 7
    },
    {
-    "pais": "Estados Unidos",
+    "pais": "Colombia",
     "pct": 3
    },
    {
-    "pais": "Colombia",
+    "pais": "España",
     "pct": 3
    }
   ],
   "edades": [
    {
     "rango": "35–44",
-    "pct": 43
+    "pct": 40
    },
    {
     "rango": "25–34",
-    "pct": 36
+    "pct": 38
    }
   ],
-  "hombres_pct": 87
+  "hombres_pct": 88
  },
  "campana_ejemplo": {
   "marca": "Game Effect",
