@@ -6,16 +6,9 @@
  },
  "semana": [
   {
-   "dia": "DOM",
-   "fecha": "27/12",
-   "hoy": true,
-   "tipo": "descanso",
-   "texto": "Descanso"
-  },
-  {
    "dia": "LUN",
    "fecha": "28/12",
-   "hoy": false,
+   "hoy": true,
    "tipo": "amigo",
    "texto": "Floppy MX",
    "nota": "Canal amigo",
@@ -65,6 +58,13 @@
    "hora_txt": "6:00 PM",
    "cambiada": false,
    "juego": "Dragon Quest VIII"
+  },
+  {
+   "dia": "DOM",
+   "fecha": "3/1",
+   "hoy": false,
+   "tipo": "descanso",
+   "texto": "Descanso"
   }
  ],
  "proximo": {
