@@ -9,12 +9,8 @@
    "dia": "MAR",
    "fecha": "29/12",
    "hoy": true,
-   "tipo": "directo",
-   "texto": "Directo",
-   "hora": "18:00",
-   "hora_txt": "6:00 PM",
-   "cambiada": false,
-   "juego": "Dragon Quest VIII"
+   "tipo": "descanso",
+   "texto": "Descanso"
   },
   {
    "dia": "MIÉ",
@@ -43,12 +39,8 @@
    "dia": "SÁB",
    "fecha": "2/1",
    "hoy": false,
-   "tipo": "directo",
-   "texto": "Directo",
-   "hora": "18:00",
-   "hora_txt": "6:00 PM",
-   "cambiada": false,
-   "juego": "Dragon Quest VIII"
+   "tipo": "descanso",
+   "texto": "Descanso"
   },
   {
    "dia": "DOM",
@@ -68,9 +60,9 @@
   }
  ],
  "proximo": {
-  "fecha": "2026-12-29",
+  "fecha": "2027-01-05",
   "hora_txt": "6:00 PM",
   "juego": "Dragon Quest VIII",
-  "inicio": "2026-12-29T18:00:00-08:00"
+  "inicio": "2027-01-05T18:00:00-08:00"
  }
 }
