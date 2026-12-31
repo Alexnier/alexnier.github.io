@@ -202,7 +202,11 @@
        2 resorteras, 4 carriles L·U·M·I arriba (los 4 encendidos = +PIN.LUMI puntos y el multiplicador sube hasta ×4), el disquete
        de la izquierda (+PIN.DISQUETE). PIN.BOLAS bolas. Física propia: gravedad, choques contra segmentos y círculos en SUB pasos por
        cuadro; las aletas giran sobre su eje y empujan la bola con su velocidad. Controles: ← / Z aleta izquierda, → / M derecha,
-       Espacio o ↓ lanza; en el celular, toca la mitad izquierda o derecha de la mesa (y cualquier lado para lanzar). */
+       Espacio o ↓ lanza; en el celular, toca la mitad izquierda o derecha de la mesa (y cualquier lado para lanzar).
+       30 dic 2026: · ejes de las aletas al ras del embudo (la aleta tiene radio 5 y el embudo 0: si se mueve uno, recalcular el otro o la
+       bola se atora en el escalón). · compuerta del carril: se cierra cuando la bola entra a la mesa (x < 312) y se abre con cada bola;
+       si un tiro débil no sale del carril, la bola vuelve al lanzador sin perderse. · seguro: QUIETA s casi sin moverse (menos de
+       QUIETA_PX), fuera del lanzador y sin una aleta levantada que la sostenga = empujoncito. */
     pinball(caja, hud, terminar) {
       const W = 360, H = 480, SUB = 8, cv = document.createElement('canvas'); caja.appendChild(cv);   // 24 dic 2026: dibujado con retro.js (pinball de Windows 95)
       const g = cv.getContext('2d'), R = PR_RETRO, P0 = R.pantalla(cv, g), pasar = P0.fin, k = R.K, ini = R.inicio(cv), fx = R.flota(); let tt = 0, r = P0.r, capa = null; ['f-pinball', 'm-tele-chica', 'lumi-cara'].forEach(R.sprite);
@@ -221,10 +225,12 @@
       const bumpers = [{ x: 122, y: 165, r: 18 }, { x: 238, y: 165, r: 18 }, { x: 180, y: 232, r: 18 }];
       const carriles = [{ x: 115, l: 'L' }, { x: 155, l: 'U' }, { x: 195, l: 'M' }, { x: 235, l: 'I' }].map(c => ({ ...c, y: 86, on: false }));
       for (const c of [95, 135, 175, 215, 255]) P(c, 70, c, 100);   // guías entre carriles
-      const aletas = [{ px: 108, py: 418, lado: 1, ang: .5, w: 0, arriba: false }, { px: 224, py: 418, lado: -1, ang: .5, w: 0, arriba: false }];
-      const LARGO = 48, REPOSO = .5, ARRIBA = -.45, VEL_ARRIBA = 22, VEL_ABAJO = 12;
+      const aletas = [{ px: 105.5, py: 422.3, lado: 1, ang: .5, w: 0, arriba: false }, { px: 226.5, py: 422.3, lado: -1, ang: .5, w: 0, arriba: false }];
+      const LARGO = 50, REPOSO = .5, ARRIBA = -.45, VEL_ARRIBA = 22, VEL_ABAJO = 12;
       let bola = null, bolas = PIN.BOLAS, pts = 0, mult = 1, t = 0, vivo = true, ult = performance.now(), luz = {}, msg = '', msgT = 0, carga = 0, cargando = false;
-      const nueva = () => { bola = { x: 336, y: 455, vx: 0, vy: 0, lanz: true }; };
+      const COMP = [322, 160, 344, 145], QUIETA = 4, QUIETA_PX = 6;   // compuerta del carril y seguro contra bolas atoradas
+      let compuerta = false, quieta = { x: 0, y: 0, s: 0 };
+      const nueva = () => { bola = { x: 336, y: 455, vx: 0, vy: 0, lanz: true }; compuerta = false; quieta.s = 0; };
       nueva();
       const puntos = (n, nombre) => { pts += n * mult; if (nombre) { luz[nombre] = .25; } };
       const aviso = t => { msg = t; msgT = 1.6; };
@@ -269,6 +275,14 @@
       cv.addEventListener('pointerdown', pd); cv.addEventListener('pointerup', pu); cv.addEventListener('pointercancel', pu);
       cv.style.touchAction = 'none';
 
+      // ¿la bola descansa en una aleta levantada? (el jugador la está deteniendo a propósito)
+      function sostenida() {
+        return aletas.some(a => {
+          if (!a.arriba) return false;
+          const [tx, ty] = punta(a), dx = tx - a.px, dy = ty - a.py, u = Math.max(0, Math.min(1, ((bola.x - a.px) * dx + (bola.y - a.py) * dy) / (LARGO * LARGO)));
+          return Math.hypot(bola.x - a.px - u * dx, bola.y - a.py - u * dy) < RB + 5 + 2;
+        });
+      }
       function fisica(dt) {
         for (const a of aletas) {
           const meta = a.arriba ? ARRIBA : REPOSO, antes = a.ang;
@@ -278,6 +292,9 @@
         if (!bola) return;
         if (bola.lanz) { if (cargando) carga = Math.min(1, carga + dt * 1.2); bola.x = 336; bola.y = 455; return; }
         bola.vy += GRAV * dt; bola.x += bola.vx * dt; bola.y += bola.vy * dt;
+        if (!compuerta && bola.x < 312) compuerta = true;
+        if (compuerta) choqueSeg(...COMP, 0, 0, 0, 0);
+        if (!compuerta && bola.x > 322 && bola.y > 455 && bola.vy > 0) { nueva(); return; }   // tiro débil: otra vez al lanzador
         for (const p of paredes) if (choqueSeg(p.a[0], p.a[1], p.b[0], p.b[1], 0, 0, 0, p.k)) {
           if (p.tipo === 'sling') puntos(10, 'sling');
           if (p.tipo === 'disquete') { puntos(PIN.DISQUETE, 'disquete'); aviso('¡Disquete guardado!'); }
@@ -300,6 +317,8 @@
           if (carriles.every(x => x.on)) { puntos(PIN.LUMI); mult = Math.min(4, mult + 1); carriles.forEach(x => { x.on = false; }); aviso(`¡L·U·M·I! ×${mult}`); }
         }
         const v = Math.hypot(bola.vx, bola.vy); if (v > VMAX) { bola.vx *= VMAX / v; bola.vy *= VMAX / v; }
+        if (Math.hypot(bola.x - quieta.x, bola.y - quieta.y) > QUIETA_PX || sostenida()) quieta = { x: bola.x, y: bola.y, s: 0 };
+        else if ((quieta.s += dt) > QUIETA) { quieta.s = 0; bola.vx += (bola.x < 180 ? 1 : -1) * (60 + Math.random() * 80); bola.vy -= 220; }
         if (bola.y > H + 20) {
           bolas--; bola = null;
           if (bolas > 0) { aviso(`¡Se fue! ${bolas === 1 ? 'Queda 1' : `Quedan ${bolas}`}`); setTimeout(() => { if (vivo) nueva(); }, 900); }
@@ -315,7 +334,7 @@
         const mu = 308 + carga * 7; for (let i = 0; i < 4; i++) R.caja(r, 219, mu + i * 3, 10, 1, '#c0c0c8'); R.caja(r, 218, mu - 2, 12, 3, '#f85070');   // resorte
         // esquinas de abajo: marcador rojo y multiplicador
         const rieles = q => { for (const p of paredes) { const si = !q && p.tipo && luz[p.tipo] > 0; if (!q && !si) continue; if (p.tipo === 'sling') riel(p.a, p.b, si, '#f85070', '#a01848'); else if (p.tipo === 'disquete') riel(p.a, p.b, si, '#f8d048', '#a05810'); else riel(p.a, p.b, 0, '#e0d8f0', '#8878a8'); } };
-        if (!capa) { capa = document.createElement('canvas'); capa.width = 240; capa.height = 320; const r0 = r; r = capa.getContext('2d'); rieles(true); r = r0; } r.drawImage(capa, 0, 0); rieles(false);   // los rieles se dibujan una sola vez; encima, los que están prendidos
+        if (!capa) { capa = document.createElement('canvas'); capa.width = 240; capa.height = 320; const r0 = r; r = capa.getContext('2d'); rieles(true); r = r0; } r.drawImage(capa, 0, 0); rieles(false); if (compuerta) riel(COMP.slice(0, 2), COMP.slice(2), false, '#f8d048', '#a05810');   // los rieles se dibujan una sola vez; encima, los que están prendidos
         R.disco(r, 17, 150, luz.disquete > 0 || Math.floor(tt * 2) % 2 === 0); R.led(r, pts, 5, 297, 6); R.bisel(r, 176, 297, 36, 19); R.T(r, '×' + mult, 194, 311, { al: 'center', col: '#a01848', borde: null }); for (let i = 0; i < PIN.BOLAS; i++) R.dib(r, i < bolas ? 'bolaP' : 'bola0', i < bolas ? BOLA : BOLA.map(f => f.replace(/[wgG]/g, 'P')), 182 + i * 12, 288);
         for (const c of carriles) { const x = Math.round(c.x * k), y = Math.round(c.y * k); R.caja(r, x - 6, y - 7, 12, 14, '#180830'); R.caja(r, x - 7, y - 6, 14, 12, '#180830'); R.caja(r, x - 5, y - 6, 10, 12, c.on ? '#f8d048' : '#401868'); R.caja(r, x - 6, y - 5, 12, 10, c.on ? '#f8d048' : '#401868'); R.T(r, c.l, x + .5, y + 5, { al: 'center', col: c.on ? '#180830' : '#d8a8f8', borde: null }); }
         for (const b of bumpers) tope(b.x * k, b.y * k, b.luz > 0);
