@@ -1,13 +1,10 @@
 {
- "actualizado": 1798789698,
- "mecenas_mes": {
-  "nombre": "MAURICIOFARFANREZA",
-  "monedas": 2000
- },
+ "actualizado": 1798791530,
+ "mecenas_mes": null,
  "meta_kofi": {
   "texto": "Apoyo al canal de este mes",
   "monto": 30,
-  "juntado": 0.0,
+  "juntado": 0,
   "moneda": "USD",
   "enlace": "ko-fi.com/alexnier"
  },
@@ -25,7 +22,7 @@
   "horas_directo": 3.8,
   "personas_mes": 37
  },
- "mes": "diciembre",
+ "mes": "enero",
  "rachas": [
   {
    "nombre": "MAURICIOFARFANREZA",
@@ -76,28 +73,7 @@
    "insignia": ""
   }
  ],
- "top_mes": [
-  {
-   "nombre": "alcoholizamedia",
-   "pts": 907
-  },
-  {
-   "nombre": "MAURICIOFARFANREZA",
-   "pts": 815
-  },
-  {
-   "nombre": "Axes_1138",
-   "pts": 424
-  },
-  {
-   "nombre": "Vick_Aguirre",
-   "pts": 247
-  },
-  {
-   "nombre": "MorgilCharlotte",
-   "pts": 197
-  }
- ],
+ "top_mes": [],
  "cumples": [],
  "votacion": {
   "activa": true,
